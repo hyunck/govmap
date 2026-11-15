@@ -1,7 +1,7 @@
 # 공공기관 지도 프로젝트 — Claude 작업 가이드
 
 > 새 세션에서 이어서 작업할 때 반드시 읽어야 하는 문서입니다.
-> 마지막 업데이트: 2026-07-29
+> 마지막 업데이트: 2026-11-15 (세션16 — 애드센스 "가치가 별로 없는 콘텐츠" 대응 전면 개편, 맨 아래 §13 필독)
 
 ---
 
@@ -848,3 +848,62 @@ curl -s "https://govmap.kr/orgs/[기관명 URL인코딩]/?_cb=$(date +%s)" | gre
 - 사이트가 정책 위반으로 "주의 필요" 상태인 동안은 광고 슬롯 코드를 미리 심어놔도 **실제 광고가 채워지지 않을 가능성이 높음** (no-fill) — 코드 준비는 미리 해둬도 되지만 수익 발생을 기대할 단계는 아님
 - 재검토 소요 기간은 구글이 공식 SLA를 공개하지 않음. 신규 계정 심사는 통상 며칠~2주로 안내되나, 이미 승인된 계정에서 사이트 하나만 재검토받는 경우는 그보다 빠른 경향이 있다는 게 일반적으로 알려진 정보(비공식)
 - **지급 정보 미입력은 검토에 영향 없음** — 사이트 승인과 완전히 별개. 승인 후 입력해도 됨
+
+---
+
+## 13. 세션16 — 애드센스 "가치가 별로 없는 콘텐츠" 대응 전면 개편 (2026-11-15)
+
+### 진단 (실측 기반)
+- 사이트가 **기관 344 + 정부기관 49장의 템플릿 페이지뿐**이고 직접 쓴 글(편집 콘텐츠)이 0편이었음
+- 기관 페이지 본문 중앙값 약 3,250자 중 기관 고유 텍스트는 설명 140자 안팎. **업종 순위표 전체(최대 69행)가 같은 산업군 페이지마다 통째로 반복**돼 가장 큰 근사 중복 블록이었음
+- 인사이트 "블로그" 탭이 "아직 게시된 글이 없습니다"(준비 중 콘텐츠), `/gov/`·`/insight/`는 색인 허용된 "로딩 중" 리다이렉트 스텁
+- 메인에 **사용자에겐 안 보이고 크롤러만 읽게 한 344개 링크 `<details>`**(`_inject_seo.js`) — 숨김 링크 스팸 패턴이라 제거
+- **DESC_EXPANDED.md에 남은 261개 기관은 시험과목이 실제 공고가 아닌 임시값**(NCS 2개 조합 "디지털능력·의사소통능력" 84곳 등, 전공 "행정학" 234곳), 복리후생도 "복지포인트·자녀 학자금" 반복 → 신뢰성·중복 양쪽 문제
+- sitemap에 루트+orgs만 있고 eval/about/govs 등 50여 장 누락, `GovMap` 옛 브랜드 잔존, 고아 페이지 `orgs/한국토지주택공사(LH)/` 존재
+
+### 신규 파일
+| 파일 | 역할 |
+|------|------|
+| `site-layout.js` | **공용 모듈**: 헤더(`siteHeader`)·푸터(`siteFooter`)·`LAYOUT_CSS`·통계(`buildStats`)·`isVerified`·`writeSitemap`. 메뉴/푸터는 여기서만 고친다 |
+| `guide-articles.js` | 취업 가이드 10편 본문. **글 속 숫자는 전부 ctx 통계로 계산 — 손으로 숫자를 적지 말 것** |
+| `generate-content-pages.js` | `/guide/`(허브+글), `/orgs/`(전체 기관 표, `?industry=&type=&region=&sort=` 지원), `/salary/`(연봉 분석), `guide/articles.json` 생성 |
+| `inject-home-links.js` | index.html의 `HOME-LINKS`/`GUIDE-CARDS`/`DATA-CARDS` 마커 블록 갱신 (`_inject_seo.js` 대체, 삭제됨) |
+| `apply-layout.js` | 손으로 쓴 about/contact/terms/privacy의 헤더·푸터·공통 CSS 동기화 |
+| `.claude/serve.cmd`, `.claude/static-server.js` | 로컬 미리보기 서버(launch.json `govmap-static`) |
+
+### 재생성 순서 (데이터나 가이드를 고친 뒤)
+```bash
+node generate-content-pages.js   # 가이드·/orgs/·/salary/ + articles.json
+node inject-home-links.js        # index.html 링크 블록
+node generate-org-pages.js       # 기관 344장
+node generate-gov-pages.js       # 정부기관 49장
+node generate-eval-page.js
+node apply-layout.js             # 메뉴/푸터를 바꿨을 때만
+```
+- sitemap.xml은 어느 생성기를 돌려도 `L.writeSitemap()`이 **사이트 전체(현재 412 URL)** 기준으로 다시 쓴다 (예전엔 org 생성기가 govs URL을 지워 버렸음)
+- `regenerate-pages.yml`도 같은 순서로 갱신함
+- ⚠️ **이 PC에는 Node가 설치돼 있지 않다.** VS Code의 Electron으로 실행: Git Bash에서 `ELECTRON_RUN_AS_NODE=1 "/c/Users/chang/AppData/Local/Programs/Microsoft VS Code/Code.exe" generate-org-pages.js` (v24, ICU 정상)
+- 미리보기 서버가 켜져 있으면 org 생성 중 `UNKNOWN: unknown error, open ...index.html`이 간헐적으로 남(파일 잠금) → 다시 실행하면 됨
+
+### 기관 상세페이지 변경점 (generate-org-pages.js)
+- 공통 헤더 메뉴(지도·기관 목록·연봉 순위·경영평가·취업 가이드·소개)·푸터, 기관명을 `<h1>`으로
+- **"전체 공공기관과 비교" 카드 신설**: 전체 순위·백분위, 같은 유형/전체 중앙값 대비 차이, 초봉 순위와 평균연봉 순위가 어긋날 때 근속연수로 해석해 주는 문장 + 비교표
+- 업종 순위표: 전체 반복 → **상위 3 + 본인 앞뒤 2곳**만, 전체는 `/orgs/?industry=…` 링크
+- 관련 기관: 무작위(재생성마다 344장이 전부 바뀜) → **같은 도시 본사 기관을 초봉 가까운 순**으로 결정적 선택
+- NCS 해설 문장(영역별 출제 비율)은 **검증 기관에만**, 미검증 기관엔 "채용공고 원문 대조 전 참고용 정보" 주의 문구(`.caution`) 표시, 단일 사업장 단정 문구도 미검증 기관은 완화
+- 메타 keywords 나열 제거
+
+### DESC_EXPANDED.md의 새 역할 (중요)
+`L.isVerified(org)` = DESC_EXPANDED.md 목록에 **없는** 기관. 기관을 전면 업데이트하고 이 파일에서 이름을 지우면 → 주의 문구가 사라지고, NCS 해설이 붙고, 가이드 글(NCS·전공 빈도)의 집계 대상에 자동 포함된다. **애드센스 관점에서 가장 효과가 큰 후속 작업은 이 261개를 줄여 가는 것.**
+
+### 하지 말 것
+- 크롤러 전용 숨김 링크/텍스트 블록을 다시 넣지 말 것 (링크는 눈에 보이는 `/orgs/`가 담당)
+- 내용 없는 "준비 중" 탭·페이지를 만들지 말 것
+- 업종 순위표 전체를 기관 페이지에 다시 넣지 말 것
+- 미검증 기관 데이터를 근거로 통계 문장을 만들지 말 것
+
+### 남은 과제
+- 커밋·푸시 후 며칠 두었다가(크롤링 반영) 애드센스 재검토 요청 권장. 승인은 구글 판단이라 보장 불가
+- `region`(경기권 10·"대전·충청" 1), `industry`("IT-통신" 1·"보건·의료" 1) 표기 불일치는 통계에서만 정규화(`normRegion`/`normIndustry`)하고 원본은 그대로 둠 → 메인 지도 필터에서 해당 기관이 빠지므로 data-orgs.js 정리 필요
+- recruitUrl 266곳이 ALIO 검색 링크 그대로
+- about 페이지에 "검증 진행 현황"(83개 대조 완료)을 적어 둠 — 검증 기관 수가 늘면 숫자 갱신

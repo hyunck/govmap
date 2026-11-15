@@ -24,10 +24,10 @@
   </script>
   <title>한국개발연구원 초봉 4,995·연봉 8,634만원 | 발령지·근무지 지도 - 공지도</title>
   <meta name="description" content="한국개발연구원 초봉 4,995만원 · 평균연봉 8,634만원 · 근속 12.1년. 세종(충청권) 소재 기타공공기관. 발령지·시험과목·NCS·채용 정보 한눈에.">
-  <meta name="keywords" content="한국개발연구원, 한국개발연구원 연봉, 한국개발연구원 위치, 한국개발연구원 주소, 한국개발연구원 초봉, 한국개발연구원 초임, 한국개발연구원 근무지, 한국개발연구원 시험과목, 한국개발연구원 NCS, 한국개발연구원 채용, 한국개발연구원 발령지, KDI">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EA%B0%9C%EB%B0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="공지도">
   <meta property="og:url" content="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EA%B0%9C%EB%B0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/">
   <meta property="og:title" content="한국개발연구원 초봉 4,995·연봉 8,634만원 | 발령지·근무지 지도 - 공지도">
   <meta property="og:description" content="한국개발연구원 초봉 4,995만원 · 평균연봉 8,634만원 · 근속 12.1년. 세종(충청권) 소재 기타공공기관. 발령지·시험과목·NCS·채용 정보 한눈에.">
@@ -62,7 +62,7 @@
         "@type": "ListItem",
         "position": 2,
         "name": "기타공공기관",
-        "item": "https://govmap.kr/?type=%EA%B8%B0%ED%83%80%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80"
+        "item": "https://govmap.kr/orgs/?type=%EA%B8%B0%ED%83%80%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80"
       },
       {
         "@type": "ListItem",
@@ -78,15 +78,43 @@
     body { font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
            background: #f9fafb; color: #1f2937; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
-    /* 헤더 */
-    .site-header { background: #fff; border-bottom: 1px solid #e5e7eb;
-                   padding: 0 24px; height: 60px; display: flex;
-                   align-items: center; justify-content: space-between; position: sticky; top:0; z-index:10; }
-    .logo { font-size: 17px; font-weight: 800; color: #03c75a; letter-spacing: -0.3px; }
+    
+    .site-header { background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 10;
+                   display: block; height: auto; padding: 0; }
+    .site-header-inner { max-width: 1080px; margin: 0 auto; padding: 0 16px; min-height: 60px;
+                         display: flex; align-items: center; gap: 20px; }
+    .logo { font-size: 17px; font-weight: 800; color: #03c75a; letter-spacing: -0.3px; flex-shrink: 0; text-decoration: none; }
     .logo span { color: #1f2937; }
-    .back-btn { font-size: 14px; font-weight: 600; color: #4b5563; background: #f3f4f6;
-                padding: 6px 14px; border-radius: 20px; transition: background .2s; }
-    .back-btn:hover { background: #e5e7eb; }
+    .site-nav { display: flex; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+                scrollbar-width: none; margin-left: auto; }
+    .site-nav::-webkit-scrollbar { display: none; }
+    .site-nav a { font-size: 14px; font-weight: 600; color: #4b5563; padding: 8px 12px; border-radius: 8px;
+                  white-space: nowrap; text-decoration: none; }
+    .site-nav a:hover { background: #f3f4f6; color: #111827; }
+    .site-nav a.on { color: #047857; background: #ecfdf5; }
+    @media (max-width: 640px) {
+      .site-header { position: static; }
+      .site-header-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
+      .logo { height: 48px; display: flex; align-items: center; }
+      .site-nav { width: 100%; margin-left: -6px; padding-bottom: 8px; }
+      .site-nav a { font-size: 13px; padding: 6px 10px; }
+    }
+    .site-footer { text-align: center; font-size: 12px; color: #6b7280; line-height: 1.8;
+                   padding: 32px 16px 40px; border-top: 1px solid #e5e7eb; margin-top: 40px; background: #fff; }
+    .site-footer a { color: #047857; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .site-footer .ft-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-bottom: 10px; font-size: 13px; }
+
+    .tl { color: #047857; text-decoration: underline; text-underline-offset: 2px; }
+    .caution { font-size: 12px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+               padding: 10px 12px; line-height: 1.6; margin-top: 14px; }
+    .rank-gap td { text-align: center; color: #9ca3af; padding: 2px; }
+    .guide-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media(max-width:540px){ .guide-links { grid-template-columns: 1fr; } }
+    .guide-links a { display: block; font-size: 14px; font-weight: 600; color: #1f2937; background: #f9fafb;
+                     border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; line-height: 1.45; }
+    .guide-links a:hover { border-color: #03c75a; background: #fff; }
+    .guide-links a span { display: block; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px; }
     /* 본문 */
     .container { max-width: 780px; margin: 32px auto; padding: 0 16px 80px; }
     /* 카카오애드핏 배너 — 모바일(320x100)/데스크탑(728x90) 두 유닛을 같이 넣고 화면 폭으로 전환.
@@ -228,17 +256,22 @@
     .rank-me td:first-child { color: #1d4ed8; }
     .rank-table a { color: inherit; }
     .rank-table a:hover { color: #2563eb; text-decoration: underline; }
-    /* 푸터 */
-    .site-footer { text-align: center; font-size: 12px; color: #6b7280;
-                   padding: 32px 16px; border-top: 1px solid #e5e7eb; margin-top: 40px; }
-    .site-footer a { color: #03c75a; }
   </style>
 </head>
 <body>
 
 <header class="site-header">
-  <a class="logo" href="https://govmap.kr">공<span>지도</span></a>
-  <a class="back-btn" href="https://govmap.kr">← 지도로 돌아가기</a>
+  <div class="site-header-inner">
+    <a class="logo" href="/">공<span>지도</span></a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="/">지도</a>
+      <a href="/orgs/" class="on" aria-current="page">기관 목록</a>
+      <a href="/salary/">연봉 순위</a>
+      <a href="/eval/">경영평가</a>
+      <a href="/guide/">취업 가이드</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -246,13 +279,13 @@
 
   <!-- 브레드크럼 -->
   <nav class="breadcrumb">
-    <a href="https://govmap.kr">공지도</a> &rsaquo; 기타공공기관 &rsaquo; 한국개발연구원
+    <a href="/">공지도</a> &rsaquo; <a href="/orgs/">기관 목록</a> &rsaquo; <a href="/orgs/?type=%EA%B8%B0%ED%83%80%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80">기타공공기관</a> &rsaquo; 한국개발연구원
   </nav>
 
   <!-- 타이틀 카드 -->
   <div class="title-card">
     <span class="badge" style="background:#059669">기타공공기관</span>
-    <div class="org-name">한국개발연구원 <small style="font-size:16px;color:#6b7280">(KDI)</small></div>
+    <h1 class="org-name">한국개발연구원 <small style="font-size:16px;color:#6b7280">(KDI)</small></h1>
     <p class="org-desc">국가 경제 정책 수립을 지원하는 대표 싱크탱크로, 경제·재정·산업 분야 정책 연구와 자문을 수행합니다. 중장기 경제 전망, 재정 지속가능성 분석, 규제 영향 평가, 국제 경제 협력 연구를 통해 정부 주요 경제 정책 결정에 기여합니다.</p>
     <a class="map-btn" href="https://govmap.kr" onclick="gaEv('map_click')">
       🗺 지도에서 위치 보기
@@ -285,6 +318,22 @@
       
     </div>
     
+    
+  </div>
+
+  <!-- 전체 기관과 비교 -->
+  <div class="card">
+    <div class="card-title">전체 공공기관과 비교</div>
+    <p style="font-size:14px;color:#374151;line-height:1.75;">한국개발연구원의 신입 초봉 4,995만원은 초봉이 공시된 342개 공공기관 가운데 <strong>20위(상위 6%)</strong>입니다. 전체 중앙값(3,971만원)보다 1,024만원 높고, 같은 기타공공기관 254곳의 중앙값(3,872만원)과 비교하면 1,123만원 높습니다. 평균연봉은 344개 기관 중 <strong>72위</strong>이고, 평균 근속연수 12.1년은 전체 중앙값(10.9년)보다 1.2년 깁니다.</p>
+    <table style="margin-top:14px">
+      <thead><tr><th>항목</th><th>KDI</th><th>기타공공기관 중앙값</th><th>전체 중앙값</th></tr></thead>
+      <tbody>
+        <tr><td>신입 초봉</td><td><strong>4,995만원</strong></td><td>3,872만원</td><td>3,971만원</td></tr>
+        <tr><td>평균 연봉</td><td><strong>8,634만원</strong></td><td>6,783만원</td><td>7,103만원</td></tr>
+        <tr><td>평균 근속연수</td><td><strong>12.1년</strong></td><td>9.6년</td><td>10.9년</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:#6b7280;line-height:1.6;margin-top:10px;">평균연봉은 근속연수의 영향을 크게 받습니다. 읽는 방법은 <a class="tl" href="/guide/alio-salary-disclosure/">ALIO 연봉 공시 읽는 법</a>, 전체 순위는 <a class="tl" href="/salary/">공공기관 연봉 순위</a>에서 확인하세요.</p>
   </div>
 
   <!-- 연봉 시각화 (세로 막대) -->
@@ -363,6 +412,8 @@
     <div class="tags">
       <span class="tag tag-blue">의사소통능력</span><span class="tag tag-blue">수리능력</span><span class="tag tag-blue">문제해결능력</span><span class="tag tag-blue">디지털능력</span>
     </div>
+    
+    <p class="caution">이 기관의 시험과목은 최근 채용공고 원문과의 대조를 아직 마치지 못한 참고용 정보입니다. 실제 평가 영역과 과목은 <a class="tl" href="https://job.alio.go.kr/recruit.do?keyword=한국개발연구원" target="_blank" rel="noopener">채용공고</a>에서 반드시 확인하세요.</p>
   </div>
 
   <!-- 직렬별 전공과목 -->
@@ -372,6 +423,7 @@
       <thead><tr><th>직렬</th><th>관련 전공</th></tr></thead>
       <tbody><tr><td>연구</td><td>경제학·재정학·통계학 박사·석사</td></tr><tr><td>행정</td><td>경영, 행정</td></tr></tbody>
     </table>
+    
   </div>
 
   <!-- 전공 시험과목 -->
@@ -386,7 +438,7 @@
   <div class="card">
     <div class="card-title">전국 본사·지점·사업소</div>
     <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:12px;">한국개발연구원 본사는 <strong>세종 남세종로 263</strong>에 위치합니다.</p>
-    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:12px;">본사 단일 사업장으로 운영되며, 별도 지방 발령 없이 본사 근무가 기본입니다.</p>
+    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:12px;">현재 공지도에 등록된 사업장은 본사 한 곳입니다. 분원·지역사무소 유무는 아직 전수 확인 전이므로, 근무 예정지는 채용공고에서 확인하시기 바랍니다.</p>
     
     <div class="branch-intro">⚠️ 국가중요시설 및 기관 사정으로 지도에 표시되지 않거나 불명확하게 표시되는 사업장·지사가 있을 수 있어요.</div><ul class="branch-list"><li><strong>본원 (세종)</strong> — 세종 남세종로 263</li></ul>
   </div>
@@ -428,290 +480,77 @@
       <thead><tr><th>순위</th><th>기관명</th><th>신입연봉</th><th>평균연봉</th></tr></thead>
       <tbody>
         
-        <tr class="" data-ri="0">
+        <tr class="">
           <td>1</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%97%B0%EA%B5%AC%EC%9E%AC%EB%8B%A8/">한국연구재단</a></td>
+          <td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%B0%EA%B5%AC%EC%9E%AC%EB%8B%A8/">한국연구재단</a></td>
           <td>5,387만원</td>
           <td>9,576만원</td>
         </tr>
-        <tr class="" data-ri="1">
+        <tr class="">
           <td>2</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B5%AD%EB%B0%A9%EA%B3%BC%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C/">국방과학연구소</a></td>
+          <td><a href="/orgs/%EA%B5%AD%EB%B0%A9%EA%B3%BC%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C/">국방과학연구소</a></td>
           <td>5,215만원</td>
           <td>11,641만원</td>
         </tr>
-        <tr class="rank-me" data-ri="2">
+        <tr class="rank-me">
           <td>3</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EA%B0%9C%EB%B0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/">한국개발연구원 <span style="font-size:11px">(현재)</span></a></td>
+          <td>한국개발연구원 <span style="font-size:11px">(현재)</span></td>
           <td>4,995만원</td>
           <td>8,634만원</td>
         </tr>
-        <tr class="" data-ri="3">
+        <tr class="">
           <td>4</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%82%98%EB%85%B8%EA%B8%B0%EC%88%A0%EC%9B%90/">한국나노기술원</a></td>
+          <td><a href="/orgs/%ED%95%9C%EA%B5%AD%EB%82%98%EB%85%B8%EA%B8%B0%EC%88%A0%EC%9B%90/">한국나노기술원</a></td>
           <td>4,907만원</td>
           <td>11,329만원</td>
         </tr>
-        <tr class="" data-ri="4">
+        <tr class="">
           <td>5</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%8B%9C%ED%97%98%EC%9B%90/">한국산업기술시험원</a></td>
+          <td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%8B%9C%ED%97%98%EC%9B%90/">한국산업기술시험원</a></td>
           <td>4,873만원</td>
           <td>10,167만원</td>
         </tr>
-        <tr class="" data-ri="5">
-          <td>6</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B5%AD%EB%B0%A9%EA%B8%B0%EC%88%A0%ED%92%88%EC%A7%88%EC%9B%90/">국방기술품질원</a></td>
-          <td>4,847만원</td>
-          <td>9,388만원</td>
-        </tr>
-        <tr class="" data-ri="6">
-          <td>7</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%84%B8%EB%9D%BC%EB%AF%B9%EA%B8%B0%EC%88%A0%EC%9B%90/">한국세라믹기술원</a></td>
-          <td>4,717만원</td>
-          <td>9,958만원</td>
-        </tr>
-        <tr class="" data-ri="7">
-          <td>8</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/">과학기술정책연구원</a></td>
-          <td>4,697만원</td>
-          <td>7,441만원</td>
-        </tr>
-        <tr class="" data-ri="8">
-          <td>9</td>
-          <td><a href="https://govmap.kr/orgs/%EC%B0%BD%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">창업진흥원</a></td>
-          <td>4,682만원</td>
-          <td>7,291만원</td>
-        </tr>
-        <tr class="" data-ri="9">
-          <td>10</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%EB%B0%A9%EC%97%B0%EA%B5%AC%EC%9B%90/">한국국방연구원</a></td>
-          <td>4,629만원</td>
-          <td>9,732만원</td>
-        </tr>
-        <tr class="" data-ri="10">
-          <td>11</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%9C%A0%ED%86%B5%EC%9B%90/">한국중소벤처기업유통원</a></td>
-          <td>4,512만원</td>
-          <td>6,775만원</td>
-        </tr>
-        <tr class="" data-ri="11">
-          <td>12</td>
-          <td><a href="https://govmap.kr/orgs/%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%ED%8A%B9%EA%B5%AC%EC%A7%84%ED%9D%A5%EC%9E%AC%EB%8B%A8/">연구개발특구진흥재단</a></td>
-          <td>4,510만원</td>
-          <td>6,677만원</td>
-        </tr>
-        <tr class="" data-ri="12">
-          <td>13</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%A1%9C%EB%B4%87%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">한국로봇산업진흥원</a></td>
-          <td>4,441만원</td>
-          <td>8,047만원</td>
-        </tr>
-        <tr class="" data-ri="13">
-          <td>14</td>
-          <td><a href="https://govmap.kr/orgs/%EC%82%B0%EC%97%85%EC%97%B0%EA%B5%AC%EC%9B%90/">산업연구원</a></td>
-          <td>4,440만원</td>
-          <td>8,149만원</td>
-        </tr>
-        <tr class="" data-ri="14">
-          <td>15</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EA%B8%B0%ED%9A%8D%ED%8F%89%EA%B0%80%EC%9B%90/">한국산업기술기획평가원</a></td>
-          <td>4,437만원</td>
-          <td>9,453만원</td>
-        </tr>
-        <tr class="" data-ri="15">
-          <td>16</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EC%8B%9D%EC%9E%AC%EC%82%B0%EC%97%B0%EA%B5%AC%EC%9B%90/">한국지식재산연구원</a></td>
-          <td>4,430만원</td>
-          <td>7,455만원</td>
-        </tr>
-        <tr class="" data-ri="16">
-          <td>17</td>
-          <td><a href="https://govmap.kr/orgs/%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%A7%84%ED%9D%A5%EA%B3%B5%EB%8B%A8/">중소벤처기업진흥공단</a></td>
-          <td>4,406만원</td>
-          <td>8,838만원</td>
-        </tr>
-        <tr class="" data-ri="17">
-          <td>18</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EA%B8%B0%ED%9A%8D%ED%8F%89%EA%B0%80%EC%9B%90/">한국과학기술기획평가원</a></td>
-          <td>4,336만원</td>
-          <td>8,962만원</td>
-        </tr>
-        <tr class="" data-ri="18">
-          <td>19</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B8%B0%EC%B4%88%EA%B3%BC%ED%95%99%EC%97%B0%EA%B5%AC%EC%9B%90/">기초과학연구원</a></td>
-          <td>4,296만원</td>
-          <td>8,863만원</td>
-        </tr>
-        <tr class="" data-ri="19">
-          <td>20</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%B0%9C%EB%AA%85%EC%A7%84%ED%9D%A5%ED%9A%8C/">한국발명진흥회</a></td>
-          <td>4,285만원</td>
-          <td>7,137만원</td>
-        </tr>
-        <tr class="" data-ri="20">
-          <td>21</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%94%94%EC%9E%90%EC%9D%B8%EC%A7%84%ED%9D%A5%EC%9B%90/">한국디자인진흥원</a></td>
-          <td>4,258만원</td>
-          <td>6,688만원</td>
-        </tr>
-        <tr class="" data-ri="21">
-          <td>22</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/">한국산업기술진흥원</a></td>
-          <td>4,165만원</td>
-          <td>8,123만원</td>
-        </tr>
-        <tr class="" data-ri="22">
-          <td>23</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%A1%B0%ED%8F%90%EA%B3%B5%EC%82%AC/">한국조폐공사</a></td>
-          <td>4,084만원</td>
-          <td>9,389만원</td>
-        </tr>
-        <tr class="" data-ri="23">
-          <td>24</td>
-          <td><a href="https://govmap.kr/orgs/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%A0%95%EB%B3%B4%EC%A7%84%ED%9D%A5%EC%9B%90/">중소기업기술정보진흥원</a></td>
-          <td>3,972만원</td>
-          <td>6,622만원</td>
-        </tr>
-        <tr class="" data-ri="24">
-          <td>25</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%ED%83%84%EC%86%8C%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">한국탄소산업진흥원</a></td>
-          <td>3,964만원</td>
-          <td>7,896만원</td>
-        </tr>
-        <tr class="" data-ri="25">
-          <td>26</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%ED%8A%B9%ED%97%88%EC%A0%95%EB%B3%B4%EC%9B%90/">한국특허정보원</a></td>
-          <td>3,962만원</td>
-          <td>6,168만원</td>
-        </tr>
-        <tr class="" data-ri="26">
-          <td>27</td>
-          <td><a href="https://govmap.kr/orgs/%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%97%B0%EA%B5%AC%EC%9B%90/">중소벤처기업연구원</a></td>
-          <td>3,944만원</td>
-          <td>7,569만원</td>
-        </tr>
-        <tr class="" data-ri="27">
-          <td>28</td>
-          <td><a href="https://govmap.kr/orgs/%EB%8C%80%EC%99%B8%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/">대외경제정책연구원</a></td>
-          <td>3,855만원</td>
-          <td>7,775만원</td>
-        </tr>
-        <tr class="" data-ri="28">
-          <td>29</td>
-          <td><a href="https://govmap.kr/orgs/%EB%8C%80%ED%95%9C%EB%AC%B4%EC%97%AD%ED%88%AC%EC%9E%90%EC%A7%84%ED%9D%A5%EA%B3%B5%EC%82%AC(KOTRA)/">대한무역투자진흥공사(KOTRA)</a></td>
-          <td>3,817만원</td>
-          <td>10,940만원</td>
-        </tr>
-        <tr class="" data-ri="29">
-          <td>30</td>
-          <td><a href="https://govmap.kr/orgs/%EB%AC%B4%EC%97%AD%EC%95%88%EB%B3%B4%EA%B4%80%EB%A6%AC%EC%9B%90/">무역안보관리원</a></td>
-          <td>3,769만원</td>
-          <td>5,447만원</td>
-        </tr>
-        <tr class="" data-ri="30">
-          <td>31</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%82%AC%EC%97%85%ED%99%94%EC%A7%84%ED%9D%A5%EC%9B%90/">과학기술사업화진흥원</a></td>
-          <td>3,745만원</td>
-          <td>6,380만원</td>
-        </tr>
-        <tr class="" data-ri="31">
-          <td>32</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">공간정보산업진흥원</a></td>
-          <td>3,721만원</td>
-          <td>5,104만원</td>
-        </tr>
-        <tr class="" data-ri="32">
-          <td>33</td>
-          <td><a href="https://govmap.kr/orgs/(%EC%A3%BC)%EA%B3%B5%EC%98%81%ED%99%88%EC%87%BC%ED%95%91/">(주)공영홈쇼핑</a></td>
-          <td>3,681만원</td>
-          <td>7,627만원</td>
-        </tr>
-        <tr class="" data-ri="33">
-          <td>34</td>
-          <td><a href="https://govmap.kr/orgs/%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8%EC%8B%9C%EC%9E%A5%EC%A7%84%ED%9D%A5%EA%B3%B5%EB%8B%A8/">소상공인시장진흥공단</a></td>
-          <td>3,591만원</td>
-          <td>5,644만원</td>
-        </tr>
-        <tr class="" data-ri="34">
-          <td>35</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%ED%8A%B9%ED%97%88%EC%A0%84%EB%9E%B5%EA%B0%9C%EB%B0%9C%EC%9B%90/">한국특허전략개발원</a></td>
-          <td>3,554만원</td>
-          <td>7,534만원</td>
-        </tr>
-        <tr class="" data-ri="35">
-          <td>36</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%97%AC%EC%84%B1%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%9D%B8%EC%9C%A1%EC%84%B1%EC%9E%AC%EB%8B%A8/">한국여성과학기술인육성재단</a></td>
-          <td>3,533만원</td>
-          <td>5,389만원</td>
-        </tr>
-        <tr class="" data-ri="36">
-          <td>37</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%ED%8A%B9%ED%97%88%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/">한국특허기술진흥원</a></td>
-          <td>3,517만원</td>
-          <td>7,667만원</td>
-        </tr>
-        <tr class="" data-ri="37">
-          <td>38</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EA%B8%B0%EC%83%81%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%9B%90/">한국기상산업기술원</a></td>
-          <td>3,516만원</td>
-          <td>5,584만원</td>
-        </tr>
-        <tr class="" data-ri="38">
-          <td>39</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%A0%9C%ED%92%88%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9B%90/">한국제품안전관리원</a></td>
-          <td>3,438만원</td>
-          <td>4,990만원</td>
-        </tr>
-        <tr class="" data-ri="39">
-          <td>40</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EC%8B%9D%EC%9E%AC%EC%82%B0%EB%B3%B4%ED%98%B8%EC%9B%90/">한국지식재산보호원</a></td>
-          <td>3,294만원</td>
-          <td>6,072만원</td>
-        </tr>
-        <tr class="" data-ri="40">
-          <td>41</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%ED%92%88%EC%A7%88%EA%B4%80%EB%A6%AC%EC%9B%90/">공간정보품질관리원</a></td>
-          <td>3,048만원</td>
-          <td>6,611만원</td>
-        </tr>
-        <tr class="" data-ri="41">
-          <td>42</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%A1%B0%EC%84%B8%EC%9E%AC%EC%A0%95%EC%97%B0%EA%B5%AC%EC%9B%90/">한국조세재정연구원</a></td>
-          <td>3,033만원</td>
-          <td>8,583만원</td>
-        </tr>
       </tbody>
     </table>
-    <div class="rank-pager" id="rp-108" data-table="rt-108" data-start="1"></div>
+    <p style="font-size:13px;margin-top:12px;"><a class="tl" href="/orgs/?industry=%EC%82%B0%EC%97%85%C2%B7R%26D">산업·R&amp;D 산업군 42개 기관 전체 순위 보기 →</a></p>
+  </div>
+
+  <!-- 준비에 도움이 되는 가이드 -->
+  <div class="card">
+    <div class="card-title">지원 전에 읽어 볼 가이드</div>
+    <div class="guide-links">
+      <a href="/guide/regional-headquarters/">지역별 공공기관 본사 분포<span>같은 지역에서 지원할 수 있는 기관 찾기</span></a><a href="/guide/public-institution-types/">공기업·준정부기관·기타공공기관 차이<span>유형에 따라 달라지는 것들</span></a><a href="/guide/major-exam-subjects/">전공 필기 과목 분석<span>사무직·기술직 과목과 출제 방식</span></a><a href="/guide/how-to-choose/">지원 기관을 고르는 다섯 가지 기준<span>연봉·근무지·시험과목을 함께 보는 법</span></a>
+    </div>
   </div>
 
   <!-- 관련 기관 -->
   <div class="card">
-    <div class="card-title">같은 유형의 다른 기관</div>
-    <div class="related-grid"><a href="https://govmap.kr/orgs/%EA%B0%95%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90%EC%B9%98%EA%B3%BC%EB%B3%91%EC%9B%90/" class="rel-card">
+    <div class="card-title">세종에 본사를 둔 다른 공공기관</div>
+    <p style="font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:12px;">세종에는 한국개발연구원 외에 23개 공공기관의 본사가 있습니다. 초봉이 비슷한 순으로 표시했습니다.</p>
+    <div class="related-grid"><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">강원대학교치과병원</span>
-       <span class="rel-region">강원권</span>
-     </a><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%85%B8%EB%8F%99%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
+       <span class="rel-name">한국교통연구원</span>
+       <span class="rel-region">초봉 4,955만원</span>
+     </a><a href="/orgs/%EC%8B%A0%EC%9A%A9%EB%B3%B4%EC%A6%9D%EC%9E%AC%EB%8B%A8%EC%A4%91%EC%95%99%ED%9A%8C/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">한국노동연구원</span>
-       <span class="rel-region">충청권</span>
-     </a><a href="https://govmap.kr/orgs/%EC%84%9C%EB%AF%BC%EA%B8%88%EC%9C%B5%EC%A7%84%ED%9D%A5%EC%9B%90/" class="rel-card">
+       <span class="rel-name">신용보증재단중앙회</span>
+       <span class="rel-region">초봉 4,823만원</span>
+     </a><a href="/orgs/%EA%B5%AD%ED%86%A0%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">서민금융진흥원</span>
-       <span class="rel-region">수도권</span>
-     </a><a href="https://govmap.kr/orgs/%EA%B1%B4%EC%84%A4%EA%B7%BC%EB%A1%9C%EC%9E%90%EA%B3%B5%EC%A0%9C%ED%9A%8C/" class="rel-card">
+       <span class="rel-name">국토연구원</span>
+       <span class="rel-region">초봉 4,776만원</span>
+     </a><a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%82%AC%ED%9A%8C%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">건설근로자공제회</span>
-       <span class="rel-region">수도권</span>
-     </a><a href="https://govmap.kr/orgs/%EB%8C%80%EC%99%B8%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
+       <span class="rel-name">한국보건사회연구원</span>
+       <span class="rel-region">초봉 4,734만원</span>
+     </a><a href="/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">대외경제정책연구원</span>
-       <span class="rel-region">충청권</span>
-     </a><a href="https://govmap.kr/orgs/%ED%95%99%EA%B5%90%EB%B2%95%EC%9D%B8%ED%95%9C%EA%B5%AD%ED%8F%B4%EB%A6%AC%ED%85%8D/" class="rel-card">
+       <span class="rel-name">과학기술정책연구원</span>
+       <span class="rel-region">초봉 4,697만원</span>
+     </a><a href="/orgs/%EC%B0%BD%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">학교법인한국폴리텍</span>
-       <span class="rel-region">수도권</span>
+       <span class="rel-name">창업진흥원</span>
+       <span class="rel-region">초봉 4,682만원</span>
      </a></div>
   </div>
 
@@ -726,9 +565,20 @@
 </main>
 
 <footer class="site-footer">
-  <p>© 2026 <a href="https://govmap.kr">공지도</a> — 공무원·공기업 취준생을 위한 기관 정보 서비스</p>
-  <p style="margin-top:6px">데이터 기준: 2026년 공채 공고 / 오류 제보 환영</p>
-  <p style="margin-top:6px"><a href="https://govmap.kr/privacy/">개인정보처리방침</a> · 문의: <a href="mailto:acala8282@gmail.com">acala8282@gmail.com</a></p>
+  <div class="ft-links">
+    <a href="/">공공기관 지도</a>
+    <a href="/orgs/">기관 목록</a>
+    <a href="/salary/">연봉 순위</a>
+    <a href="/eval/">경영평가</a>
+    <a href="/guide/">취업 가이드</a>
+    <a href="/about/">소개</a>
+    <a href="/contact/">문의하기</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+  </div>
+  <p>© 2026 공지도 — 공기업·공무원 취업 준비생을 위한 기관 정보 서비스</p>
+  <p>연봉은 ALIO 공시 기준이며, 시험과목·근무지는 채용 회차에 따라 달라질 수 있습니다. 지원 전 반드시 최신 채용공고를 확인하세요.</p>
+  <p>문의: <a href="mailto:acala8282@gmail.com">acala8282@gmail.com</a></p>
 </footer>
 
 <!-- 신고 모달 -->
@@ -777,19 +627,6 @@ function toggleGroup(el) {
   if (icon) icon.textContent = group.classList.contains('group-collapsed') ? '▼' : '▲';
 }
 
-function showRankPage(pager, p) {
-  var tbl = document.getElementById(pager.getAttribute('data-table'));
-  if (!tbl) return;
-  var PER = 10;
-  Array.from(tbl.querySelectorAll('tbody tr')).forEach(function(r) {
-    var idx = parseInt(r.getAttribute('data-ri'), 10);
-    r.style.display = (idx >= (p - 1) * PER && idx < p * PER) ? '' : 'none';
-  });
-  Array.from(pager.querySelectorAll('.rp-btn')).forEach(function(btn) {
-    btn.classList.toggle('rp-active', parseInt(btn.getAttribute('data-page'), 10) === p);
-  });
-}
-
 // ── 오류 신고 모달 ──
 var REPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfMsbC-vS8JdVa9CPVwo0LXrQ1Hl2uGvwG99KI-z0pPvEfWTw/formResponse';
 var REPORT_ORG_NAME = '한국개발연구원';
@@ -830,27 +667,6 @@ function submitReport() {
   document.getElementById('report-done').style.display = '';
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.rank-pager[data-table]').forEach(function(pager) {
-    var tbl = document.getElementById(pager.getAttribute('data-table'));
-    if (!tbl) return;
-    var totalRows = tbl.querySelectorAll('tbody tr').length;
-    var pages = Math.ceil(totalRows / 10);
-    if (pages <= 1) { pager.style.display = 'none'; return; }
-    var sp = parseInt(pager.getAttribute('data-start'), 10) || 1;
-    var b = '';
-    for (var i = 1; i <= pages; i++) {
-      b += '<button class="rp-btn' + (i === sp ? ' rp-active' : '') + '" data-page="' + i + '">' + i + '</button>';
-    }
-    pager.innerHTML = b;
-    pager.addEventListener('click', function(e) {
-      var btn = e.target.closest ? e.target.closest('.rp-btn') : (e.target.classList.contains('rp-btn') ? e.target : null);
-      if (!btn) return;
-      showRankPage(pager, parseInt(btn.getAttribute('data-page'), 10));
-    });
-    showRankPage(pager, sp);
-  });
-});
 </script>
 </body>
 </html>

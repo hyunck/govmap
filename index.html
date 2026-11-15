@@ -151,6 +151,22 @@
            탭바에서는 아래 미디어쿼리가 다시 보이게 함(아이콘이 필요한 레이아웃이라) */
         .nav-item .icon { display: none; }
 
+        /* 콘텐츠 페이지(기관 목록·연봉 순위 등)로 가는 일반 링크. 탭 전환용 .nav-item과 달리
+           JS 핸들러가 없는 순수 <a>이며, 모바일 하단 탭바에서는 숨긴다(아래 미디어쿼리) */
+        .nav-sep { width: 1px; height: 18px; background: var(--border); margin: 0 8px; flex-shrink: 0; }
+        .nav-link {
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .nav-link:hover { color: #1f2937; background: #f3f4f6; }
+        @media (max-width: 1100px) { .nav-link { padding: 8px 8px; font-size: 13px; } .nav-sep { margin: 0 4px; } }
+
         /* === 사이드바 === */
         .sidebar {
             background: #fff;
@@ -1558,7 +1574,8 @@
             font-size: 12px;
             color: var(--text-secondary);
         }
-        .insight-footer-links a { color: var(--text-secondary); text-decoration: none; }
+        .insight-footer-links { flex-wrap: wrap; row-gap: 6px; }
+        .insight-footer-links a { color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
         .insight-footer-links a:hover { color: var(--primary); }
         .insight-footer-copy { font-size: 11px; color: #9ca3af; }
         @media (max-width: 768px) {
@@ -1598,7 +1615,18 @@
                 padding: 0 4px;
             }
             .insight-content-inner { padding: 16px 14px 32px; }
-            .insight-card-grid { grid-template-columns: 1fr; }
+            .insight-card-grid { grid-template-columns: 1fr; gap: 10px; }
+            .insight-card { min-height: 0; padding: 16px; }
+            .insight-card-img-wrap { margin: -16px -16px 14px; height: 150px; }
+            .insight-card--compact {
+                display: grid;
+                grid-template-columns: 40px 1fr;
+                column-gap: 12px;
+                align-items: center;
+            }
+            .insight-card--compact .insight-card-icon { grid-row: 1 / span 2; font-size: 26px; margin: 0; text-align: center; }
+            .insight-card--compact .insight-card-title { margin-bottom: 2px; }
+            .insight-footer { margin-top: 28px; padding-top: 18px; }
         }
         /* 인사이트 탭이 활성화된 동안엔 사이드바·지도만 숨김 — nav-bar는 이제 상단 가로바로
            모든 탭에서 공통으로 항상 보이므로 더 이상 숨길 필요 없음 */
@@ -1696,6 +1724,7 @@
                 box-shadow: none;
             }
             .nav-logo { display: none; }
+            .nav-link, .nav-sep { display: none; }
             .nav-item {
                 width: auto;
                 flex: 1;
@@ -2269,6 +2298,12 @@
                 <span class="icon">📊</span>
                 <span class="label">인사이트</span>
             </a>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <a class="nav-link" href="/orgs/">기관 목록</a>
+            <a class="nav-link" href="/salary/">연봉 순위</a>
+            <a class="nav-link" href="/eval/">경영평가</a>
+            <a class="nav-link" href="/guide/">취업 가이드</a>
+            <a class="nav-link" href="/about/">소개</a>
         </nav>
 
         <aside class="sidebar" id="sidebar">
@@ -2370,11 +2405,12 @@
 
             <div class="results-area">
                 <div class="results-header">
-                    <div class="results-count"><strong id="resultCount">0</strong>개 기관</div>
+                    <div class="results-count"><strong id="resultCount">344</strong>개 기관</div>
                     <button class="reset-btn" id="resetBtn">필터 초기화</button>
                 </div>
                 <div class="intro-tagline" style="padding:12px 14px 10px;font-size:12px;color:#6b7280;line-height:1.6;">
                     전국 344개 공기업·공공기관의 위치·연봉·채용정보를 지도에서 한눈에 비교하세요. 연봉·채용 정보는 ALIO 공시 기준으로 매년 갱신됩니다.
+                    <span style="display:block;margin-top:6px;"><a href="/orgs/" style="color:#047857;font-weight:600;text-decoration:none;">기관 목록</a> · <a href="/salary/" style="color:#047857;font-weight:600;text-decoration:none;">연봉 순위</a> · <a href="/guide/" style="color:#047857;font-weight:600;text-decoration:none;">취업 가이드</a></span>
                 </div>
                 <ul class="org-list" id="orgList"></ul>
                 <div style="padding:16px 14px 4px;border-top:1px solid #f3f4f6;font-size:12px;color:#6b7280;line-height:1.7;">
@@ -2395,369 +2431,25 @@
                 </div>
 
 
-                <!-- SEO: 전체 기관 목록 (정적 크롤링용, _inject_seo.js 자동 생성) -->
-                <details id="org-sitemap" style="padding:4px 14px 6px;border-top:1px solid #f3f4f6;">
-                  <summary style="font-size:11px;color:#c4c9d4;cursor:pointer;user-select:none;list-style:none;padding:4px 0;">전체 기관 목록</summary>
-                  <div style="margin-top:6px;">
-                    <div style="margin-bottom:8px;">
-                      <p style="font-size:10px;font-weight:600;color:#9ca3af;margin-bottom:4px;">공기업 (30개)</p>
-                      <div style="display:flex;flex-wrap:wrap;gap:2px 8px;">
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%80%EC%8A%A4%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국가스공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국전력공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EB%A0%A5%EC%9B%90%EC%9E%90%EB%A0%A5/" style="font-size:11px;color:#6b7280;">한국수력원자력</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A4%91%EB%B6%80%EB%B0%9C%EC%A0%84/" style="font-size:11px;color:#6b7280;">한국중부발전</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%84%9C%EB%B6%80%EB%B0%9C%EC%A0%84/" style="font-size:11px;color:#6b7280;">한국서부발전</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%82%A8%EB%B6%80%EB%B0%9C%EC%A0%84/" style="font-size:11px;color:#6b7280;">한국남부발전</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%99%EC%84%9C%EB%B0%9C%EC%A0%84/" style="font-size:11px;color:#6b7280;">한국동서발전</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%82%A8%EB%8F%99%EB%B0%9C%EC%A0%84/" style="font-size:11px;color:#6b7280;">한국남동발전</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EC%97%AD%EB%82%9C%EB%B0%A9%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국지역난방공사</a>
-                        <a href="/orgs/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">인천국제공항공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%B5%ED%95%AD%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국공항공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%84%9D%EC%9C%A0%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국석유공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%86%A0%EC%A7%80%EC%A3%BC%ED%83%9D%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국토지주택공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A1%B0%ED%8F%90%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국조폐공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%A7%88%EC%82%AC%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국마사회</a>
-                        <a href="/orgs/%EA%B0%95%EC%9B%90%EB%9E%9C%EB%93%9C/" style="font-size:11px;color:#6b7280;">강원랜드</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국도로공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%B2%A0%EB%8F%84%EA%B3%B5%EC%82%AC(%EC%BD%94%EB%A0%88%EC%9D%BC)/" style="font-size:11px;color:#6b7280;">한국철도공사(코레일)</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EC%9E%90%EC%9B%90%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국수자원공사</a>
-                        <a href="/orgs/%EC%A0%9C%EC%A3%BC%EA%B5%AD%EC%A0%9C%EC%9E%90%EC%9C%A0%EB%8F%84%EC%8B%9C%EA%B0%9C%EB%B0%9C%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">제주국제자유도시개발센터</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B6%80%EB%8F%99%EC%82%B0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국부동산원</a>
-                        <a href="/orgs/%EA%B7%B8%EB%9E%9C%EB%93%9C%EC%BD%94%EB%A6%AC%EC%95%84%EB%A0%88%EC%A0%80/" style="font-size:11px;color:#6b7280;">그랜드코리아레저</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B4%91%ED%95%B4%EA%B4%91%EC%97%85%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국광해광업공단</a>
-                        <a href="/orgs/%EC%97%90%EC%8A%A4%EC%95%8C(SR)/" style="font-size:11px;color:#6b7280;">에스알(SR)</a>
-                        <a href="/orgs/%ED%95%9C%EC%A0%84KPS/" style="font-size:11px;color:#6b7280;">한전KPS</a>
-                        <a href="/orgs/%ED%95%9C%EC%A0%84KDN/" style="font-size:11px;color:#6b7280;">한전KDN</a>
-                        <a href="/orgs/%EC%A3%BC%ED%83%9D%EB%8F%84%EC%8B%9C%EB%B3%B4%EC%A6%9D%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">주택도시보증공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%EA%B8%B0%EC%88%A0/" style="font-size:11px;color:#6b7280;">한국전력기술</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%80%EC%8A%A4%EA%B8%B0%EC%88%A0%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국가스기술공사</a>
-                        <a href="/orgs/%ED%95%B4%EC%96%91%ED%99%98%EA%B2%BD%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">해양환경공단</a>
-                      </div>
-                    </div>
-                    <div style="margin-bottom:8px;">
-                      <p style="font-size:10px;font-weight:600;color:#9ca3af;margin-bottom:4px;">준정부기관 (58개)</p>
-                      <div style="display:flex;flex-wrap:wrap;gap:2px 8px;">
-                        <a href="/orgs/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">국민연금공단</a>
-                        <a href="/orgs/%EA%B3%B5%EB%AC%B4%EC%9B%90%EC%97%B0%EA%B8%88%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">공무원연금공단</a>
-                        <a href="/orgs/%EC%84%9C%EC%9A%B8%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B8%B0%EB%85%90%EA%B5%AD%EB%AF%BC%EC%B2%B4%EC%9C%A1%EC%A7%84%ED%9D%A5%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">서울올림픽기념국민체육진흥공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B4%EC%97%AD%EB%B3%B4%ED%97%98%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국무역보험공사</a>
-                        <a href="/orgs/%EC%8B%A0%EC%9A%A9%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/" style="font-size:11px;color:#6b7280;">신용보증기금</a>
-                        <a href="/orgs/%EC%98%88%EA%B8%88%EB%B3%B4%ED%97%98%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">예금보험공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9E%90%EC%82%B0%EA%B4%80%EB%A6%AC%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국자산관리공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A3%BC%ED%83%9D%EA%B8%88%EC%9C%B5%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국주택금융공사</a>
-                        <a href="/orgs/%EA%B7%BC%EB%A1%9C%EB%B3%B5%EC%A7%80%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">근로복지공단</a>
-                        <a href="/orgs/%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%A7%84%ED%9D%A5%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">중소벤처기업진흥공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EA%B8%B0%EC%95%88%EC%A0%84%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국전기안전공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%80%EC%8A%A4%EC%95%88%EC%A0%84%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국가스안전공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국산업안전보건공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국도로교통공단</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">국립공원공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국환경공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%86%8D%EC%96%B4%EC%B4%8C%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국농어촌공사</a>
-                        <a href="/orgs/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">국민건강보험공단</a>
-                        <a href="/orgs/%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EC%8B%AC%EC%82%AC%ED%8F%89%EA%B0%80%EC%9B%90/" style="font-size:11px;color:#6b7280;">건강보험심사평가원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B4%80%EA%B4%91%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국관광공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EC%95%88%EC%A0%84%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국교통안전공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%90%EB%84%88%EC%A7%80%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국에너지공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EB%8B%A8%EC%A7%80%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국산업단지공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EC%9D%B8%EB%A0%A5%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국산업인력공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%8A%B9%EA%B0%95%EA%B8%B0%EC%95%88%EC%A0%84%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국승강기안전공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%86%8C%EB%B9%84%EC%9E%90%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국소비자원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%86%8D%EC%88%98%EC%82%B0%EC%8B%9D%ED%92%88%EC%9C%A0%ED%86%B5%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국농수산식품유통공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B0%A9%EC%86%A1%ED%86%B5%EC%8B%A0%EC%A0%84%ED%8C%8C%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국방송통신전파진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%B0%EA%B5%AC%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국연구재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9D%B8%ED%84%B0%EB%84%B7%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국인터넷진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EB%8A%A5%EC%A0%95%EB%B3%B4%EC%82%AC%ED%9A%8C%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국지능정보사회진흥원</a>
-                        <a href="/orgs/%EC%9A%B0%EC%B2%B4%EA%B5%AD%EB%AC%BC%EB%A5%98%EC%A7%80%EC%9B%90%EB%8B%A8/" style="font-size:11px;color:#6b7280;">우체국물류지원단</a>
-                        <a href="/orgs/%EC%9A%B0%EC%B2%B4%EA%B5%AD%EA%B8%88%EC%9C%B5%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">우체국금융개발원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국장학재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%AC%ED%9A%8C%EB%B3%B4%EC%9E%A5%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국사회보장정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%9A%A9%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국고용정보원</a>
-                        <a href="/orgs/%EC%B6%95%EC%82%B0%EB%AC%BC%ED%92%88%EC%A7%88%ED%8F%89%EA%B0%80%EC%9B%90/" style="font-size:11px;color:#6b7280;">축산물품질평가원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9E%AC%EC%A0%95%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국재정정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EB%AA%A9%EC%9B%90%EC%A0%95%EC%9B%90%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국수목원정원관리원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EB%A6%BC%EB%B3%B5%EC%A7%80%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국산림복지진흥원</a>
-                        <a href="/orgs/%EA%B5%AD%ED%86%A0%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">국토안전관리원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EA%B5%90%ED%86%B5%EC%95%88%EC%A0%84%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국해양교통안전공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%ED%9B%88%EB%B3%B5%EC%A7%80%EC%9D%98%EB%A3%8C%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국보훈복지의료공단</a>
-                        <a href="/orgs/%EA%B8%B0%EC%88%A0%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/" style="font-size:11px;color:#6b7280;">기술보증기금</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국산업기술진흥원</a>
-                        <a href="/orgs/%EB%8C%80%ED%95%9C%EB%AC%B4%EC%97%AD%ED%88%AC%EC%9E%90%EC%A7%84%ED%9D%A5%EA%B3%B5%EC%82%AC(KOTRA)/" style="font-size:11px;color:#6b7280;">대한무역투자진흥공사(KOTRA)</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%ED%86%A0%EC%A0%95%EB%B3%B4%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국국토정보공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EA%B8%B0%ED%9A%8D%ED%8F%89%EA%B0%80%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국산업기술기획평가원</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EC%83%9D%ED%83%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">국립생태원</a>
-                        <a href="/orgs/%EA%B5%AD%EA%B0%80%EC%B2%A0%EB%8F%84%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">국가철도공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%EA%B1%B0%EB%9E%98%EC%86%8C/" style="font-size:11px;color:#6b7280;">한국전력거래소</a>
-                        <a href="/orgs/%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8%EC%8B%9C%EC%9E%A5%EC%A7%84%ED%9D%A5%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">소상공인시장진흥공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%EC%A0%9C%ED%98%91%EB%A0%A5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국국제협력단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국환경산업기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%ED%99%98%EA%B2%BD%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국원자력환경공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%84%9D%EC%9C%A0%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국석유관리원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9E%A5%EC%95%A0%EC%9D%B8%EA%B3%A0%EC%9A%A9%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국장애인고용공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B2%95%EB%AC%B4%EB%B3%B4%ED%98%B8%EB%B3%B5%EC%A7%80%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국법무보호복지공단</a>
-                      </div>
-                    </div>
-                    <div style="margin-bottom:8px;">
-                      <p style="font-size:10px;font-weight:600;color:#9ca3af;margin-bottom:4px;">기타공공기관 (254개)</p>
-                      <div style="display:flex;flex-wrap:wrap;gap:2px 8px;">
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B0%A9%EC%86%A1%EA%B4%91%EA%B3%A0%EC%A7%84%ED%9D%A5%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국방송광고진흥공사</a>
-                        <a href="/orgs/%EC%9D%B8%EC%B2%9C%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">인천항만공사</a>
-                        <a href="/orgs/%EB%B6%80%EC%82%B0%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">부산항만공사</a>
-                        <a href="/orgs/%EC%97%AC%EC%88%98%EA%B4%91%EC%96%91%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">여수광양항만공사</a>
-                        <a href="/orgs/%EC%9A%B8%EC%82%B0%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">울산항만공사</a>
-                        <a href="/orgs/%EC%82%AC%EB%A6%BD%ED%95%99%EA%B5%90%EA%B5%90%EC%A7%81%EC%9B%90%EC%97%B0%EA%B8%88%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">사립학교교직원연금공단</a>
-                        <a href="/orgs/%EB%86%8D%EB%A6%BC%EC%88%98%EC%82%B0%EC%8B%9D%ED%92%88%EA%B5%90%EC%9C%A1%EB%AC%B8%ED%99%94%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">농림수산식품교육문화정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9E%84%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국임업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%AC%ED%95%99%EC%A7%84%ED%9D%A5%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국사학진흥재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9C%A1%ED%95%99%EC%88%A0%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국교육학술정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EB%B3%B5%EC%A7%80%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국청소년상담복지개발원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%B2%AD%EC%86%8C%EB%85%84%ED%99%9C%EB%8F%99%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국청소년활동진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%85%B8%EC%9D%B8%EC%9D%B8%EB%A0%A5%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국노인인력개발원</a>
-                        <a href="/orgs/%ED%95%99%EA%B5%90%EB%B2%95%EC%9D%B8%ED%95%9C%EA%B5%AD%ED%8F%B4%EB%A6%AC%ED%85%8D/" style="font-size:11px;color:#6b7280;">학교법인한국폴리텍</a>
-                        <a href="/orgs/%EC%9A%B0%ED%8E%B8%EC%82%AC%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">우편사업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EB%B3%B5%EC%A7%80%EC%9D%B8%EC%9E%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국보건복지인재원</a>
-                        <a href="/orgs/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">정보통신산업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B8%B0%EC%83%81%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국기상산업기술원</a>
-                        <a href="/orgs/%EC%BD%94%EB%A0%88%EC%9D%BC%EC%9C%A0%ED%86%B5/" style="font-size:11px;color:#6b7280;">코레일유통</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EC%9D%80%ED%96%89/" style="font-size:11px;color:#6b7280;">한국산업은행</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EC%B6%9C%EC%9E%85%EC%9D%80%ED%96%89/" style="font-size:11px;color:#6b7280;">한국수출입은행</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%88%AC%EC%9E%90%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국투자공사</a>
-                        <a href="/orgs/%EC%84%9C%EB%AF%BC%EA%B8%88%EC%9C%B5%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">서민금융진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B2%A4%EC%B2%98%ED%88%AC%EC%9E%90/" style="font-size:11px;color:#6b7280;">한국벤처투자</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%BC%ED%95%99%EC%B0%BD%EC%9D%98%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국과학창의재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9C%A1%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국교육개발원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95%ED%8F%89%EA%B0%80%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국교육과정평가원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%9C%EB%B0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국개발연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A1%B0%EC%84%B8%EC%9E%AC%EC%A0%95%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국조세재정연구원</a>
-                        <a href="/orgs/%EB%8C%80%EC%99%B8%EA%B2%BD%EC%A0%9C%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">대외경제정책연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%81%EC%97%85%EB%8A%A5%EB%A0%A5%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국직업능력연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%84%B8%EB%9D%BC%EB%AF%B9%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국세라믹기술원</a>
-                        <a href="/orgs/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">정보통신정책연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%9C%84%EC%9B%90%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국문화예술위원회</a>
-                        <a href="/orgs/%EC%98%81%ED%99%94%EC%A7%84%ED%9D%A5%EC%9C%84%EC%9B%90%ED%9A%8C/" style="font-size:11px;color:#6b7280;">영화진흥위원회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%96%B8%EB%A1%A0%EC%A7%84%ED%9D%A5%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국언론진흥재단</a>
-                        <a href="/orgs/%EA%B5%AD%EB%B0%A9%EA%B8%B0%EC%88%A0%ED%92%88%EC%A7%88%EC%9B%90/" style="font-size:11px;color:#6b7280;">국방기술품질원</a>
-                        <a href="/orgs/%EA%B5%AD%EA%B0%80%EC%9C%A0%EC%82%B0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">국가유산진흥원</a>
-                        <a href="/orgs/%EC%98%88%EC%88%A0%EC%9D%98%EC%A0%84%EB%8B%B9/" style="font-size:11px;color:#6b7280;">예술의전당</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EB%B0%95%EB%AC%BC%EA%B4%80%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">국립박물관문화재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B8%ED%99%94%EA%B4%80%EA%B4%91%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국문화관광연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%B6%9C%ED%8C%90%EB%AC%B8%ED%99%94%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국출판문화산업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%BD%98%ED%85%90%EC%B8%A0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국콘텐츠진흥원</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">국립아시아문화전당재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%90%EB%84%88%EC%A7%80%EA%B8%B0%EC%88%A0%ED%8F%89%EA%B0%80%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국에너지기술평가원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EA%B8%B0%ED%9A%8D%ED%8F%89%EA%B0%80%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국과학기술기획평가원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%82%AC%ED%9A%8C%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국보건사회연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%9D%98%EB%A3%8C%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국보건의료연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국보건산업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%83%9D%EB%AA%85%EC%A1%B4%EC%A4%91%ED%9D%AC%EB%A7%9D%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국생명존중희망재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국환경연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%86%8D%EC%B4%8C%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국농촌경제연구원</a>
-                        <a href="/orgs/%EC%B6%95%EC%82%B0%ED%99%98%EA%B2%BD%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">축산환경관리원</a>
-                        <a href="/orgs/%EC%88%98%EB%8F%84%EA%B6%8C%EB%A7%A4%EB%A6%BD%EC%A7%80%EA%B4%80%EB%A6%AC%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">수도권매립지관리공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B8%B0%EC%88%A0%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90/" style="font-size:11px;color:#6b7280;">한국기술교육대학교</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EA%B5%90%EC%9C%A1%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국고용노동교육원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%85%B8%EB%8F%99%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국노동연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국사회적기업진흥원</a>
-                        <a href="/orgs/%EA%B1%B4%EC%84%A4%EA%B7%BC%EB%A1%9C%EC%9E%90%EA%B3%B5%EC%A0%9C%ED%9A%8C/" style="font-size:11px;color:#6b7280;">건설근로자공제회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%94%94%EC%9E%90%EC%9D%B8%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국디자인진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%8B%9D%ED%92%88%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9D%B8%EC%A6%9D%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국식품안전관리인증원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%8B%9D%ED%92%88%EC%82%B0%EC%97%85%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국식품산업클러스터진흥원</a>
-                        <a href="/orgs/(%EC%82%AC)%EB%82%A8%EB%B6%81%EA%B5%90%EB%A5%98%ED%98%91%EB%A0%A5%EC%A7%80%EC%9B%90%ED%98%91%ED%9A%8C/" style="font-size:11px;color:#6b7280;">(사)남북교류협력지원협회</a>
-                        <a href="/orgs/(%EC%9E%AC)%EC%98%88%EC%88%A0%EA%B2%BD%EC%98%81%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">(재)예술경영지원센터</a>
-                        <a href="/orgs/(%EC%9E%AC)%EC%9A%B0%EC%B2%B4%EA%B5%AD%EC%8B%9C%EC%84%A4%EA%B4%80%EB%A6%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">(재)우체국시설관리단</a>
-                        <a href="/orgs/(%EC%9E%AC)%EC%9D%BC%EC%A0%9C%EA%B0%95%EC%A0%9C%EB%8F%99%EC%9B%90%ED%94%BC%ED%95%B4%EC%9E%90%EC%A7%80%EC%9B%90%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">(재)일제강제동원피해자지원재단</a>
-                        <a href="/orgs/(%EC%9E%AC)%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%9D%98%EB%A3%8C%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">(재)한국보건의료정보원</a>
-                        <a href="/orgs/(%EC%9E%AC)%ED%95%9C%EA%B5%AD%ED%86%B5%EA%B3%84%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">(재)한국통계정보원</a>
-                        <a href="/orgs/(%EC%9E%AC)%ED%95%9C%EA%B5%AD%ED%86%B5%EA%B3%84%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">(재)한국통계진흥원</a>
-                        <a href="/orgs/(%EC%A3%BC)%EA%B3%B5%EC%98%81%ED%99%88%EC%87%BC%ED%95%91/" style="font-size:11px;color:#6b7280;">(주)공영홈쇼핑</a>
-                        <a href="/orgs/88%EA%B4%80%EA%B4%91%EA%B0%9C%EB%B0%9C(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">88관광개발(주)</a>
-                        <a href="/orgs/%EA%B0%80%EB%8D%95%EB%8F%84%EC%8B%A0%EA%B3%B5%ED%95%AD%EA%B1%B4%EC%84%A4%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">가덕도신공항건설공단</a>
-                        <a href="/orgs/%EA%B0%80%EC%B6%95%EC%9C%84%EC%83%9D%EB%B0%A9%EC%97%AD%EC%A7%80%EC%9B%90%EB%B3%B8%EB%B6%80/" style="font-size:11px;color:#6b7280;">가축위생방역지원본부</a>
-                        <a href="/orgs/%EA%B0%95%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">강원대학교병원</a>
-                        <a href="/orgs/%EA%B0%95%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90%EC%B9%98%EA%B3%BC%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">강원대학교치과병원</a>
-                        <a href="/orgs/%EA%B1%B4%EC%B6%95%EA%B3%B5%EA%B0%84%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">건축공간연구원</a>
-                        <a href="/orgs/%EA%B2%8C%EC%9E%84%EB%AC%BC%EA%B4%80%EB%A6%AC%EC%9C%84%EC%9B%90%ED%9A%8C/" style="font-size:11px;color:#6b7280;">게임물관리위원회</a>
-                        <a href="/orgs/%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">경북대학교병원</a>
-                        <a href="/orgs/%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EC%B9%98%EA%B3%BC%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">경북대학교치과병원</a>
-                        <a href="/orgs/%EA%B2%BD%EC%83%81%EA%B5%AD%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">경상국립대학교병원</a>
-                        <a href="/orgs/%EA%B2%BD%EC%A0%9C%EC%9D%B8%EB%AC%B8%EC%82%AC%ED%9A%8C%EC%97%B0%EA%B5%AC%ED%9A%8C/" style="font-size:11px;color:#6b7280;">경제인문사회연구회</a>
-                        <a href="/orgs/%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">공간정보산업진흥원</a>
-                        <a href="/orgs/%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%ED%92%88%EC%A7%88%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">공간정보품질관리원</a>
-                        <a href="/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%82%AC%EC%97%85%ED%99%94%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">과학기술사업화진흥원</a>
-                        <a href="/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">과학기술정책연구원</a>
-                        <a href="/orgs/%EA%B5%AD%EA%B0%80%EC%83%9D%EB%AA%85%EC%9C%A4%EB%A6%AC%EC%A0%95%EC%B1%85%EC%9B%90/" style="font-size:11px;color:#6b7280;">국가생명윤리정책원</a>
-                        <a href="/orgs/%EA%B5%AD%EA%B0%80%EC%95%84%EB%8F%99%EA%B6%8C%EB%A6%AC%EB%B3%B4%EC%9E%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">국가아동권리보장원</a>
-                        <a href="/orgs/%EA%B5%AD%EA%B0%80%ED%8F%89%EC%83%9D%EA%B5%90%EC%9C%A1%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">국가평생교육진흥원</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EA%B4%91%EC%A3%BC%EA%B3%BC%ED%95%99%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립광주과학관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EB%82%99%EB%8F%99%EA%B0%95%EC%83%9D%EB%AC%BC%EC%9E%90%EC%9B%90%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립낙동강생물자원관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EB%86%8D%EC%97%85%EB%B0%95%EB%AC%BC%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립농업박물관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EB%8C%80%EA%B5%AC%EA%B3%BC%ED%95%99%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립대구과학관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EB%B6%80%EC%82%B0%EA%B3%BC%ED%95%99%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립부산과학관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EC%95%94%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">국립암센터</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EC%9A%B8%EC%A7%84%ED%95%B4%EC%96%91%EA%B3%BC%ED%95%99%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립울진해양과학관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EC%9D%B8%EC%B2%9C%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립인천해양박물관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EC%9D%98%EB%A3%8C%EC%9B%90/" style="font-size:11px;color:#6b7280;">국립중앙의료원</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%ED%95%AD%EA%B3%B5%EB%B0%95%EB%AC%BC%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립항공박물관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립해양박물관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EC%83%9D%EB%AC%BC%EC%9E%90%EC%9B%90%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립해양생물자원관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%A6%BD%ED%98%B8%EB%82%A8%EA%B6%8C%EC%83%9D%EB%AC%BC%EC%9E%90%EC%9B%90%EA%B4%80/" style="font-size:11px;color:#6b7280;">국립호남권생물자원관</a>
-                        <a href="/orgs/%EA%B5%AD%EB%B0%A9%EA%B3%BC%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C/" style="font-size:11px;color:#6b7280;">국방과학연구소</a>
-                        <a href="/orgs/%EA%B5%AD%EB%B0%A9%EC%A0%84%EC%A7%81%EA%B5%90%EC%9C%A1%EC%9B%90/" style="font-size:11px;color:#6b7280;">국방전직교육원</a>
-                        <a href="/orgs/%EA%B5%AD%EC%95%85%EB%B0%A9%EC%86%A1/" style="font-size:11px;color:#6b7280;">국악방송</a>
-                        <a href="/orgs/%EA%B5%AD%EC%A0%9C%EB%B0%A9%EC%86%A1%EA%B5%90%EB%A5%98%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">국제방송교류재단</a>
-                        <a href="/orgs/%EA%B5%AD%EC%A0%9C%EC%8B%9D%EB%AC%BC%EA%B2%80%EC%97%AD%EC%9D%B8%EC%A6%9D%EC%9B%90/" style="font-size:11px;color:#6b7280;">국제식물검역인증원</a>
-                        <a href="/orgs/%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">국토교통과학기술진흥원</a>
-                        <a href="/orgs/%EA%B5%AD%ED%86%A0%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">국토연구원</a>
-                        <a href="/orgs/%EA%B8%B0%EC%B4%88%EA%B3%BC%ED%95%99%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">기초과학연구원</a>
-                        <a href="/orgs/%EB%85%B8%EC%82%AC%EB%B0%9C%EC%A0%84%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">노사발전재단</a>
-                        <a href="/orgs/%EB%86%8D%EB%A6%BC%EC%8B%9D%ED%92%88%EA%B8%B0%EC%88%A0%EA%B8%B0%ED%9A%8D%ED%8F%89%EA%B0%80%EC%9B%90/" style="font-size:11px;color:#6b7280;">농림식품기술기획평가원</a>
-                        <a href="/orgs/%EB%86%8D%EC%97%85%EC%A0%95%EC%B1%85%EB%B3%B4%ED%97%98%EA%B8%88%EC%9C%B5%EC%9B%90/" style="font-size:11px;color:#6b7280;">농업정책보험금융원</a>
-                        <a href="/orgs/%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EC%B2%A8%EB%8B%A8%EC%9D%98%EB%A3%8C%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">대구경북첨단의료산업진흥재단</a>
-                        <a href="/orgs/%EB%8C%80%ED%95%9C%EB%B2%95%EB%A5%A0%EA%B5%AC%EC%A1%B0%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">대한법률구조공단</a>
-                        <a href="/orgs/%EB%8C%80%ED%95%9C%EC%84%9D%ED%83%84%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">대한석탄공사</a>
-                        <a href="/orgs/%EB%8C%80%ED%95%9C%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%B2%B4%EC%9C%A1%ED%9A%8C/" style="font-size:11px;color:#6b7280;">대한장애인체육회</a>
-                        <a href="/orgs/%EB%8C%80%ED%95%9C%EC%A0%81%EC%8B%AD%EC%9E%90%EC%82%AC/" style="font-size:11px;color:#6b7280;">대한적십자사</a>
-                        <a href="/orgs/%EB%8C%80%ED%95%9C%EC%B2%B4%EC%9C%A1%ED%9A%8C/" style="font-size:11px;color:#6b7280;">대한체육회</a>
-                        <a href="/orgs/%EB%8F%85%EB%A6%BD%EA%B8%B0%EB%85%90%EA%B4%80/" style="font-size:11px;color:#6b7280;">독립기념관</a>
-                        <a href="/orgs/%EB%8F%99%EB%B6%81%EC%95%84%EC%97%AD%EC%82%AC%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">동북아역사재단</a>
-                        <a href="/orgs/%EB%AC%B4%EC%97%AD%EC%95%88%EB%B3%B4%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">무역안보관리원</a>
-                        <a href="/orgs/%EB%AF%BC%EC%A3%BC%ED%99%94%EC%9A%B4%EB%8F%99%EA%B8%B0%EB%85%90%EC%82%AC%EC%97%85%ED%9A%8C/" style="font-size:11px;color:#6b7280;">민주화운동기념사업회</a>
-                        <a href="/orgs/%EB%B6%80%EC%82%B0%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">부산대학교병원</a>
-                        <a href="/orgs/%EB%B6%80%EC%82%B0%EB%8C%80%ED%95%99%EA%B5%90%EC%B9%98%EA%B3%BC%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">부산대학교치과병원</a>
-                        <a href="/orgs/%EB%B6%81%ED%95%9C%EC%9D%B4%ED%83%88%EC%A3%BC%EB%AF%BC%EC%A7%80%EC%9B%90%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">북한이탈주민지원재단</a>
-                        <a href="/orgs/%EC%82%B0%EC%97%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">산업연구원</a>
-                        <a href="/orgs/%EC%83%88%EB%A7%8C%EA%B8%88%EA%B0%9C%EB%B0%9C%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">새만금개발공사</a>
-                        <a href="/orgs/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">서울대학교병원</a>
-                        <a href="/orgs/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EC%B9%98%EA%B3%BC%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">서울대학교치과병원</a>
-                        <a href="/orgs/%EC%84%B8%EC%A2%85%ED%95%99%EB%8B%B9%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">세종학당재단</a>
-                        <a href="/orgs/%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%9C%A4%EB%A6%AC%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">스포츠윤리센터</a>
-                        <a href="/orgs/%EC%8B%9C%EC%B2%AD%EC%9E%90%EB%AF%B8%EB%94%94%EC%96%B4%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">시청자미디어재단</a>
-                        <a href="/orgs/%EC%8B%9D%ED%92%88%EC%95%88%EC%A0%84%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">식품안전정보원</a>
-                        <a href="/orgs/%EC%8B%A0%EC%9A%A9%EB%B3%B4%EC%A6%9D%EC%9E%AC%EB%8B%A8%EC%A4%91%EC%95%99%ED%9A%8C/" style="font-size:11px;color:#6b7280;">신용보증재단중앙회</a>
-                        <a href="/orgs/%EC%95%84%EC%8B%9C%EC%95%84%C2%B7%ED%83%9C%ED%8F%89%EC%96%91%EA%B2%BD%EC%A0%9C%ED%98%91%EB%A0%A5%EC%B2%B4%20%EA%B8%B0%ED%9B%84%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">아시아·태평양경제협력체 기후센터</a>
-                        <a href="/orgs/%EC%96%91%EC%9C%A1%EB%B9%84%EC%9D%B4%ED%96%89%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">양육비이행관리원</a>
-                        <a href="/orgs/%EC%97%90%EB%84%88%EC%A7%80%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">에너지경제연구원</a>
-                        <a href="/orgs/%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%ED%8A%B9%EA%B5%AC%EC%A7%84%ED%9D%A5%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">연구개발특구진흥재단</a>
-                        <a href="/orgs/%EC%98%81%EC%83%81%EB%AC%BC%EB%93%B1%EA%B8%89%EC%9C%84%EC%9B%90%ED%9A%8C/" style="font-size:11px;color:#6b7280;">영상물등급위원회</a>
-                        <a href="/orgs/%EC%98%A4%EC%86%A1%EC%B2%A8%EB%8B%A8%EC%9D%98%EB%A3%8C%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">오송첨단의료산업진흥재단</a>
-                        <a href="/orgs/%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B4%80%ED%8F%89%EA%B0%80%EC%9D%B8%EC%A6%9D%EC%9B%90/" style="font-size:11px;color:#6b7280;">의료기관평가인증원</a>
-                        <a href="/orgs/%EC%9E%90%EB%8F%99%EC%B0%A8%EC%86%90%ED%95%B4%EB%B0%B0%EC%83%81%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">자동차손해배상진흥원</a>
-                        <a href="/orgs/%EC%9E%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%EA%B1%B4%EC%84%A4%EA%B8%B0%EC%88%A0%EA%B5%90%EC%9C%A1%EC%9B%90/" style="font-size:11px;color:#6b7280;">재단법인 건설기술교육원</a>
-                        <a href="/orgs/%EC%9E%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%EB%8C%80%ED%95%9C%EA%B1%B4%EC%84%A4%EA%B8%B0%EA%B3%84%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">재단법인 대한건설기계안전관리원</a>
-                        <a href="/orgs/%EC%9E%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%EC%9E%A5%EC%95%A0%EC%9D%B8%EA%B8%B0%EC%97%85%EC%A2%85%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">재단법인 장애인기업종합지원센터</a>
-                        <a href="/orgs/%EC%9E%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%ED%95%9C%EA%B5%AD%EA%B3%B5%EA%B3%B5%EC%A1%B0%EC%A7%81%EC%9D%80%ED%96%89/" style="font-size:11px;color:#6b7280;">재단법인 한국공공조직은행</a>
-                        <a href="/orgs/%EC%9E%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%ED%95%9C%EA%B5%AD%EC%97%90%EB%84%88%EC%A7%80%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">재단법인 한국에너지재단</a>
-                        <a href="/orgs/%EC%9E%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%ED%95%9C%EA%B5%AD%EC%9E%90%ED%99%9C%EB%B3%B5%EC%A7%80%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">재단법인 한국자활복지개발원</a>
-                        <a href="/orgs/%EC%9E%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%ED%95%9C%EA%B5%AD%EC%9E%A5%EA%B8%B0%EC%A1%B0%EC%A7%81%EA%B8%B0%EC%A6%9D%EC%9B%90/" style="font-size:11px;color:#6b7280;">재단법인 한국장기조직기증원</a>
-                        <a href="/orgs/%EC%9E%AC%EC%99%B8%EB%8F%99%ED%8F%AC%ED%98%91%EB%A0%A5%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">재외동포협력센터</a>
-                        <a href="/orgs/%EC%A0%84%EA%B5%AD%EC%9E%AC%ED%95%B4%EA%B5%AC%ED%98%B8%ED%98%91%ED%9A%8C/" style="font-size:11px;color:#6b7280;">전국재해구호협회</a>
-                        <a href="/orgs/%EC%A0%84%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">전남대학교병원</a>
-                        <a href="/orgs/%EC%A0%84%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">전북대학교병원</a>
-                        <a href="/orgs/%EC%A0%84%EC%9F%81%EA%B8%B0%EB%85%90%EC%82%AC%EC%97%85%ED%9A%8C/" style="font-size:11px;color:#6b7280;">전쟁기념사업회</a>
-                        <a href="/orgs/%EC%A0%95%EB%B6%80%EB%B2%95%EB%AC%B4%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">정부법무공단</a>
-                        <a href="/orgs/%EC%A0%9C%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">제주대학교병원</a>
-                        <a href="/orgs/%EC%A3%BC%ED%83%9D%EA%B4%80%EB%A6%AC%EA%B3%B5%EB%8B%A8(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">주택관리공단(주)</a>
-                        <a href="/orgs/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%A0%95%EB%B3%B4%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">중소기업기술정보진흥원</a>
-                        <a href="/orgs/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89/" style="font-size:11px;color:#6b7280;">중소기업은행</a>
-                        <a href="/orgs/%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">중소벤처기업연구원</a>
-                        <a href="/orgs/%EC%A4%91%EC%95%99%EC%82%AC%ED%9A%8C%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9B%90/" style="font-size:11px;color:#6b7280;">중앙사회서비스원</a>
-                        <a href="/orgs/%EC%B0%A8%EC%84%B8%EB%8C%80%EC%88%98%EC%B9%98%EC%98%88%EB%B3%B4%EB%AA%A8%EB%8D%B8%EA%B0%9C%EB%B0%9C%EC%82%AC%EC%97%85%EB%8B%A8/" style="font-size:11px;color:#6b7280;">차세대수치예보모델개발사업단</a>
-                        <a href="/orgs/%EC%B0%BD%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">창업진흥원</a>
-                        <a href="/orgs/%EC%B6%A9%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">충남대학교병원</a>
-                        <a href="/orgs/%EC%B6%A9%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" style="font-size:11px;color:#6b7280;">충북대학교병원</a>
-                        <a href="/orgs/%EC%BD%94%EB%A0%88%EC%9D%BC%EA%B4%80%EA%B4%91%EA%B0%9C%EB%B0%9C(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">코레일관광개발(주)</a>
-                        <a href="/orgs/%EC%BD%94%EB%A0%88%EC%9D%BC%EB%84%A4%ED%8A%B8%EC%9B%8D%EC%8A%A4(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">코레일네트웍스(주)</a>
-                        <a href="/orgs/%EC%BD%94%EB%A0%88%EC%9D%BC%EB%A1%9C%EC%A7%80%EC%8A%A4(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">코레일로지스(주)</a>
-                        <a href="/orgs/%EC%BD%94%EB%A0%88%EC%9D%BC%ED%85%8C%ED%81%AC(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">코레일테크(주)</a>
-                        <a href="/orgs/%ED%83%9C%EA%B6%8C%EB%8F%84%EC%A7%84%ED%9D%A5%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">태권도진흥재단</a>
-                        <a href="/orgs/%ED%86%B5%EC%9D%BC%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">통일연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B1%B4%EA%B0%95%EA%B0%80%EC%A0%95%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국건강가정진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국건강증진개발원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%A0%84%EB%B2%88%EC%97%AD%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국고전번역원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%B5%EC%98%88%EB%94%94%EC%9E%90%EC%9D%B8%EB%AC%B8%ED%99%94%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국공예디자인문화진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%B5%EC%A0%95%EA%B1%B0%EB%9E%98%EC%A1%B0%EC%A0%95%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국공정거래조정원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B4%80%EC%84%B8%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국관세정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국교통연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%EB%B0%A9%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국국방연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%EC%A0%9C%EA%B5%90%EB%A5%98%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국국제교류재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%EC%A0%9C%EB%B3%B4%EA%B1%B4%EC%9D%98%EB%A3%8C%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국국제보건의료재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%82%98%EB%85%B8%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국나노기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%86%8D%EC%97%85%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국농업기술진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국데이터산업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B3%B5%EC%82%AC%EC%84%9C%EB%B9%84%EC%8A%A4(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">한국도로공사서비스(주)</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%84%EB%B0%95%EB%AC%B8%EC%A0%9C%EC%98%88%EB%B0%A9%EC%B9%98%EC%9C%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국도박문제예방치유원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%93%B1%EC%82%B0%C2%B7%ED%8A%B8%EB%A0%88%ED%82%B9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0/" style="font-size:11px;color:#6b7280;">한국등산·트레킹지원센터</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%A1%9C%EB%B4%87%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국로봇산업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%A7%88%EC%95%BD%ED%87%B4%EC%B9%98%EC%9A%B4%EB%8F%99%EB%B3%B8%EB%B6%80/" style="font-size:11px;color:#6b7280;">한국마약퇴치운동본부</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B8%ED%95%99%EB%B2%88%EC%97%AD%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국문학번역원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EA%B5%90%EC%9C%A1%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국문화예술교육진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B8%ED%99%94%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국문화정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B8%ED%99%94%EC%A7%84%ED%9D%A5%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국문화진흥주식회사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%BC%EA%B8%B0%EC%88%A0%EC%9D%B8%EC%A6%9D%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국물기술인증원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B0%9C%EB%AA%85%EC%A7%84%ED%9D%A5%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국발명진흥회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B2%95%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국법제연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%9D%98%EB%A3%8C%EC%9D%B8%EA%B5%AD%EA%B0%80%EC%8B%9C%ED%97%98%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국보건의료인국가시험원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%AC%ED%9A%8C%EB%B3%B5%EC%A7%80%ED%98%91%EC%9D%98%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국사회복지협의회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%8B%9C%ED%97%98%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국산업기술시험원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%83%81%ED%95%98%EC%88%98%EB%8F%84%ED%98%91%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국상하수도협회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%86%8C%EB%B0%A9%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국소방산업기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EC%82%B0%EC%9E%90%EC%9B%90%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국수산자원공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EC%9E%90%EC%9B%90%EC%A1%B0%EC%82%AC%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국수자원조사기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%8A%A4%ED%8F%AC%EC%B8%A0%EB%A0%88%EC%A0%80(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">한국스포츠레저(주)</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%96%91%EC%84%B1%ED%8F%89%EB%93%B1%EA%B5%90%EC%9C%A1%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국양성평등교육진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%96%B4%EC%B4%8C%EC%96%B4%ED%95%AD%EA%B3%B5%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국어촌어항공단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%90%EB%84%88%EC%A7%80%EC%A0%95%EB%B3%B4%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국에너지정보문화재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%AC%EC%84%B1%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%9D%B8%EC%9C%A1%EC%84%B1%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국여성과학기술인육성재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%AC%EC%84%B1%EC%9D%B8%EA%B6%8C%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국여성인권진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%AC%EC%84%B1%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국여성정책연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%98%81%EC%83%81%EC%9E%90%EB%A3%8C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국영상자료원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%98%81%EC%9C%A0%EC%95%84%EB%B3%B4%EC%9C%A1%C2%B7%EA%B5%90%EC%9C%A1%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국영유아보육·교육진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%98%88%EC%88%A0%EC%9D%B8%EB%B3%B5%EC%A7%80%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국예술인복지재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%82%B0%EC%A7%80%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국원산지정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%95%88%EC%A0%84%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국원자력안전기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%95%88%EC%A0%84%EC%9E%AC%EB%8B%A8/" style="font-size:11px;color:#6b7280;">한국원자력안전재단</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%9D%98%ED%95%99%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국원자력의학원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%ED%86%B5%EC%A0%9C%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국원자력통제기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0%EC%95%88%EC%A0%84%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국의료기기안전정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9D%98%EB%A3%8C%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95%EC%A4%91%EC%9E%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국의료분쟁조정중재원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9D%98%EC%95%BD%ED%92%88%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국의약품안전관리원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9E%A1%EC%9B%94%EB%93%9C/" style="font-size:11px;color:#6b7280;">한국잡월드</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9E%A5%EC%95%A0%EC%9D%B8%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국장애인개발원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%80%EC%9E%91%EA%B6%8C%EB%B3%B4%ED%98%B8%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국저작권보호원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%80%EC%9E%91%EA%B6%8C%EC%9C%84%EC%9B%90%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국저작권위원회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%EA%B5%AD%EC%A0%9C%EC%9B%90%EC%9E%90%EB%A0%A5%EB%8C%80%ED%95%99%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90/" style="font-size:11px;color:#6b7280;">한국전력국제원자력대학원대학교</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%9C%ED%92%88%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국제품안전관리원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EC%9C%A0%ED%86%B5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국중소벤처기업유통원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EC%8B%9D%EC%9E%AC%EC%82%B0%EB%B3%B4%ED%98%B8%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국지식재산보호원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EC%8B%9D%EC%9E%AC%EC%82%B0%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국지식재산연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%B2%AD%EC%86%8C%EB%85%84%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국청소년정책연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%B2%B4%EC%9C%A1%EC%82%B0%EC%97%85%EA%B0%9C%EB%B0%9C(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">한국체육산업개발(주)</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%B9%98%EC%82%B0%EA%B8%B0%EC%88%A0%ED%98%91%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국치산기술협회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%83%84%EC%86%8C%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국탄소산업진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%8A%B9%ED%97%88%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국특허기술진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%8A%B9%ED%97%88%EC%A0%84%EB%9E%B5%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국특허전략개발원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%8A%B9%ED%97%88%EC%A0%95%EB%B3%B4%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국특허정보원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%99%EC%A4%91%EC%95%99%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국학중앙연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%9C%EC%9D%98%EC%95%BD%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국한의약진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%AD%EB%A1%9C%ED%91%9C%EC%A7%80%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국항로표지기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국해양과학기술원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EC%88%98%EC%82%B0%EA%B0%9C%EB%B0%9C%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국해양수산개발원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EC%88%98%EC%82%B0%EC%97%B0%EC%88%98%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국해양수산연수원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EC%A1%B0%EC%82%AC%ED%98%91%ED%9A%8C/" style="font-size:11px;color:#6b7280;">한국해양조사협회</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EC%A7%84%ED%9D%A5%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국해양진흥공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%99%B8%EC%9D%B8%ED%94%84%EB%9D%BC%EB%8F%84%EC%8B%9C%EA%B0%9C%EB%B0%9C%EC%A7%80%EC%9B%90%EA%B3%B5%EC%82%AC/" style="font-size:11px;color:#6b7280;">한국해외인프라도시개발지원공사</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%96%89%EC%A0%95%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국행정연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%98%95%EC%82%AC%C2%B7%EB%B2%95%EB%AC%B4%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국형사·법무정책연구원</a>
-                        <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EB%B3%B4%EC%A0%84%EC%9B%90/" style="font-size:11px;color:#6b7280;">한국환경보전원</a>
-                        <a href="/orgs/%ED%95%9C%EC%8B%9D%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">한식진흥원</a>
-                        <a href="/orgs/%ED%95%9C%EC%A0%84MCS(%EC%A3%BC)/" style="font-size:11px;color:#6b7280;">한전MCS(주)</a>
-                        <a href="/orgs/%ED%95%9C%EC%A0%84%EC%9B%90%EC%9E%90%EB%A0%A5%EC%97%B0%EB%A3%8C%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC/" style="font-size:11px;color:#6b7280;">한전원자력연료주식회사</a>
-                        <a href="/orgs/%ED%95%AD%EA%B3%B5%EC%95%88%EC%A0%84%EA%B8%B0%EC%88%A0%EC%9B%90/" style="font-size:11px;color:#6b7280;">항공안전기술원</a>
-                        <a href="/orgs/%ED%95%B4%EC%96%91%EC%88%98%EC%82%B0%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/" style="font-size:11px;color:#6b7280;">해양수산과학기술진흥원</a>
-                      </div>
-                    </div>
+                <!-- HOME-LINKS:START -->
+                <div id="home-links" style="padding:14px 14px 10px;border-top:1px solid #f3f4f6;">
+                  <p style="font-size:13px;font-weight:700;color:#1f2937;margin-bottom:8px;">더 알아보기</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                    <a href="/orgs/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">전체 기관 목록 344곳</a>
+                    <a href="/salary/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">연봉 순위</a>
+                    <a href="/eval/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">경영평가 결과</a>
+                    <a href="/guide/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">취업 가이드</a>
                   </div>
-                </details>
+                  <p style="font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px;">취업 가이드</p>
+                  <ul style="list-style:none;margin:0;padding:0;">
+                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/public-institution-types/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">공기업·준정부기관·기타공공기관, 무엇이 다를까</a></li>
+                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/alio-salary-disclosure/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">ALIO 연봉 공시 읽는 법 — 초봉과 평균연봉의 함정</a></li>
+                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/management-evaluation/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">공공기관 경영평가 등급과 성과급 — 취준생이 알아야 할 것</a></li>
+                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/ncs-frequency/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">NCS 직업기초능력, 어느 영역이 가장 많이 나올까 — 76개 기관 공고 분석</a></li>
+                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/major-exam-subjects/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">공공기관 전공 필기, 어떤 과목이 가장 많이 쓰일까</a></li>
+                  </ul>
+                </div>
+<!-- HOME-LINKS:END -->
                 <div style="text-align:center;font-size:11px;color:#9ca3af;padding:12px 12px 20px;border-top:1px solid #f3f4f6;">
                     © 2026 공지도 · <a href="/about/" style="color:#6b7280;">소개</a> · <a href="/privacy/" style="color:#6b7280;">개인정보처리방침</a> · <a href="/terms/" style="color:#6b7280;">이용약관</a><br>
                     <a href="/contact/" style="color:#6b7280;">문의하기</a> · <a href="mailto:acala8282@gmail.com" style="color:#6b7280;">acala8282@gmail.com</a>
@@ -3003,7 +2695,7 @@
                 <div class="insight-topbar-inner">
                     <button class="insight-tab active" data-insight-tab="orgs">기관 상세 정보</button>
                     <button class="insight-tab" data-insight-tab="disclosure">공시 정보</button>
-                    <button class="insight-tab" data-insight-tab="blog">블로그</button>
+                    <button class="insight-tab" data-insight-tab="blog">취업 가이드</button>
                     <input type="text" class="insight-search" id="insightOrgSearch" placeholder="기관명을 검색해보세요">
                 </div>
             </div>
@@ -3026,11 +2718,75 @@
                                 <div class="insight-card-desc">공기업 31개·준정부기관 57개, 총 88개 기관 등급·성과급·전년 비교</div>
                                 <div class="insight-card-date" data-published="2026-06-19">2026.06.19</div>
                             </a>
+                            <!-- DATA-CARDS:START -->
+                            <a class="insight-card insight-card--compact" href="/salary/">
+                                <div class="insight-card-icon">💰</div>
+                                <div class="insight-card-title">공공기관 연봉 순위·분석</div>
+                                <div class="insight-card-desc">344개 기관 초봉·평균연봉 순위와 유형·산업군·지역별 중앙값 비교</div>
+                            </a>
+                            <a class="insight-card insight-card--compact" href="/orgs/">
+                                <div class="insight-card-icon">📋</div>
+                                <div class="insight-card-title">전국 공공기관 목록</div>
+                                <div class="insight-card-desc">344개 기관을 한 표에서 검색·필터·정렬. 기관별 상세페이지로 이동</div>
+                            </a>
+<!-- DATA-CARDS:END -->
                         </div>
                     </div>
                     <div class="insight-panel" id="insightPanelBlog">
-                        <div class="insight-card-grid" id="insightBlogGrid"></div>
-                        <div class="insight-empty-state" id="insightBlogEmpty">아직 게시된 글이 없습니다. 곧 찾아뵙겠습니다.</div>
+                        <div class="insight-card-grid" id="insightBlogGrid">
+                            <!-- GUIDE-CARDS:START -->
+                            <a class="insight-card" href="/guide/public-institution-types/">
+                                <div class="insight-card-title">공기업·준정부기관·기타공공기관, 무엇이 다를까</div>
+                                <div class="insight-card-desc">공공기관 운영법상 세 가지 유형의 구분 기준과, 유형별 초봉·평균연봉·근속연수 차이를 실제 공시 데이터로 비교합니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/alio-salary-disclosure/">
+                                <div class="insight-card-title">ALIO 연봉 공시 읽는 법 — 초봉과 평균연봉의 함정</div>
+                                <div class="insight-card-desc">공공기관 경영정보 공개시스템(ALIO)의 신입 초임·1인당 평균 보수액이 무엇을 포함하는지, 숫자를 비교할 때 흔히 하는 실수를 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/management-evaluation/">
+                                <div class="insight-card-title">공공기관 경영평가 등급과 성과급 — 취준생이 알아야 할 것</div>
+                                <div class="insight-card-desc">공기업·준정부기관 경영평가의 등급 체계와 성과급 관계를 설명하고, 2025년도 평가 결과의 등급 분포와 등급 변동을 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/ncs-frequency/">
+                                <div class="insight-card-title">NCS 직업기초능력, 어느 영역이 가장 많이 나올까 — 76개 기관 공고 분석</div>
+                                <div class="insight-card-desc">채용공고 원문으로 확인한 76개 공공기관의 필기시험 과목을 집계해 NCS 영역별 출제 기관 수와 가장 흔한 과목 조합을 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/major-exam-subjects/">
+                                <div class="insight-card-title">공공기관 전공 필기, 어떤 과목이 가장 많이 쓰일까</div>
+                                <div class="insight-card-desc">채용공고 원문으로 확인한 76개 공공기관의 전공 시험과목을 집계해 사무직·기술직에서 자주 요구되는 과목과 준비 전략을 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/placement-and-rotation/">
+                                <div class="insight-card-title">합격하면 어디서 일하게 될까 — 발령지와 순환근무 이해하기</div>
+                                <div class="insight-card-desc">전국 지사가 많은 공공기관 순위와 단일 사업장 기관 비율, 순환근무 유형을 344개 기관 데이터로 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/regional-headquarters/">
+                                <div class="insight-card-title">공공기관 본사는 어디에 모여 있나 — 지역별 분포와 지역인재 채용</div>
+                                <div class="insight-card-desc">344개 공공기관 본사의 시·도별, 도시별 분포를 정리하고 혁신도시와 이전지역인재 채용 제도를 설명합니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/hiring-process/">
+                                <div class="insight-card-title">공공기관 채용 절차 한눈에 보기 — 서류부터 임용까지</div>
+                                <div class="insight-card-desc">공공기관 공개채용의 단계별 흐름과 블라인드 채용, 채용형·체험형 인턴의 차이, 가점 제도를 처음 준비하는 사람 눈높이에서 설명합니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/how-to-choose/">
+                                <div class="insight-card-title">지원할 공공기관을 고르는 다섯 가지 기준</div>
+                                <div class="insight-card-desc">연봉, 근무지, 순환근무, 시험과목, 기관의 안정성 — 공공기관 지원 목록을 만들 때 확인할 기준과 공지도에서 각각 확인하는 방법을 안내합니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+                            <a class="insight-card" href="/guide/salary-by-industry/">
+                                <div class="insight-card-title">산업군별 공공기관 연봉 비교 — 금융부터 교육·문화까지</div>
+                                <div class="insight-card-desc">344개 공공기관을 산업군별로 묶어 초봉·평균연봉 중앙값을 비교하고, 산업군마다 연봉 차이가 나는 이유를 설명합니다.</div>
+                                <div class="insight-card-date" data-published="2026-11-15">2026.11.15</div>
+                            </a>
+<!-- GUIDE-CARDS:END -->
+                        </div>
                     </div>
                     <div class="insight-footer">
                         <div class="insight-footer-links">
@@ -3988,10 +3744,7 @@
             });
         });
 
-        // 블로그 탭 — 아직 게시글이 없어 항상 빈 상태 안내만 표시 (추후 BLOG_POSTS 배열을 만들어
-        // insightBlogGrid에 카드로 렌더하도록 확장 예정)
-        const insightBlogEmptyEl = document.getElementById('insightBlogEmpty');
-        if (insightBlogEmptyEl) insightBlogEmptyEl.classList.add('show');
+        // 취업 가이드 탭의 카드는 inject-home-links.js가 정적으로 넣는다 (guide/articles.json 기준)
 
         document.querySelectorAll('.filter-chip').forEach(chip => {
             chip.addEventListener('click', () => {

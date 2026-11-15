@@ -1,4 +1,5 @@
 const fs = require('fs'), path = require('path');
+const L = require('./site-layout.js');
 
 let src = fs.readFileSync('data-orgs.js','utf8');
 src = src.replace(/^const ORGS\s*=/, 'var ORGS =').replace(/^window\.ORGS\s*=/, 'var ORGS =');
@@ -199,13 +200,10 @@ const html = `<!DOCTYPE html>
       .grade-body{padding:4px 14px 16px;}
       .sum-chip{padding:7px 12px;}
     }
-  </style>
+  ${L.LAYOUT_CSS}</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="${BASE_URL}">공<span>지도</span></a>
-    <a class="back-btn" href="${BASE_URL}">← 지도로 돌아가기</a>
-  </header>
+  ${L.siteHeader('eval')}
   <main>
   <div class="container">
     <div class="breadcrumb">
@@ -231,10 +229,7 @@ const html = `<!DOCTYPE html>
     ${GRADES.map(g => gradeSection(g)).join('')}
   </div>
   </main>
-  <footer style="text-align:center;font-size:12px;color:#6b7280;padding:32px 16px;border-top:1px solid #e5e7eb;margin-top:40px;">
-    <p>© 2026 <a href="${BASE_URL}" style="color:#6b7280;">공지도</a> — 공무원·공기업 취준생을 위한 기관 정보 서비스</p>
-    <p style="margin-top:6px"><a href="${BASE_URL}/privacy/" style="color:#6b7280;">개인정보처리방침</a> · 문의: <a href="mailto:acala8282@gmail.com" style="color:#6b7280;">acala8282@gmail.com</a></p>
-  </footer>
+  ${L.siteFooter('경영평가 등급은 정부 공식 발표, 연봉은 ALIO 공시 기준입니다.')}
 </body>
 </html>`;
 

@@ -26,6 +26,11 @@ const KAKAO_ADS_ENABLED = true;
 
 if (!fs.existsSync(ORGS_DIR)) fs.mkdirSync(ORGS_DIR);
 
+// 헤더·푸터·통계·사이트맵은 site-layout.js 한 곳에서 관리 (가이드·연봉 페이지와 공용)
+const L = require('./site-layout.js');
+const STATS = L.buildStats(ORGS);
+const rankOf = (list, org) => list.findIndex(o => o.id === org.id) + 1;
+
 // ── 유틸 ─────────────────────────────────────────────────────
 const regionLabel = {
   '수도권':'수도권', '경상권':'경상권', '충청권':'충청권',
@@ -62,19 +67,32 @@ function cityFromAddress(addr) {
   return '';
 }
 
-// ── 관련 기관 (같은 type 중 무작위 6개) ─────────────────────
+// ── 관련 기관 ───────────────────────────────────────────────
+// 예전에는 같은 유형에서 무작위 6개를 뽑아, 재생성할 때마다 344개 페이지가 전부 바뀌고
+// 기관과 무관한 링크가 걸렸다. 지금은 "본사가 같은 도시인 기관"을 초봉이 가까운 순으로
+// 보여 주고, 모자라면 같은 산업군에서 채운다.
 function getRelated(org) {
-  return ORGS
-    .filter(o => o.id !== org.id && o.type === org.type)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 6);
+  const city = L.locate(org.address).city;
+  const dist = o => Math.abs((o.startingSalary || 0) - (org.startingSalary || 0));
+  const others = ORGS.filter(o => o.id !== org.id);
+  const sameCity = others.filter(o => city && L.locate(o.address).city === city).sort((a, b) => dist(a) - dist(b));
+  const picked = sameCity.slice(0, 6);
+  if (picked.length < 6) {
+    const ind = L.normIndustry(org.industry);
+    others.filter(o => !picked.includes(o) && L.normIndustry(o.industry) === ind)
+      .sort((a, b) => dist(a) - dist(b))
+      .slice(0, 6 - picked.length).forEach(o => picked.push(o));
+  }
+  return { city, list: picked, sameCityCount: sameCity.length };
 }
 
 // ── HTML 생성 ─────────────────────────────────────────────────
 function buildPage(org) {
   const color   = typeColor[org.type] || '#2563eb';
   const badge   = typeBadge[org.type] || org.type;
-  const related = getRelated(org);
+  const relatedInfo = getRelated(org);
+  const related = relatedInfo.list;
+  const verified = L.isVerified(org);
 
   // 같은 업종 신입연봉 순위 (연봉 데이터 있는 기관만)
   const industryPeers = ORGS
@@ -112,6 +130,10 @@ function buildPage(org) {
     return `<p style="font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:14px;">${rankPhrase}${yearsPhrase}</p>`;
   }
   const rankComment = buildRankComment();
+  // 같은 산업군 페이지 수십 장에 똑같은 표가 통째로 들어가던 것을 줄인다. 전체 순위는 /orgs/ 한 곳에서 제공.
+  const rankRows = industryPeers
+    .map((p, i) => ({ p, i }))
+    .filter(({ i }) => i < 3 || Math.abs(i - (industryRank - 1)) <= 2);
 
   // 세로 막대 그래프용 히스토리 (나중에 org.startingSalaryHistory / avgSalaryHistory 필드 추가 예정)
   const CHART_PX = 100;
@@ -182,6 +204,83 @@ function buildPage(org) {
   }
   const evalTransitionComment = buildEvalTransitionComment();
 
+  // 전체 기관·같은 유형과의 비교. 업종 순위표만으로는 알 수 없는 "전체에서 어디쯤인가"를 보여 준다.
+  function buildAnalysis() {
+    if (!(org.startingSalary > 0) && !(org.avgSalary > 0)) return '';
+    const typeG = STATS.byType.find(g => g.key === org.type);
+    const tLabel = L.typeLabel(org.type);
+    const sRank = org.startingSalary > 0 ? rankOf(STATS.byStart, org) : 0;
+    const aRank = org.avgSalary > 0 ? rankOf(STATS.byAvg, org) : 0;
+    const yRank = org.avgYears > 0 ? rankOf(STATS.byYears, org) : 0;
+    const topPct = (rank, total) => { const p = Math.max(1, Math.round(rank / total * 100)); return p <= 50 ? '상위 ' + p + '%' : '하위 ' + Math.max(1, Math.round((total - rank + 1) / total * 100)) + '%'; };
+    const diffStr = (v, base) => {
+      const d = Math.round(v - base);
+      if (Math.abs(d) < 30) return '거의 같은 수준';
+      return d > 0 ? `${L.fmt(d)}만원 높고` : `${L.fmt(-d)}만원 낮고`;
+    };
+    const sent = [];
+    if (sRank) {
+      sent.push(`${escHtml(org.name)}의 신입 초봉 ${salary(org.startingSalary)}은 초봉이 공시된 ${STATS.byStart.length}개 공공기관 가운데 <strong>${sRank}위(${topPct(sRank, STATS.byStart.length)})</strong>입니다.`);
+      const d = Math.round(org.startingSalary - STATS.medStart);
+      const dt = typeG ? Math.round(org.startingSalary - typeG.medStart) : null;
+      let cmp = `전체 중앙값(${salary(Math.round(STATS.medStart))})보다 ${Math.abs(d) < 30 ? '크게 다르지 않고' : d > 0 ? L.fmt(d) + '만원 높고' : L.fmt(-d) + '만원 낮고'}`;
+      if (dt !== null && typeG.count >= 5) cmp += `, 같은 ${escHtml(tLabel)} ${typeG.count}곳의 중앙값(${salary(Math.round(typeG.medStart))})과 비교하면 ${Math.abs(dt) < 30 ? '비슷한 수준입니다' : dt > 0 ? L.fmt(dt) + '만원 높습니다' : L.fmt(-dt) + '만원 낮습니다'}.`;
+      else cmp = cmp.replace(/고$/, '습니다.').replace('않습니다.', '않습니다.');
+      sent.push(cmp);
+    }
+    if (aRank) {
+      let t = `평균연봉은 ${STATS.byAvg.length}개 기관 중 <strong>${aRank}위</strong>`;
+      if (yRank) {
+        const yd = org.avgYears - STATS.medYears;
+        t += `이고, 평균 근속연수 ${org.avgYears}년은 전체 중앙값(${STATS.medYears.toFixed(1)}년)보다 ${Math.abs(yd) < 0.5 ? '비슷합니다' : yd > 0 ? yd.toFixed(1) + '년 깁니다' : (-yd).toFixed(1) + '년 짧습니다'}.`;
+        // 초봉 순위와 평균연봉 순위가 크게 어긋나면 그 이유를 근속연수로 풀어 준다
+        if (sRank && Math.abs(sRank - aRank) >= 60) {
+          if (aRank < sRank && yd > 1) t += ' 초봉 순위보다 평균연봉 순위가 높은 것은 장기 근속자가 많은 영향이 큽니다.';
+          else if (aRank > sRank && yd < -1) t += ' 초봉 순위에 비해 평균연봉 순위가 낮은 것은 근속연수가 짧은 직원이 많기 때문으로, 임금 수준 자체가 낮다는 뜻은 아닙니다.';
+          else if (aRank < sRank) t += ' 초봉에 비해 평균연봉 순위가 높아, 연차가 쌓일수록 임금이 가파르게 오르는 구조로 볼 수 있습니다.';
+          else t += ' 초봉에 비해 평균연봉 순위가 낮아, 입사 후 임금 상승 폭은 상대적으로 완만한 편입니다.';
+        }
+      } else t += '입니다.';
+      sent.push(t);
+    }
+    const row = (label, mine, type, all) => `<tr><td>${label}</td><td><strong>${mine}</strong></td><td>${type}</td><td>${all}</td></tr>`;
+    const table = `<table style="margin-top:14px">
+      <thead><tr><th>항목</th><th>${escHtml(org.shortName || '이 기관')}</th><th>${escHtml(tLabel)} 중앙값</th><th>전체 중앙값</th></tr></thead>
+      <tbody>
+        ${row('신입 초봉', salary(org.startingSalary), typeG ? salary(Math.round(typeG.medStart)) : '-', salary(Math.round(STATS.medStart)))}
+        ${row('평균 연봉', salary(org.avgSalary), typeG ? salary(Math.round(typeG.medAvg)) : '-', salary(Math.round(STATS.medAvg)))}
+        ${org.avgYears ? row('평균 근속연수', org.avgYears + '년', typeG ? typeG.medYears.toFixed(1) + '년' : '-', STATS.medYears.toFixed(1) + '년') : ''}
+      </tbody>
+    </table>`;
+    return `<div class="card">
+    <div class="card-title">전체 공공기관과 비교</div>
+    <p style="font-size:14px;color:#374151;line-height:1.75;">${sent.join(' ')}</p>
+    ${table}
+    <p style="font-size:12px;color:#6b7280;line-height:1.6;margin-top:10px;">평균연봉은 근속연수의 영향을 크게 받습니다. 읽는 방법은 <a class="tl" href="/guide/alio-salary-disclosure/">ALIO 연봉 공시 읽는 법</a>, 전체 순위는 <a class="tl" href="/salary/">공공기관 연봉 순위</a>에서 확인하세요.</p>
+  </div>`;
+  }
+  const analysisHtml = buildAnalysis();
+
+  // NCS 영역 해설 — 채용공고 대조가 끝난 기관에만. 이 기관이 보는 영역이 다른 기관에서도
+  // 흔한 영역인지(= 준비한 것을 다른 곳에도 쓸 수 있는지)를 실제 출제 비율로 알려 준다.
+  function buildNcsComment() {
+    if (!verified) return '';
+    const mods = [...new Set(org.ncs || [])].filter(m => STATS.ncsFreq[m]);
+    if (mods.length < 2) return '';
+    const share = m => Math.round(STATS.ncsFreq[m] / STATS.ncsOrgs * 100);
+    const sorted = [...mods].sort((a, b) => share(b) - share(a));
+    const common = sorted.filter(m => share(m) >= 70), rare = sorted.filter(m => share(m) < 30);
+    const parts = [`필기에서 ${mods.length}개 영역을 평가합니다.`];
+    if (common.length) parts.push(`${common.map(m => `${escHtml(m)}(${share(m)}%)`).join(', ')}은 공고를 확인한 ${STATS.ncsOrgs}개 기관 대부분이 함께 평가하는 영역이어서 다른 기관 준비와 겹칩니다.`);
+    if (rare.length) parts.push(`${rare.map(m => `${escHtml(m)}(${share(m)}%)`).join(', ')}은 평가하는 기관이 적은 영역이므로 이 기관을 목표로 할 때 따로 준비해야 합니다.`);
+    else if (common.length === mods.length) parts.push('드물게 출제되는 영역이 없어, 공통 영역 위주로 준비한 지원자도 추가 부담 없이 응시할 수 있습니다.');
+    return `<p style="font-size:13px;color:#4b5563;line-height:1.7;margin-top:14px;">${parts.join(' ')} <a class="tl" href="/guide/ncs-frequency/">NCS 영역별 출제 빈도 보기</a></p>`;
+  }
+  const ncsComment = buildNcsComment();
+
+  // 시험과목을 아직 채용공고 원문과 대조하지 못한 기관에는 그 사실을 그대로 알린다
+  const examCaution = verified ? '' : `<p class="caution">이 기관의 시험과목은 최근 채용공고 원문과의 대조를 아직 마치지 못한 참고용 정보입니다. 실제 평가 영역과 과목은 ${org.recruitUrl ? `<a class="tl" href="${escHtml(org.recruitUrl)}" target="_blank" rel="noopener">채용공고</a>` : '채용공고'}에서 반드시 확인하세요.</p>`;
+
   const ncsStr      = (org.ncs || []).join(', ');
   const examStr     = (org.examSubjects || []).join(', ');
   const majorDirs   = Object.keys(org.majorSubjects || {});
@@ -199,6 +298,7 @@ function buildPage(org) {
     ncsHtml = `<div class="card">
     <div class="card-title">NCS 직업기초능력 시험과목 (직렬별)</div>
     ${sectorRows}
+    ${examCaution}
   </div>`;
   } else if (ncsStr) {
     ncsHtml = `<div class="card">
@@ -206,6 +306,8 @@ function buildPage(org) {
     <div class="tags">
       ${(org.ncs||[]).map(n=>`<span class="tag tag-blue">${escHtml(n)}</span>`).join('')}
     </div>
+    ${ncsComment}
+    ${examCaution}
   </div>`;
   } else if (org.ncsNote) {
     ncsHtml = `<div class="card">
@@ -286,7 +388,9 @@ function buildPage(org) {
 
     // 규모 및 발령 시사점
     if (total <= 1) {
-      parts.push(`본사 단일 사업장으로 운영되며, 별도 지방 발령 없이 본사 근무가 기본입니다.`);
+      parts.push(verified
+        ? `본사 단일 사업장으로 운영되며, 별도 지방 발령 없이 본사 근무가 기본입니다.`
+        : `현재 공지도에 등록된 사업장은 본사 한 곳입니다. 분원·지역사무소 유무는 아직 전수 확인 전이므로, 근무 예정지는 채용공고에서 확인하시기 바랍니다.`);
     } else if (total < 5) {
       // 소수 지사 — 총 개수는 이미 위 문장에 있으므로 추가 시사점만
       parts.push(`지사 수가 적어 발령 가능 근무지가 한정적이며, 지원 전 각 사업장 위치를 미리 확인하는 것을 권장합니다.`);
@@ -349,10 +453,10 @@ function buildPage(org) {
 
   // 관련 기관 카드
   const relatedCards = related.map(r =>
-    `<a href="${BASE_URL}/orgs/${encodeURIComponent(r.name)}/" class="rel-card">
+    `<a href="/orgs/${encodeURIComponent(r.name)}/" class="rel-card">
        <span class="rel-badge" style="background:${typeColor[r.type]||'#2563eb'}">${escHtml(typeBadge[r.type]||r.type)}</span>
        <span class="rel-name">${escHtml(r.name)}</span>
-       <span class="rel-region">${escHtml(r.region)}</span>
+       <span class="rel-region">초봉 ${salary(r.startingSalary)}</span>
      </a>`
   ).join('');
 
@@ -382,10 +486,10 @@ function buildPage(org) {
   </script>
   <title>${escHtml(pageTitle)}</title>
   <meta name="description" content="${escHtml(desc)}">
-  <meta name="keywords" content="${escHtml(org.name)}, ${escHtml(org.name)} 연봉, ${escHtml(org.name)} 위치, ${escHtml(org.name)} 주소, ${escHtml(org.name)} 초봉, ${escHtml(org.name)} 초임, ${escHtml(org.name)} 근무지, ${escHtml(org.name)} 시험과목, ${escHtml(org.name)} NCS, ${escHtml(org.name)} 채용, ${escHtml(org.name)} 발령지, ${escHtml(org.shortName||'')}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${BASE_URL}/orgs/${encodeURIComponent(org.name)}/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="공지도">
   <meta property="og:url" content="${BASE_URL}/orgs/${encodeURIComponent(org.name)}/">
   <meta property="og:title" content="${escHtml(pageTitle)}">
   <meta property="og:description" content="${escHtml(desc)}">
@@ -420,7 +524,7 @@ function buildPage(org) {
         "@type": "ListItem",
         "position": 2,
         "name": "${escHtml(org.type === '준정부' ? '준정부기관' : org.type)}",
-        "item": "${BASE_URL}/?type=${encodeURIComponent(org.type)}"
+        "item": "${BASE_URL}/orgs/?type=${encodeURIComponent(org.type)}"
       },
       {
         "@type": "ListItem",
@@ -436,15 +540,17 @@ function buildPage(org) {
     body { font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
            background: #f9fafb; color: #1f2937; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
-    /* 헤더 */
-    .site-header { background: #fff; border-bottom: 1px solid #e5e7eb;
-                   padding: 0 24px; height: 60px; display: flex;
-                   align-items: center; justify-content: space-between; position: sticky; top:0; z-index:10; }
-    .logo { font-size: 17px; font-weight: 800; color: #03c75a; letter-spacing: -0.3px; }
-    .logo span { color: #1f2937; }
-    .back-btn { font-size: 14px; font-weight: 600; color: #4b5563; background: #f3f4f6;
-                padding: 6px 14px; border-radius: 20px; transition: background .2s; }
-    .back-btn:hover { background: #e5e7eb; }
+    ${L.LAYOUT_CSS}
+    .tl { color: #047857; text-decoration: underline; text-underline-offset: 2px; }
+    .caution { font-size: 12px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+               padding: 10px 12px; line-height: 1.6; margin-top: 14px; }
+    .rank-gap td { text-align: center; color: #9ca3af; padding: 2px; }
+    .guide-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media(max-width:540px){ .guide-links { grid-template-columns: 1fr; } }
+    .guide-links a { display: block; font-size: 14px; font-weight: 600; color: #1f2937; background: #f9fafb;
+                     border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; line-height: 1.45; }
+    .guide-links a:hover { border-color: #03c75a; background: #fff; }
+    .guide-links a span { display: block; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px; }
     /* 본문 */
     .container { max-width: 780px; margin: 32px auto; padding: 0 16px 80px; }
     /* 카카오애드핏 배너 — 모바일(320x100)/데스크탑(728x90) 두 유닛을 같이 넣고 화면 폭으로 전환.
@@ -586,31 +692,24 @@ function buildPage(org) {
     .rank-me td:first-child { color: #1d4ed8; }
     .rank-table a { color: inherit; }
     .rank-table a:hover { color: #2563eb; text-decoration: underline; }
-    /* 푸터 */
-    .site-footer { text-align: center; font-size: 12px; color: #6b7280;
-                   padding: 32px 16px; border-top: 1px solid #e5e7eb; margin-top: 40px; }
-    .site-footer a { color: #03c75a; }
   </style>
 </head>
 <body>
 
-<header class="site-header">
-  <a class="logo" href="${BASE_URL}">공<span>지도</span></a>
-  <a class="back-btn" href="${BASE_URL}">← 지도로 돌아가기</a>
-</header>
+${L.siteHeader('orgs')}
 
 <main>
 <div class="container">
 
   <!-- 브레드크럼 -->
   <nav class="breadcrumb">
-    <a href="${BASE_URL}">공지도</a> &rsaquo; ${escHtml(org.type)} &rsaquo; ${escHtml(org.name)}
+    <a href="/">공지도</a> &rsaquo; <a href="/orgs/">기관 목록</a> &rsaquo; <a href="/orgs/?type=${encodeURIComponent(org.type)}">${escHtml(L.typeLabel(org.type))}</a> &rsaquo; ${escHtml(org.name)}
   </nav>
 
   <!-- 타이틀 카드 -->
   <div class="title-card">
     <span class="badge" style="background:${color}">${escHtml(badge)}</span>
-    <div class="org-name">${escHtml(org.name)}${org.shortName ? ` <small style="font-size:16px;color:#6b7280">(${escHtml(org.shortName)})</small>` : ''}</div>
+    <h1 class="org-name">${escHtml(org.name)}${org.shortName ? ` <small style="font-size:16px;color:#6b7280">(${escHtml(org.shortName)})</small>` : ''}</h1>
     ${org.description ? `<p class="org-desc">${escHtml(org.description)}</p>` : ''}
     <a class="map-btn" href="${BASE_URL}" onclick="gaEv('map_click')">
       🗺 지도에서 위치 보기
@@ -646,7 +745,11 @@ function buildPage(org) {
       ${org.evalGrade ? `<div class="info-item"><label>경영평가 등급</label><span><span class="eval-badge eval-${escHtml(org.evalGrade)}">${escHtml(org.evalGrade)}등급</span><span style="font-size:12px;color:#6b7280;margin-left:8px;">${{'S':'탁월','A':'우수','B':'양호','C':'보통','D':'미흡','E':'아주미흡'}[org.evalGrade]||''} · ${org.evalYear||2025}년도 실적 (${(org.evalYear||2025)+1}년 발표)</span></span></div>` : ''}
     </div>
     ${evalTransitionComment}
+    ${org.evalGrade ? `<p style="font-size:13px;margin-top:8px;"><a class="tl" href="/guide/management-evaluation/">경영평가 등급과 성과급의 관계 알아보기</a> · <a class="tl" href="/eval/">${org.evalYear || 2025}년도 전체 결과</a></p>` : ''}
   </div>
+
+  <!-- 전체 기관과 비교 -->
+  ${analysisHtml}
 
   <!-- 연봉 시각화 (세로 막대) -->
   ${org.avgSalary ? `<div class="card">
@@ -734,6 +837,7 @@ function buildPage(org) {
       <thead><tr><th>직렬</th><th>관련 전공</th></tr></thead>
       <tbody>${majorRows}</tbody>
     </table>
+    ${ncsHtml ? '' : examCaution}
   </div>` : ''}
 
   <!-- 전공 시험과목 -->
@@ -800,21 +904,41 @@ function buildPage(org) {
     <table class="rank-table" id="rt-${org.id}">
       <thead><tr><th>순위</th><th>기관명</th><th>신입연봉</th><th>평균연봉</th></tr></thead>
       <tbody>
-        ${industryPeers.map((p, i) => `
-        <tr class="${p.id === org.id ? 'rank-me' : ''}" data-ri="${i}">
+        ${rankRows.map(({ p, i }, k) => `${k > 0 && i - rankRows[k - 1].i > 1 ? '<tr class="rank-gap"><td colspan="4">⋯</td></tr>' : ''}
+        <tr class="${p.id === org.id ? 'rank-me' : ''}">
           <td>${i + 1}</td>
-          <td><a href="${BASE_URL}/orgs/${encodeURIComponent(p.name)}/">${escHtml(p.name)}${p.id === org.id ? ' <span style="font-size:11px">(현재)</span>' : ''}</a></td>
+          <td>${p.id === org.id ? `${escHtml(p.name)} <span style="font-size:11px">(현재)</span>` : `<a href="/orgs/${encodeURIComponent(p.name)}/">${escHtml(p.name)}</a>`}</td>
           <td>${salary(p.startingSalary)}</td>
           <td>${salary(p.avgSalary)}</td>
         </tr>`).join('')}
       </tbody>
     </table>
-    <div class="rank-pager" id="rp-${org.id}" data-table="rt-${org.id}" data-start="${Math.max(1,Math.ceil((industryRank||1)/10))}"></div>
+    <p style="font-size:13px;margin-top:12px;"><a class="tl" href="/orgs/?industry=${encodeURIComponent(L.normIndustry(org.industry))}">${escHtml(L.normIndustry(org.industry))} 산업군 ${industryPeers.length}개 기관 전체 순위 보기 →</a></p>
   </div>` : ''}
+
+  <!-- 준비에 도움이 되는 가이드 -->
+  <div class="card">
+    <div class="card-title">지원 전에 읽어 볼 가이드</div>
+    <div class="guide-links">
+      ${[
+        totalBranchCount >= 5 || org.rotation
+          ? ['/guide/placement-and-rotation/', '발령지와 순환근무 이해하기', '지사가 많은 기관의 근무지 배치 방식']
+          : ['/guide/regional-headquarters/', '지역별 공공기관 본사 분포', '같은 지역에서 지원할 수 있는 기관 찾기'],
+        org.type === '기타공공기관'
+          ? ['/guide/public-institution-types/', '공기업·준정부기관·기타공공기관 차이', '유형에 따라 달라지는 것들']
+          : ['/guide/management-evaluation/', '경영평가 등급과 성과급', '등급이 연봉에 미치는 영향'],
+        majorDirs.length || examStr
+          ? ['/guide/major-exam-subjects/', '전공 필기 과목 분석', '사무직·기술직 과목과 출제 방식']
+          : ['/guide/hiring-process/', '공공기관 채용 절차', '서류부터 임용까지의 흐름'],
+        ['/guide/how-to-choose/', '지원 기관을 고르는 다섯 가지 기준', '연봉·근무지·시험과목을 함께 보는 법'],
+      ].map(g => `<a href="${g[0]}">${g[1]}<span>${g[2]}</span></a>`).join('')}
+    </div>
+  </div>
 
   <!-- 관련 기관 -->
   ${related.length ? `<div class="card">
-    <div class="card-title">같은 유형의 다른 기관</div>
+    <div class="card-title">${relatedInfo.sameCityCount >= 3 ? `${escHtml(relatedInfo.city)}에 본사를 둔 다른 공공기관` : '함께 살펴볼 만한 기관'}</div>
+    ${relatedInfo.sameCityCount >= 3 ? `<p style="font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:12px;">${escHtml(relatedInfo.city)}에는 ${escHtml(org.name)} 외에 ${relatedInfo.sameCityCount}개 공공기관의 본사가 있습니다. 초봉이 비슷한 순으로 표시했습니다.</p>` : ''}
     <div class="related-grid">${relatedCards}</div>
   </div>` : ''}
 
@@ -828,11 +952,7 @@ function buildPage(org) {
 </div>
 </main>
 
-<footer class="site-footer">
-  <p>© 2026 <a href="${BASE_URL}">공지도</a> — 공무원·공기업 취준생을 위한 기관 정보 서비스</p>
-  <p style="margin-top:6px">데이터 기준: 2026년 공채 공고 / 오류 제보 환영</p>
-  <p style="margin-top:6px"><a href="${BASE_URL}/privacy/">개인정보처리방침</a> · 문의: <a href="mailto:acala8282@gmail.com">acala8282@gmail.com</a></p>
-</footer>
+${L.siteFooter('연봉은 ALIO 공시 기준이며, 시험과목·근무지는 채용 회차에 따라 달라질 수 있습니다. 지원 전 반드시 최신 채용공고를 확인하세요.')}
 
 <!-- 신고 모달 -->
 <div id="report-overlay" onclick="closeReportModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:1000;"></div>
@@ -880,19 +1000,6 @@ function toggleGroup(el) {
   if (icon) icon.textContent = group.classList.contains('group-collapsed') ? '▼' : '▲';
 }
 
-function showRankPage(pager, p) {
-  var tbl = document.getElementById(pager.getAttribute('data-table'));
-  if (!tbl) return;
-  var PER = 10;
-  Array.from(tbl.querySelectorAll('tbody tr')).forEach(function(r) {
-    var idx = parseInt(r.getAttribute('data-ri'), 10);
-    r.style.display = (idx >= (p - 1) * PER && idx < p * PER) ? '' : 'none';
-  });
-  Array.from(pager.querySelectorAll('.rp-btn')).forEach(function(btn) {
-    btn.classList.toggle('rp-active', parseInt(btn.getAttribute('data-page'), 10) === p);
-  });
-}
-
 // ── 오류 신고 모달 ──
 var REPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfMsbC-vS8JdVa9CPVwo0LXrQ1Hl2uGvwG99KI-z0pPvEfWTw/formResponse';
 var REPORT_ORG_NAME = '${escHtml(org.name).replace(/'/g, "\\'")}';
@@ -933,27 +1040,6 @@ function submitReport() {
   document.getElementById('report-done').style.display = '';
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.rank-pager[data-table]').forEach(function(pager) {
-    var tbl = document.getElementById(pager.getAttribute('data-table'));
-    if (!tbl) return;
-    var totalRows = tbl.querySelectorAll('tbody tr').length;
-    var pages = Math.ceil(totalRows / 10);
-    if (pages <= 1) { pager.style.display = 'none'; return; }
-    var sp = parseInt(pager.getAttribute('data-start'), 10) || 1;
-    var b = '';
-    for (var i = 1; i <= pages; i++) {
-      b += '<button class="rp-btn' + (i === sp ? ' rp-active' : '') + '" data-page="' + i + '">' + i + '</button>';
-    }
-    pager.innerHTML = b;
-    pager.addEventListener('click', function(e) {
-      var btn = e.target.closest ? e.target.closest('.rp-btn') : (e.target.classList.contains('rp-btn') ? e.target : null);
-      if (!btn) return;
-      showRankPage(pager, parseInt(btn.getAttribute('data-page'), 10));
-    });
-    showRankPage(pager, sp);
-  });
-});
 </script>
 </body>
 </html>`;
@@ -961,12 +1047,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ── 페이지 생성 루프 ─────────────────────────────────────────
 let created = 0;
-const sitemapUrls = [`  <url>
-    <loc>${BASE_URL}</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>`];
 
 for (const org of ORGS) {
   const dirName  = org.name;                              // 한글 폴더명
@@ -978,23 +1058,11 @@ for (const org of ORGS) {
   fs.writeFileSync(filePath, buildPage(org), 'utf8');
   created++;
 
-  const encodedName = encodeURIComponent(org.name);
-  sitemapUrls.push(`  <url>
-    <loc>${BASE_URL}/orgs/${encodedName}/</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`);
 }
 
-// ── sitemap.xml 업데이트 ────────────────────────────────────
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.join('\n')}
-</urlset>\n`;
-
-fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap, 'utf8');
+// ── sitemap.xml (사이트 전체 기준으로 재작성) ────────────────
+const sitemapCount = L.writeSitemap();
 
 console.log(`✅ 생성 완료: ${created}개 기관 페이지`);
 console.log(`📍 경로: orgs/[기관명]/index.html`);
-console.log(`🗺 sitemap.xml 업데이트: ${sitemapUrls.length}개 URL`);
+console.log(`🗺 sitemap.xml 업데이트: ${sitemapCount}개 URL`);

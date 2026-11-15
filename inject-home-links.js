@@ -1,0 +1,100 @@
+// inject-home-links.js
+// index.html(메인 지도 앱) 안의 "정적 링크 블록"을 최신 상태로 다시 써 준다.
+//   1) 사이드바 하단 "더 알아보기" 블록   (HOME-LINKS)
+//   2) 인사이트 > 취업 가이드 탭의 글 카드 (GUIDE-CARDS)
+//   3) 인사이트 > 공시 정보 탭의 분석 카드 (DATA-CARDS)
+// 가이드 글을 추가·수정한 뒤:  node generate-content-pages.js && node inject-home-links.js
+//
+// 예전 _inject_seo.js는 344개 기관 링크를 거의 보이지 않는 <details> 안에 넣었는데,
+// "사용자에게는 숨기고 크롤러에게만 보여 주는 링크"는 구글 스팸 정책(숨김 텍스트·링크)에
+// 걸릴 수 있어 제거했다. 전체 기관 링크는 눈에 보이는 /orgs/ 페이지가 대신한다.
+
+const fs = require('fs');
+const path = require('path');
+const L = require('./site-layout.js');
+
+const file = path.join(__dirname, 'index.html');
+let src = fs.readFileSync(file, 'utf8');
+const EOL = src.includes('\r\n') ? '\r\n' : '\n';
+const posts = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide', 'articles.json'), 'utf8'));
+const total = L.loadOrgs().length;
+const esc = L.escHtml;
+const dot = d => d.replace(/-/g, '.');
+
+function setBlock(name, html, firstTime) {
+  const start = `<!-- ${name}:START -->`, end = `<!-- ${name}:END -->`;
+  const block = `${start}\n${html}\n${end}`.replace(/\n/g, EOL);
+  const i = src.indexOf(start);
+  if (i >= 0) {
+    const j = src.indexOf(end, i);
+    if (j < 0) throw new Error(`${name}: END 마커가 없습니다`);
+    src = src.slice(0, i) + block + src.slice(j + end.length);
+    return;
+  }
+  const ok = firstTime(block);
+  if (!ok) throw new Error(`${name}: 삽입 위치를 찾지 못했습니다`);
+}
+
+// ── 1. 사이드바 "더 알아보기" ────────────────────────────────
+const chip = 'display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;';
+const homeLinks = `                <div id="home-links" style="padding:14px 14px 10px;border-top:1px solid #f3f4f6;">
+                  <p style="font-size:13px;font-weight:700;color:#1f2937;margin-bottom:8px;">더 알아보기</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                    <a href="/orgs/" style="${chip}">전체 기관 목록 ${total}곳</a>
+                    <a href="/salary/" style="${chip}">연봉 순위</a>
+                    <a href="/eval/" style="${chip}">경영평가 결과</a>
+                    <a href="/guide/" style="${chip}">취업 가이드</a>
+                  </div>
+                  <p style="font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px;">취업 가이드</p>
+                  <ul style="list-style:none;margin:0;padding:0;">
+${posts.slice(0, 5).map(p => `                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/${p.slug}/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">${esc(p.title)}</a></li>`).join('\n')}
+                  </ul>
+                </div>`;
+setBlock('HOME-LINKS', homeLinks, block => {
+  // 최초 1회: 예전 숨김 <details> 블록을 통째로 교체
+  const a = src.indexOf('<!-- SEO: 전체 기관 목록');
+  if (a < 0) return false;
+  const lineStart = src.lastIndexOf('\n', a) + 1;
+  const b = src.indexOf('</details>', a);
+  if (b < 0) return false;
+  src = src.slice(0, lineStart) + '                ' + block + src.slice(b + '</details>'.length);
+  return true;
+});
+
+// ── 2. 인사이트 > 취업 가이드 탭 ─────────────────────────────
+const guideCards = posts.map(p => `                            <a class="insight-card" href="/guide/${p.slug}/">
+                                <div class="insight-card-title">${esc(p.title)}</div>
+                                <div class="insight-card-desc">${esc(p.desc)}</div>
+                                <div class="insight-card-date" data-published="${p.published}">${dot(p.published)}</div>
+                            </a>`).join('\n');
+setBlock('GUIDE-CARDS', guideCards, block => {
+  const re = /<div class="insight-card-grid" id="insightBlogGrid"><\/div>\s*<div class="insight-empty-state" id="insightBlogEmpty">[^<]*<\/div>/;
+  if (!re.test(src)) return false;
+  src = src.replace(re, () => `<div class="insight-card-grid" id="insightBlogGrid">${EOL}                            ${block}${EOL}                        </div>`);
+  return true;
+});
+
+// ── 3. 인사이트 > 공시 정보 탭 ───────────────────────────────
+const dataCards = `                            <a class="insight-card insight-card--compact" href="/salary/">
+                                <div class="insight-card-icon">💰</div>
+                                <div class="insight-card-title">공공기관 연봉 순위·분석</div>
+                                <div class="insight-card-desc">${total}개 기관 초봉·평균연봉 순위와 유형·산업군·지역별 중앙값 비교</div>
+                            </a>
+                            <a class="insight-card insight-card--compact" href="/orgs/">
+                                <div class="insight-card-icon">📋</div>
+                                <div class="insight-card-title">전국 공공기관 목록</div>
+                                <div class="insight-card-desc">${total}개 기관을 한 표에서 검색·필터·정렬. 기관별 상세페이지로 이동</div>
+                            </a>`;
+setBlock('DATA-CARDS', dataCards, block => {
+  // 경영평가 카드(</a>) 바로 뒤, 공시 정보 그리드가 닫히기 전에 삽입
+  const p = src.indexOf('id="insightPanelDisclosure"');
+  if (p < 0) return false;
+  const closeA = src.indexOf('</a>', p);
+  if (closeA < 0) return false;
+  const at = closeA + '</a>'.length;
+  src = src.slice(0, at) + EOL + '                            ' + block + src.slice(at);
+  return true;
+});
+
+fs.writeFileSync(file, src, 'utf8');
+console.log(`✅ index.html 링크 블록 갱신 (가이드 ${posts.length}편)`);

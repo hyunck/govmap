@@ -18,6 +18,9 @@ const TODAY    = new Date().toISOString().split('T')[0];
 
 if (!fs.existsSync(GOVS_DIR)) fs.mkdirSync(GOVS_DIR);
 
+// 헤더·푸터·사이트맵은 사이트 공통 모듈 사용
+const L = require('./site-layout.js');
+
 // ── 유틸 ─────────────────────────────────────────────────────
 function escHtml(s) {
   return String(s || '')
@@ -136,14 +139,13 @@ function buildPage(gov) {
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escHtml(gov.name)} 발령지·${subLabel} ${totalItems}개 지도 | GovMap</title>
+  <title>${escHtml(gov.name)} 발령지·${subLabel} ${totalItems}개 지도 | 공지도</title>
   <meta name="description" content="${escHtml(desc)}">
-  <meta name="keywords" content="${escHtml(gov.name)}, ${escHtml(gov.name)} 위치, ${escHtml(gov.name)} 주소, ${escHtml(gov.name)} 소속기관, ${escHtml(gov.name)} 발령지, ${escHtml(gov.name)} 근무지, ${escHtml(gov.name)} 채용, ${escHtml(extraKw)}, 정부기관 발령지, 공무원 발령지">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${BASE_URL}/govs/${encodeURIComponent(gov.name)}/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${BASE_URL}/govs/${encodeURIComponent(gov.name)}/">
-  <meta property="og:title" content="${escHtml(gov.name)} 발령지·${subLabel} ${totalItems}개 지도 | GovMap">
+  <meta property="og:title" content="${escHtml(gov.name)} 발령지·${subLabel} ${totalItems}개 지도 | 공지도">
   <meta property="og:description" content="${escHtml(desc)}">
   <meta property="og:locale" content="ko_KR">
   <script type="application/ld+json">
@@ -247,14 +249,12 @@ function buildPage(gov) {
                    padding: 32px 16px; border-top: 1px solid #e5e7eb; margin-top: 40px; }
     .site-footer a { color: #7c3aed; }
     @media(max-width:600px){ .branch-name { min-width: 120px; } }
+    ${L.LAYOUT_CSS}
   </style>
 </head>
 <body>
 
-<header class="site-header">
-  <a class="logo" href="${BASE_URL}">Gov<span>Map</span></a>
-  <a class="back-btn" href="${BASE_URL}">← 지도로 돌아가기</a>
-</header>
+${L.siteHeader('map')}
 
 <div class="container">
 
@@ -322,7 +322,7 @@ function buildPage(gov) {
   ${gov.allBranches && gov.allBranches.length ? `
   <div class="card">
     <div class="card-title">${escHtml(gov.name)} ${subLabel} 전국 목록·주소</div>
-    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:16px;">합격 후 발령 가능한 전국 근무지(${escHtml(subLabel)})는 총 <strong>${totalItems}개소</strong>입니다. 기관명·주소를 아래에서 확인하고, <a href="${BASE_URL}" style="color:#7c3aed;text-decoration:underline;">GovMap 지도</a>에서 위치를 직접 찾아보세요.</p>
+    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:16px;">합격 후 발령 가능한 전국 근무지(${escHtml(subLabel)})는 총 <strong>${totalItems}개소</strong>입니다. 기관명·주소를 아래에서 확인하고, <a href="${BASE_URL}" style="color:#7c3aed;text-decoration:underline;">공지도 지도</a>에서 위치를 직접 찾아보세요.</p>
     ${branchSections}
   </div>` : ''}
 
@@ -337,17 +337,13 @@ function buildPage(gov) {
     <div class="card-title">바로가기</div>
     <div class="tags">
       ${gov.homepage ? `<a href="${escHtml(gov.homepage)}" target="_blank" rel="noopener" class="tag">🏛 공식 홈페이지</a>` : ''}
-      <a href="${BASE_URL}" class="tag">🗺 GovMap 지도</a>
+      <a href="${BASE_URL}" class="tag">🗺 공지도 지도</a>
     </div>
   </div>
 
 </div>
 
-<footer class="site-footer">
-  <p>© 2026 <a href="${BASE_URL}">GovMap 공공기관 지도</a> — 공무원·공기업 취준생을 위한 기관 정보 서비스</p>
-  <p style="margin-top:6px">데이터 기준: 2026년 / 오류 제보 환영</p>
-  <p style="margin-top:6px"><a href="${BASE_URL}/privacy/">개인정보처리방침</a> · 문의: <a href="mailto:acala8282@gmail.com">acala8282@gmail.com</a></p>
-</footer>
+${L.siteFooter('정부기관 정보는 각 부처 공식 홈페이지 기준입니다. 소속기관 주소와 채용 직렬은 변경될 수 있으니 공식 공고를 확인하세요.')}
 
 </body>
 </html>`;
@@ -371,15 +367,9 @@ for (const gov of GOVS) {
   </url>`);
 }
 
-// ── sitemap.xml 에 정부기관 URL 추가 (기존 orgs URL 유지) ───
-const sitemapPath = path.join(__dirname, 'sitemap.xml');
-const existingSitemap = fs.readFileSync(sitemapPath, 'utf8');
-const updatedSitemap  = existingSitemap.replace(
-  '</urlset>',
-  newUrls.join('\n') + '\n</urlset>'
-);
-fs.writeFileSync(sitemapPath, updatedSitemap, 'utf8');
+// ── sitemap.xml (사이트 전체 기준으로 재작성) ────────────────
+const sitemapCount = L.writeSitemap();
 
 console.log(`✅ 생성 완료: ${created}개 정부기관 페이지`);
 console.log(`📍 경로: govs/[기관명]/index.html`);
-console.log(`🗺 sitemap.xml에 ${newUrls.length}개 URL 추가`);
+console.log(`🗺 sitemap.xml 업데이트: ${sitemapCount}개 URL`);

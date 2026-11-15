@@ -24,10 +24,10 @@
   </script>
   <title>한국산업은행 초봉 5,674·연봉 11,790만원 | 발령지·근무지 지도 - 공지도</title>
   <meta name="description" content="한국산업은행 초봉 5,674만원 · 평균연봉 11,790만원 · 근속 15.4년. 서울(수도권) 소재 기타공공기관. 전국 60개 지사·근무지를 지도로 확인. 발령지·시험과목·NCS·채용 정보 한눈에.">
-  <meta name="keywords" content="한국산업은행, 한국산업은행 연봉, 한국산업은행 위치, 한국산업은행 주소, 한국산업은행 초봉, 한국산업은행 초임, 한국산업은행 근무지, 한국산업은행 시험과목, 한국산업은행 NCS, 한국산업은행 채용, 한국산업은행 발령지, KDB">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EC%9D%80%ED%96%89/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="공지도">
   <meta property="og:url" content="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EC%9D%80%ED%96%89/">
   <meta property="og:title" content="한국산업은행 초봉 5,674·연봉 11,790만원 | 발령지·근무지 지도 - 공지도">
   <meta property="og:description" content="한국산업은행 초봉 5,674만원 · 평균연봉 11,790만원 · 근속 15.4년. 서울(수도권) 소재 기타공공기관. 전국 60개 지사·근무지를 지도로 확인. 발령지·시험과목·NCS·채용 정보 한눈에.">
@@ -62,7 +62,7 @@
         "@type": "ListItem",
         "position": 2,
         "name": "기타공공기관",
-        "item": "https://govmap.kr/?type=%EA%B8%B0%ED%83%80%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80"
+        "item": "https://govmap.kr/orgs/?type=%EA%B8%B0%ED%83%80%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80"
       },
       {
         "@type": "ListItem",
@@ -78,15 +78,43 @@
     body { font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
            background: #f9fafb; color: #1f2937; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
-    /* 헤더 */
-    .site-header { background: #fff; border-bottom: 1px solid #e5e7eb;
-                   padding: 0 24px; height: 60px; display: flex;
-                   align-items: center; justify-content: space-between; position: sticky; top:0; z-index:10; }
-    .logo { font-size: 17px; font-weight: 800; color: #03c75a; letter-spacing: -0.3px; }
+    
+    .site-header { background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 10;
+                   display: block; height: auto; padding: 0; }
+    .site-header-inner { max-width: 1080px; margin: 0 auto; padding: 0 16px; min-height: 60px;
+                         display: flex; align-items: center; gap: 20px; }
+    .logo { font-size: 17px; font-weight: 800; color: #03c75a; letter-spacing: -0.3px; flex-shrink: 0; text-decoration: none; }
     .logo span { color: #1f2937; }
-    .back-btn { font-size: 14px; font-weight: 600; color: #4b5563; background: #f3f4f6;
-                padding: 6px 14px; border-radius: 20px; transition: background .2s; }
-    .back-btn:hover { background: #e5e7eb; }
+    .site-nav { display: flex; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+                scrollbar-width: none; margin-left: auto; }
+    .site-nav::-webkit-scrollbar { display: none; }
+    .site-nav a { font-size: 14px; font-weight: 600; color: #4b5563; padding: 8px 12px; border-radius: 8px;
+                  white-space: nowrap; text-decoration: none; }
+    .site-nav a:hover { background: #f3f4f6; color: #111827; }
+    .site-nav a.on { color: #047857; background: #ecfdf5; }
+    @media (max-width: 640px) {
+      .site-header { position: static; }
+      .site-header-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
+      .logo { height: 48px; display: flex; align-items: center; }
+      .site-nav { width: 100%; margin-left: -6px; padding-bottom: 8px; }
+      .site-nav a { font-size: 13px; padding: 6px 10px; }
+    }
+    .site-footer { text-align: center; font-size: 12px; color: #6b7280; line-height: 1.8;
+                   padding: 32px 16px 40px; border-top: 1px solid #e5e7eb; margin-top: 40px; background: #fff; }
+    .site-footer a { color: #047857; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .site-footer .ft-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-bottom: 10px; font-size: 13px; }
+
+    .tl { color: #047857; text-decoration: underline; text-underline-offset: 2px; }
+    .caution { font-size: 12px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+               padding: 10px 12px; line-height: 1.6; margin-top: 14px; }
+    .rank-gap td { text-align: center; color: #9ca3af; padding: 2px; }
+    .guide-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media(max-width:540px){ .guide-links { grid-template-columns: 1fr; } }
+    .guide-links a { display: block; font-size: 14px; font-weight: 600; color: #1f2937; background: #f9fafb;
+                     border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; line-height: 1.45; }
+    .guide-links a:hover { border-color: #03c75a; background: #fff; }
+    .guide-links a span { display: block; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px; }
     /* 본문 */
     .container { max-width: 780px; margin: 32px auto; padding: 0 16px 80px; }
     /* 카카오애드핏 배너 — 모바일(320x100)/데스크탑(728x90) 두 유닛을 같이 넣고 화면 폭으로 전환.
@@ -228,17 +256,22 @@
     .rank-me td:first-child { color: #1d4ed8; }
     .rank-table a { color: inherit; }
     .rank-table a:hover { color: #2563eb; text-decoration: underline; }
-    /* 푸터 */
-    .site-footer { text-align: center; font-size: 12px; color: #6b7280;
-                   padding: 32px 16px; border-top: 1px solid #e5e7eb; margin-top: 40px; }
-    .site-footer a { color: #03c75a; }
   </style>
 </head>
 <body>
 
 <header class="site-header">
-  <a class="logo" href="https://govmap.kr">공<span>지도</span></a>
-  <a class="back-btn" href="https://govmap.kr">← 지도로 돌아가기</a>
+  <div class="site-header-inner">
+    <a class="logo" href="/">공<span>지도</span></a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="/">지도</a>
+      <a href="/orgs/" class="on" aria-current="page">기관 목록</a>
+      <a href="/salary/">연봉 순위</a>
+      <a href="/eval/">경영평가</a>
+      <a href="/guide/">취업 가이드</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -246,13 +279,13 @@
 
   <!-- 브레드크럼 -->
   <nav class="breadcrumb">
-    <a href="https://govmap.kr">공지도</a> &rsaquo; 기타공공기관 &rsaquo; 한국산업은행
+    <a href="/">공지도</a> &rsaquo; <a href="/orgs/">기관 목록</a> &rsaquo; <a href="/orgs/?type=%EA%B8%B0%ED%83%80%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80">기타공공기관</a> &rsaquo; 한국산업은행
   </nav>
 
   <!-- 타이틀 카드 -->
   <div class="title-card">
     <span class="badge" style="background:#059669">기타공공기관</span>
-    <div class="org-name">한국산업은행 <small style="font-size:16px;color:#6b7280">(KDB)</small></div>
+    <h1 class="org-name">한국산업은행 <small style="font-size:16px;color:#6b7280">(KDB)</small></h1>
     <p class="org-desc">국가 산업정책을 지원하는 정책금융기관으로, 기업 구조조정·인수합병·장기 투자금융 등 IB 업무를 담당합니다. 에너지 전환, 반도체·이차전지 등 전략산업 금융 지원과 국내외 프로젝트 파이낸싱을 통해 대한민국 산업 경쟁력 강화에 기여합니다.</p>
     <a class="map-btn" href="https://govmap.kr" onclick="gaEv('map_click')">
       🗺 지도에서 위치 보기
@@ -285,6 +318,22 @@
       
     </div>
     
+    
+  </div>
+
+  <!-- 전체 기관과 비교 -->
+  <div class="card">
+    <div class="card-title">전체 공공기관과 비교</div>
+    <p style="font-size:14px;color:#374151;line-height:1.75;">한국산업은행의 신입 초봉 5,674만원은 초봉이 공시된 342개 공공기관 가운데 <strong>3위(상위 1%)</strong>입니다. 전체 중앙값(3,971만원)보다 1,703만원 높고, 같은 기타공공기관 254곳의 중앙값(3,872만원)과 비교하면 1,802만원 높습니다. 평균연봉은 344개 기관 중 <strong>2위</strong>이고, 평균 근속연수 15.4년은 전체 중앙값(10.9년)보다 4.5년 깁니다.</p>
+    <table style="margin-top:14px">
+      <thead><tr><th>항목</th><th>KDB</th><th>기타공공기관 중앙값</th><th>전체 중앙값</th></tr></thead>
+      <tbody>
+        <tr><td>신입 초봉</td><td><strong>5,674만원</strong></td><td>3,872만원</td><td>3,971만원</td></tr>
+        <tr><td>평균 연봉</td><td><strong>11,790만원</strong></td><td>6,783만원</td><td>7,103만원</td></tr>
+        <tr><td>평균 근속연수</td><td><strong>15.4년</strong></td><td>9.6년</td><td>10.9년</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:#6b7280;line-height:1.6;margin-top:10px;">평균연봉은 근속연수의 영향을 크게 받습니다. 읽는 방법은 <a class="tl" href="/guide/alio-salary-disclosure/">ALIO 연봉 공시 읽는 법</a>, 전체 순위는 <a class="tl" href="/salary/">공공기관 연봉 순위</a>에서 확인하세요.</p>
   </div>
 
   <!-- 연봉 시각화 (세로 막대) -->
@@ -363,6 +412,8 @@
     <div class="tags">
       <span class="tag tag-blue">의사소통능력</span><span class="tag tag-blue">수리능력</span><span class="tag tag-blue">문제해결능력</span><span class="tag tag-blue">정보능력</span>
     </div>
+    
+    <p class="caution">이 기관의 시험과목은 최근 채용공고 원문과의 대조를 아직 마치지 못한 참고용 정보입니다. 실제 평가 영역과 과목은 <a class="tl" href="https://job.alio.go.kr/recruit.do?keyword=한국산업은행" target="_blank" rel="noopener">채용공고</a>에서 반드시 확인하세요.</p>
   </div>
 
   <!-- 직렬별 전공과목 -->
@@ -372,6 +423,7 @@
       <thead><tr><th>직렬</th><th>관련 전공</th></tr></thead>
       <tbody><tr><td>경영</td><td>중급·고급회계, 재무관리(WACC·NPV·기업가치평가 등)</td></tr><tr><td>경제</td><td>미시경제학, 거시경제학, 국제경제학, 계량경제학</td></tr><tr><td>IT</td><td>전산학, 데이터분석, 코딩테스트</td></tr><tr><td>AI</td><td>인공지능공학 전공</td></tr><tr><td>에너지·화학·바이오</td><td>에너지공학·화학공학·생명공학 전공</td></tr><tr><td>글로벌</td><td>금융시사(국문) + 영어논술(영문)</td></tr></tbody>
     </table>
+    
   </div>
 
   <!-- 전공 시험과목 -->
@@ -728,164 +780,77 @@
       <thead><tr><th>순위</th><th>기관명</th><th>신입연봉</th><th>평균연봉</th></tr></thead>
       <tbody>
         
-        <tr class="" data-ri="0">
+        <tr class="">
           <td>1</td>
-          <td><a href="https://govmap.kr/orgs/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89/">중소기업은행</a></td>
+          <td><a href="/orgs/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89/">중소기업은행</a></td>
           <td>6,022만원</td>
           <td>11,543만원</td>
         </tr>
-        <tr class="" data-ri="1">
+        <tr class="">
           <td>2</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89/">한국은행</a></td>
+          <td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89/">한국은행</a></td>
           <td>5,844만원</td>
           <td>11,034만원</td>
         </tr>
-        <tr class="rank-me" data-ri="2">
+        <tr class="rank-me">
           <td>3</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EC%9D%80%ED%96%89/">한국산업은행 <span style="font-size:11px">(현재)</span></a></td>
+          <td>한국산업은행 <span style="font-size:11px">(현재)</span></td>
           <td>5,674만원</td>
           <td>11,790만원</td>
         </tr>
-        <tr class="" data-ri="3">
+        <tr class="">
           <td>4</td>
-          <td><a href="https://govmap.kr/orgs/%EC%8B%A0%EC%9A%A9%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/">신용보증기금</a></td>
+          <td><a href="/orgs/%EC%8B%A0%EC%9A%A9%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/">신용보증기금</a></td>
           <td>5,404만원</td>
           <td>9,981만원</td>
         </tr>
-        <tr class="" data-ri="4">
+        <tr class="">
           <td>5</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B8%B0%EC%88%A0%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/">기술보증기금</a></td>
+          <td><a href="/orgs/%EA%B8%B0%EC%88%A0%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/">기술보증기금</a></td>
           <td>5,349만원</td>
           <td>10,018만원</td>
         </tr>
-        <tr class="" data-ri="5">
-          <td>6</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%ED%88%AC%EC%9E%90%EA%B3%B5%EC%82%AC/">한국투자공사</a></td>
-          <td>5,303만원</td>
-          <td>13,140만원</td>
-        </tr>
-        <tr class="" data-ri="6">
-          <td>7</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EC%B6%9C%EC%9E%85%EC%9D%80%ED%96%89/">한국수출입은행</a></td>
-          <td>5,247만원</td>
-          <td>11,443만원</td>
-        </tr>
-        <tr class="" data-ri="7">
-          <td>8</td>
-          <td><a href="https://govmap.kr/orgs/%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EC%9B%90/">금융감독원</a></td>
-          <td>5,200만원</td>
-          <td>10,800만원</td>
-        </tr>
-        <tr class="" data-ri="8">
-          <td>9</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%B6%80%EB%8F%99%EC%82%B0%EC%9B%90/">한국부동산원</a></td>
-          <td>5,190만원</td>
-          <td>9,360만원</td>
-        </tr>
-        <tr class="" data-ri="9">
-          <td>10</td>
-          <td><a href="https://govmap.kr/orgs/%EC%98%88%EA%B8%88%EB%B3%B4%ED%97%98%EA%B3%B5%EC%82%AC/">예금보험공사</a></td>
-          <td>5,131만원</td>
-          <td>10,028만원</td>
-        </tr>
-        <tr class="" data-ri="10">
-          <td>11</td>
-          <td><a href="https://govmap.kr/orgs/%EC%9E%90%EB%8F%99%EC%B0%A8%EC%86%90%ED%95%B4%EB%B0%B0%EC%83%81%EC%A7%84%ED%9D%A5%EC%9B%90/">자동차손해배상진흥원</a></td>
-          <td>4,947만원</td>
-          <td>8,386만원</td>
-        </tr>
-        <tr class="" data-ri="11">
-          <td>12</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EC%A7%84%ED%9D%A5%EA%B3%B5%EC%82%AC/">한국해양진흥공사</a></td>
-          <td>4,911만원</td>
-          <td>8,738만원</td>
-        </tr>
-        <tr class="" data-ri="12">
-          <td>13</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%9E%90%EC%82%B0%EA%B4%80%EB%A6%AC%EA%B3%B5%EC%82%AC/">한국자산관리공사</a></td>
-          <td>4,865만원</td>
-          <td>9,203만원</td>
-        </tr>
-        <tr class="" data-ri="13">
-          <td>14</td>
-          <td><a href="https://govmap.kr/orgs/%EC%8B%A0%EC%9A%A9%EB%B3%B4%EC%A6%9D%EC%9E%AC%EB%8B%A8%EC%A4%91%EC%95%99%ED%9A%8C/">신용보증재단중앙회</a></td>
-          <td>4,823만원</td>
-          <td>7,500만원</td>
-        </tr>
-        <tr class="" data-ri="14">
-          <td>15</td>
-          <td><a href="https://govmap.kr/orgs/%EC%A3%BC%ED%83%9D%EB%8F%84%EC%8B%9C%EB%B3%B4%EC%A6%9D%EA%B3%B5%EC%82%AC/">주택도시보증공사</a></td>
-          <td>4,771만원</td>
-          <td>8,212만원</td>
-        </tr>
-        <tr class="" data-ri="15">
-          <td>16</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%AC%B4%EC%97%AD%EB%B3%B4%ED%97%98%EA%B3%B5%EC%82%AC/">한국무역보험공사</a></td>
-          <td>4,669만원</td>
-          <td>10,207만원</td>
-        </tr>
-        <tr class="" data-ri="16">
-          <td>17</td>
-          <td><a href="https://govmap.kr/orgs/%EC%84%9C%EB%AF%BC%EA%B8%88%EC%9C%B5%EC%A7%84%ED%9D%A5%EC%9B%90/">서민금융진흥원</a></td>
-          <td>4,322만원</td>
-          <td>7,030만원</td>
-        </tr>
-        <tr class="" data-ri="17">
-          <td>18</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%9E%AC%EC%A0%95%EC%A0%95%EB%B3%B4%EC%9B%90/">한국재정정보원</a></td>
-          <td>4,283만원</td>
-          <td>7,446만원</td>
-        </tr>
-        <tr class="" data-ri="18">
-          <td>19</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EC%A3%BC%ED%83%9D%EA%B8%88%EC%9C%B5%EA%B3%B5%EC%82%AC/">한국주택금융공사</a></td>
-          <td>4,224만원</td>
-          <td>9,567만원</td>
-        </tr>
-        <tr class="" data-ri="19">
-          <td>20</td>
-          <td><a href="https://govmap.kr/orgs/%ED%95%9C%EA%B5%AD%EB%B2%A4%EC%B2%98%ED%88%AC%EC%9E%90/">한국벤처투자</a></td>
-          <td>4,224만원</td>
-          <td>9,749만원</td>
-        </tr>
-        <tr class="" data-ri="20">
-          <td>21</td>
-          <td><a href="https://govmap.kr/orgs/%EC%9A%B0%EC%B2%B4%EA%B5%AD%EA%B8%88%EC%9C%B5%EA%B0%9C%EB%B0%9C%EC%9B%90/">우체국금융개발원</a></td>
-          <td>3,460만원</td>
-          <td>5,814만원</td>
-        </tr>
       </tbody>
     </table>
-    <div class="rank-pager" id="rp-90" data-table="rt-90" data-start="1"></div>
+    <p style="font-size:13px;margin-top:12px;"><a class="tl" href="/orgs/?industry=%EA%B8%88%EC%9C%B5">금융 산업군 21개 기관 전체 순위 보기 →</a></p>
+  </div>
+
+  <!-- 준비에 도움이 되는 가이드 -->
+  <div class="card">
+    <div class="card-title">지원 전에 읽어 볼 가이드</div>
+    <div class="guide-links">
+      <a href="/guide/placement-and-rotation/">발령지와 순환근무 이해하기<span>지사가 많은 기관의 근무지 배치 방식</span></a><a href="/guide/public-institution-types/">공기업·준정부기관·기타공공기관 차이<span>유형에 따라 달라지는 것들</span></a><a href="/guide/major-exam-subjects/">전공 필기 과목 분석<span>사무직·기술직 과목과 출제 방식</span></a><a href="/guide/how-to-choose/">지원 기관을 고르는 다섯 가지 기준<span>연봉·근무지·시험과목을 함께 보는 법</span></a>
+    </div>
   </div>
 
   <!-- 관련 기관 -->
   <div class="card">
-    <div class="card-title">같은 유형의 다른 기관</div>
-    <div class="related-grid"><a href="https://govmap.kr/orgs/%EC%B6%A9%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" class="rel-card">
+    <div class="card-title">서울에 본사를 둔 다른 공공기관</div>
+    <p style="font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:12px;">서울에는 한국산업은행 외에 137개 공공기관의 본사가 있습니다. 초봉이 비슷한 순으로 표시했습니다.</p>
+    <div class="related-grid"><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89/" class="rel-card">
+       <span class="rel-badge" style="background:#6b7280">비공공기관</span>
+       <span class="rel-name">한국은행</span>
+       <span class="rel-region">초봉 5,844만원</span>
+     </a><a href="/orgs/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">충남대학교병원</span>
-       <span class="rel-region">충청권</span>
-     </a><a href="https://govmap.kr/orgs/%EA%B5%AD%EC%95%85%EB%B0%A9%EC%86%A1/" class="rel-card">
+       <span class="rel-name">서울대학교병원</span>
+       <span class="rel-region">초봉 5,375만원</span>
+     </a><a href="/orgs/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">국악방송</span>
-       <span class="rel-region">수도권</span>
-     </a><a href="https://govmap.kr/orgs/%EB%8C%80%ED%95%9C%EB%B2%95%EB%A5%A0%EA%B5%AC%EC%A1%B0%EA%B3%B5%EB%8B%A8/" class="rel-card">
+       <span class="rel-name">중소기업은행</span>
+       <span class="rel-region">초봉 6,022만원</span>
+     </a><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%88%AC%EC%9E%90%EA%B3%B5%EC%82%AC/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">대한법률구조공단</span>
-       <span class="rel-region">수도권</span>
-     </a><a href="https://govmap.kr/orgs/%EC%83%88%EB%A7%8C%EA%B8%88%EA%B0%9C%EB%B0%9C%EA%B3%B5%EC%82%AC/" class="rel-card">
+       <span class="rel-name">한국투자공사</span>
+       <span class="rel-region">초봉 5,303만원</span>
+     </a><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%88%98%EC%B6%9C%EC%9E%85%EC%9D%80%ED%96%89/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">새만금개발공사</span>
-       <span class="rel-region">전라권</span>
-     </a><a href="https://govmap.kr/orgs/%EB%AF%BC%EC%A3%BC%ED%99%94%EC%9A%B4%EB%8F%99%EA%B8%B0%EB%85%90%EC%82%AC%EC%97%85%ED%9A%8C/" class="rel-card">
-       <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">민주화운동기념사업회</span>
-       <span class="rel-region">수도권</span>
-     </a><a href="https://govmap.kr/orgs/%EB%86%8D%EC%97%85%EC%A0%95%EC%B1%85%EB%B3%B4%ED%97%98%EA%B8%88%EC%9C%B5%EC%9B%90/" class="rel-card">
-       <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">농업정책보험금융원</span>
-       <span class="rel-region">수도권</span>
+       <span class="rel-name">한국수출입은행</span>
+       <span class="rel-region">초봉 5,247만원</span>
+     </a><a href="/orgs/%EA%B8%88%EC%9C%B5%EA%B0%90%EB%8F%85%EC%9B%90/" class="rel-card">
+       <span class="rel-badge" style="background:#6b7280">비공공기관</span>
+       <span class="rel-name">금융감독원</span>
+       <span class="rel-region">초봉 5,200만원</span>
      </a></div>
   </div>
 
@@ -900,9 +865,20 @@
 </main>
 
 <footer class="site-footer">
-  <p>© 2026 <a href="https://govmap.kr">공지도</a> — 공무원·공기업 취준생을 위한 기관 정보 서비스</p>
-  <p style="margin-top:6px">데이터 기준: 2026년 공채 공고 / 오류 제보 환영</p>
-  <p style="margin-top:6px"><a href="https://govmap.kr/privacy/">개인정보처리방침</a> · 문의: <a href="mailto:acala8282@gmail.com">acala8282@gmail.com</a></p>
+  <div class="ft-links">
+    <a href="/">공공기관 지도</a>
+    <a href="/orgs/">기관 목록</a>
+    <a href="/salary/">연봉 순위</a>
+    <a href="/eval/">경영평가</a>
+    <a href="/guide/">취업 가이드</a>
+    <a href="/about/">소개</a>
+    <a href="/contact/">문의하기</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+  </div>
+  <p>© 2026 공지도 — 공기업·공무원 취업 준비생을 위한 기관 정보 서비스</p>
+  <p>연봉은 ALIO 공시 기준이며, 시험과목·근무지는 채용 회차에 따라 달라질 수 있습니다. 지원 전 반드시 최신 채용공고를 확인하세요.</p>
+  <p>문의: <a href="mailto:acala8282@gmail.com">acala8282@gmail.com</a></p>
 </footer>
 
 <!-- 신고 모달 -->
@@ -951,19 +927,6 @@ function toggleGroup(el) {
   if (icon) icon.textContent = group.classList.contains('group-collapsed') ? '▼' : '▲';
 }
 
-function showRankPage(pager, p) {
-  var tbl = document.getElementById(pager.getAttribute('data-table'));
-  if (!tbl) return;
-  var PER = 10;
-  Array.from(tbl.querySelectorAll('tbody tr')).forEach(function(r) {
-    var idx = parseInt(r.getAttribute('data-ri'), 10);
-    r.style.display = (idx >= (p - 1) * PER && idx < p * PER) ? '' : 'none';
-  });
-  Array.from(pager.querySelectorAll('.rp-btn')).forEach(function(btn) {
-    btn.classList.toggle('rp-active', parseInt(btn.getAttribute('data-page'), 10) === p);
-  });
-}
-
 // ── 오류 신고 모달 ──
 var REPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfMsbC-vS8JdVa9CPVwo0LXrQ1Hl2uGvwG99KI-z0pPvEfWTw/formResponse';
 var REPORT_ORG_NAME = '한국산업은행';
@@ -1004,27 +967,6 @@ function submitReport() {
   document.getElementById('report-done').style.display = '';
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.rank-pager[data-table]').forEach(function(pager) {
-    var tbl = document.getElementById(pager.getAttribute('data-table'));
-    if (!tbl) return;
-    var totalRows = tbl.querySelectorAll('tbody tr').length;
-    var pages = Math.ceil(totalRows / 10);
-    if (pages <= 1) { pager.style.display = 'none'; return; }
-    var sp = parseInt(pager.getAttribute('data-start'), 10) || 1;
-    var b = '';
-    for (var i = 1; i <= pages; i++) {
-      b += '<button class="rp-btn' + (i === sp ? ' rp-active' : '') + '" data-page="' + i + '">' + i + '</button>';
-    }
-    pager.innerHTML = b;
-    pager.addEventListener('click', function(e) {
-      var btn = e.target.closest ? e.target.closest('.rp-btn') : (e.target.classList.contains('rp-btn') ? e.target : null);
-      if (!btn) return;
-      showRankPage(pager, parseInt(btn.getAttribute('data-page'), 10));
-    });
-    showRankPage(pager, sp);
-  });
-});
 </script>
 </body>
 </html>
