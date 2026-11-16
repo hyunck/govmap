@@ -142,6 +142,8 @@ function buildPage(gov) {
   <title>${escHtml(gov.name)} 발령지·${subLabel} ${totalItems}개 지도 | 공지도</title>
   <meta name="description" content="${escHtml(desc)}">
   <meta name="robots" content="index, follow">
+  <!-- 정부기관 페이지는 아직 전면 업데이트 전이라 구글 색인에서만 제외 (네이버 등은 그대로). 업데이트 후 이 줄 삭제 -->
+  <meta name="googlebot" content="noindex, follow">
   <link rel="canonical" href="${BASE_URL}/govs/${encodeURIComponent(gov.name)}/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${BASE_URL}/govs/${encodeURIComponent(gov.name)}/">

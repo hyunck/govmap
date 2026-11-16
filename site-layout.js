@@ -233,36 +233,41 @@ function headCommon() {
 // ── sitemap.xml ──────────────────────────────────────────────
 // 어느 생성기를 돌리든 항상 전체 사이트 기준으로 다시 쓴다(생성기끼리 서로 덮어쓰던 문제 방지).
 function writeSitemap() {
+  // sitemap.xml      = 구글에 색인시키려는 페이지만 (미업데이트 기관·정부기관 제외)
+  // sitemap-all.xml  = 사이트 전체 (네이버 서치어드바이저 제출용)
   const urls = [];
-  const add = (loc, priority, changefreq) => urls.push({ loc, priority, changefreq });
+  const add = (loc, priority, changefreq, thin) => urls.push({ loc, priority, changefreq, thin: !!thin });
+  const skip = unverifiedNames();
   add('', '1.0', 'weekly');
   [['orgs/', '0.9'], ['salary/', '0.9'], ['guide/', '0.9'], ['eval/', '0.9'], ['about/', '0.5'],
    ['contact/', '0.3'], ['privacy/', '0.3'], ['terms/', '0.3']].forEach(([p, pr]) => {
     if (fs.existsSync(path.join(ROOT, p, 'index.html'))) add('/' + p, pr, 'monthly');
   });
-  const scan = (dir, priority) => {
+  const scan = (dir, priority, isThin) => {
     const abs = path.join(ROOT, dir);
     if (!fs.existsSync(abs)) return;
     fs.readdirSync(abs, { withFileTypes: true })
       .filter(d => d.isDirectory() && fs.existsSync(path.join(abs, d.name, 'index.html')))
       .sort((a, b) => a.name.localeCompare(b.name, 'ko'))
-      .forEach(d => add(`/${dir}/${encodeURIComponent(d.name)}/`, priority, 'monthly'));
+      .forEach(d => add(`/${dir}/${encodeURIComponent(d.name)}/`, priority, 'monthly', isThin && isThin(d.name)));
   };
   scan('guide', '0.8');
-  scan('orgs', '0.7');
-  scan('govs', '0.6');
+  scan('orgs', '0.7', name => skip.has(name));
+  scan('govs', '0.6', () => true);
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  const render = list => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url>
+${list.map(u => `  <url>
     <loc>${BASE_URL}${u.loc}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join('\n')}
 </urlset>\n`;
-  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
-  return urls.length;
+  const main = urls.filter(u => !u.thin);
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), render(main), 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'sitemap-all.xml'), render(urls), 'utf8');
+  return main.length;
 }
 
 module.exports = {

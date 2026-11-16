@@ -487,6 +487,7 @@ function buildPage(org) {
   <title>${escHtml(pageTitle)}</title>
   <meta name="description" content="${escHtml(desc)}">
   <meta name="robots" content="index, follow">
+  ${verified ? '' : '<meta name="googlebot" content="noindex, follow">'}
   <link rel="canonical" href="${BASE_URL}/orgs/${encodeURIComponent(org.name)}/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="공지도">
