@@ -23,6 +23,7 @@ const PUBLISHED = {
   'major-exam-subjects': '2026-11-15', 'placement-and-rotation': '2026-11-15',
   'regional-headquarters': '2026-11-15', 'hiring-process': '2026-11-15',
   'how-to-choose': '2026-11-15', 'salary-by-industry': '2026-11-15',
+  'kofpi-daejeon-relocation': '2026-12-01',
 };
 const dot = d => d.replace(/-/g, '.');
 

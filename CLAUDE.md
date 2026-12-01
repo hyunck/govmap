@@ -920,3 +920,10 @@ Search Console에서 색인 1개 / 미색인 358개(크롤링됨-색인 안 됨 
 - **사이트맵 2개**: `sitemap.xml`(구글 색인 대상 137 URL, robots.txt가 가리킴) / `sitemap-all.xml`(전체 412 URL, **네이버 서치어드바이저에는 이것을 제출**)
 - **복귀 방법**: 기관을 전면 업데이트하고 DESC_EXPANDED.md에서 이름을 지운 뒤 `generate-org-pages.js` 재실행 → noindex·주의 문구가 사라지고 sitemap.xml에 자동 포함. 정부기관은 `generate-gov-pages.js`의 googlebot 메타 한 줄과 `site-layout.js` writeSitemap의 `scan('govs', '0.6', () => true)`를 고치면 됨
 - 한계: 애드센스 심사 크롤러가 noindex 페이지를 평가에서 빼는지는 비공개. 2~3주 뒤 색인 수가 늘었는데도 탈락하면 페이지 자체를 줄이는 방안(방식 B) 검토
+
+### 기관 이전 소식 글 (2026-12-01~)
+- 2차 공공기관 지방이전은 2026.9.3 원칙 발표 후 **기관별 명단 미발표**(11월 말 목표 → 연내로 지연). 발표되면 사이트 기관과 대조해 기관별 글 작성 예정
+- 이전 확정·진행 기관 글은 `guide-articles.js` 맨 아래에 `articles.unshift(...)`로 추가(최신 글이 목록 맨 앞), tag `'기관 이전'`, `generate-content-pages.js`의 `PUBLISHED`에 날짜 추가
+- 1호: `kofpi-daejeon-relocation` 한국임업진흥원(2021 중기부 세종 이전 대체 기관, 2023.6 1차 63명 유성구 계산동, 2026.4 이사회 → 잔여 137명 2026년 말 이전). 이때 공식 홈페이지 확인 결과 서울 본원 주소가 여의대방로 67이 아니라 **강서구 공항대로 475(신흥빌딩)**여서 정정, `coords-cache.js`의 `60_hq_` 캐시 삭제
+- 다음 후보: 한국기상산업기술원·한국특허전략개발원(같은 2021 결정, 2027 대전역 복합환승센터 완전 이전 예정, 사이트엔 아직 서울 주소)
+- 공식 홈페이지가 JS 렌더링이면 WebFetch는 본문을 못 읽음 → Claude Browser로 footer·'오시는 길'을 직접 확인

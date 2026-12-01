@@ -13071,7 +13071,7 @@ const ORGS = [
     "shortName": "KOFPI",
     "type": "기타공공기관",
     "region": "수도권",
-    "address": "서울 영등포구 여의대방로 67",
+    "address": "서울 강서구 공항대로 475",
     "startingSalary": 4676,
     "avgSalary": 6087,
     "avgYears": 7.8,
@@ -13092,7 +13092,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본원 (서울)",
-        "address": "서울 영등포구 여의대방로 67"
+        "address": "서울 강서구 공항대로 475"
       }
     ],
     "ncs": [
