@@ -252,6 +252,7 @@ function writeSitemap() {
       .forEach(d => add(`/${dir}/${encodeURIComponent(d.name)}/`, priority, 'monthly', isThin && isThin(d.name)));
   };
   scan('guide', '0.8');
+  scan('insight', '0.8');   // 인사이트 > 기관 소식 글 (/insight/ 자체는 지도 앱 리다이렉트라 제외)
   scan('orgs', '0.7', name => skip.has(name));
   scan('govs', '0.6', () => true);
 

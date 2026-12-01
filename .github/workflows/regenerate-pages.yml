@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add orgs/ govs/ guide/ salary/ eval/ index.html sitemap.xml sitemap-all.xml
+          git add orgs/ govs/ guide/ insight/ salary/ eval/ index.html sitemap.xml sitemap-all.xml
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

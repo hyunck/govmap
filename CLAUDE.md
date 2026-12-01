@@ -923,7 +923,8 @@ Search Console에서 색인 1개 / 미색인 358개(크롤링됨-색인 안 됨 
 
 ### 기관 이전 소식 글 (2026-12-01~)
 - 2차 공공기관 지방이전은 2026.9.3 원칙 발표 후 **기관별 명단 미발표**(11월 말 목표 → 연내로 지연). 발표되면 사이트 기관과 대조해 기관별 글 작성 예정
-- 이전 확정·진행 기관 글은 `guide-articles.js` 맨 아래에 `articles.unshift(...)`로 추가(최신 글이 목록 맨 앞), tag `'기관 이전'`, `generate-content-pages.js`의 `PUBLISHED`에 날짜 추가
+- 이전 확정·진행 기관 글은 `guide-articles.js` 맨 아래에 `articles.unshift(...)`로 추가(최신 글이 목록 맨 앞), tag `'기관 이전'`, **`section: 'insight'` 필수**, `generate-content-pages.js`의 `PUBLISHED`에 날짜 추가
+- `section: 'insight'` 글은 취업 가이드(/guide/)가 아니라 **인사이트 > 기관 소식** 탭에 들어간다: 페이지 `/insight/<slug>/`, 목록 `insight/articles.json` → `inject-home-links.js`가 index.html `INSIGHT-CARDS` 블록을 채움. 취업 가이드 허브·`guide/articles.json`에서는 빠짐 (2026-12-02 사용자 지적으로 분리)
 - 1호: `kofpi-daejeon-relocation` 한국임업진흥원(2021 중기부 세종 이전 대체 기관, 2023.6 1차 63명 유성구 계산동, 2026.4 이사회 → 잔여 137명 2026년 말 이전). 이때 공식 홈페이지 확인 결과 서울 본원 주소가 여의대방로 67이 아니라 **강서구 공항대로 475(신흥빌딩)**여서 정정, `coords-cache.js`의 `60_hq_` 캐시 삭제
 - 다음 후보: 한국기상산업기술원·한국특허전략개발원(같은 2021 결정, 2027 대전역 복합환승센터 완전 이전 예정, 사이트엔 아직 서울 주소)
 - 공식 홈페이지가 JS 렌더링이면 WebFetch는 본문을 못 읽음 → Claude Browser로 footer·'오시는 길'을 직접 확인

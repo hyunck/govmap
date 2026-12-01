@@ -1537,6 +1537,7 @@
         }
         .insight-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
         .insight-card-icon { font-size: 28px; margin-bottom: 10px; }
+        .insight-card-tag { align-self: flex-start; font-size: 11px; font-weight: 700; color: #047857; background: #ecfdf5; padding: 3px 9px; border-radius: 20px; margin-bottom: 10px; }
         .insight-card-title { font-size: 15px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
         .insight-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
         .insight-card-date { font-size: 11px; color: #9ca3af; margin-top: auto; padding-top: 10px; text-align: right; }
@@ -2442,11 +2443,11 @@
                   </div>
                   <p style="font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px;">취업 가이드</p>
                   <ul style="list-style:none;margin:0;padding:0;">
-                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/kofpi-daejeon-relocation/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">한국임업진흥원, 본사 대전 완전 이전 — 2028년에서 2026년 말로 앞당겨</a></li>
                     <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/public-institution-types/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">공기업·준정부기관·기타공공기관, 무엇이 다를까</a></li>
                     <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/alio-salary-disclosure/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">ALIO 연봉 공시 읽는 법 — 초봉과 평균연봉의 함정</a></li>
                     <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/management-evaluation/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">공공기관 경영평가 등급과 성과급 — 취준생이 알아야 할 것</a></li>
                     <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/ncs-frequency/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">NCS 직업기초능력, 어느 영역이 가장 많이 나올까 — 112개 기관 공고 분석</a></li>
+                    <li style="padding:5px 0;border-bottom:1px solid #f3f4f6;"><a href="/guide/major-exam-subjects/" style="font-size:12px;color:#374151;text-decoration:none;line-height:1.5;">공공기관 전공 필기, 어떤 과목이 가장 많이 쓰일까</a></li>
                   </ul>
                 </div>
 <!-- HOME-LINKS:END -->
@@ -2695,6 +2696,7 @@
                 <div class="insight-topbar-inner">
                     <button class="insight-tab active" data-insight-tab="orgs">기관 상세 정보</button>
                     <button class="insight-tab" data-insight-tab="disclosure">공시 정보</button>
+                    <button class="insight-tab" data-insight-tab="news">기관 소식</button>
                     <button class="insight-tab" data-insight-tab="blog">취업 가이드</button>
                     <input type="text" class="insight-search" id="insightOrgSearch" placeholder="기관명을 검색해보세요">
                 </div>
@@ -2732,14 +2734,21 @@
 <!-- DATA-CARDS:END -->
                         </div>
                     </div>
-                    <div class="insight-panel" id="insightPanelBlog">
-                        <div class="insight-card-grid" id="insightBlogGrid">
-                            <!-- GUIDE-CARDS:START -->
-                            <a class="insight-card" href="/guide/kofpi-daejeon-relocation/">
+                    <div class="insight-panel" id="insightPanelNews">
+                        <div class="insight-card-grid" id="insightNewsGrid">
+                            <!-- INSIGHT-CARDS:START -->
+                            <a class="insight-card" href="/insight/kofpi-daejeon-relocation/">
+                                <div class="insight-card-tag">기관 이전</div>
                                 <div class="insight-card-title">한국임업진흥원, 본사 대전 완전 이전 — 2028년에서 2026년 말로 앞당겨</div>
                                 <div class="insight-card-desc">서울 본사 잔여 인력 137명이 2026년 말까지 대전 유성구로 옮깁니다. 이전 경과와 일정, 지원자가 확인해야 할 근무지·채용 변화를 정리했습니다.</div>
                                 <div class="insight-card-date" data-published="2026-12-01">2026.12.01</div>
                             </a>
+<!-- INSIGHT-CARDS:END -->
+                        </div>
+                    </div>
+                    <div class="insight-panel" id="insightPanelBlog">
+                        <div class="insight-card-grid" id="insightBlogGrid">
+                            <!-- GUIDE-CARDS:START -->
                             <a class="insight-card" href="/guide/public-institution-types/">
                                 <div class="insight-card-title">공기업·준정부기관·기타공공기관, 무엇이 다를까</div>
                                 <div class="insight-card-desc">공공기관 운영법상 세 가지 유형의 구분 기준과, 유형별 초봉·평균연봉·근속연수 차이를 실제 공시 데이터로 비교합니다.</div>

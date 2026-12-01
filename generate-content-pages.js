@@ -14,7 +14,11 @@ const { BASE_URL, TODAY, ROOT, escHtml, fmt, man, orgUrl, typeLabel, locate, nor
 
 const ORGS = L.loadOrgs();
 const S    = L.buildStats(ORGS);
-const articles = require('./guide-articles.js')({ ORGS, S, L });
+const ALL_POSTS = require('./guide-articles.js')({ ORGS, S, L });
+// section: 'insight' 인 글(기관 이전 등 소식)은 취업 가이드가 아니라 /insight/<slug>/ 로 나간다
+const articles = ALL_POSTS.filter(a => a.section !== 'insight');   // 취업 가이드
+const news     = ALL_POSTS.filter(a => a.section === 'insight');   // 인사이트 > 기관 소식
+const postHref = a => `/${a.section === 'insight' ? 'insight' : 'guide'}/${a.slug}/`;
 
 // 글 최초 게시일. 새 글을 추가하면 여기에 날짜를 적는다(없으면 생성일).
 const PUBLISHED = {
@@ -132,7 +136,7 @@ function write(rel, html) {
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
 }
 
-const postCard = (a, h) => `<a class="post" href="/guide/${a.slug}/">
+const postCard = (a, h) => `<a class="post" href="${postHref(a)}">
       <div><span class="tag">${escHtml(a.tag)}</span></div>
       <${h}>${escHtml(a.title)}</${h}>
       <p>${escHtml(a.desc)}</p>
@@ -142,12 +146,18 @@ const postCard = (a, h) => `<a class="post" href="/guide/${a.slug}/">
 // ══════════════════════════════════════════════════════════════
 // 1. 가이드 글
 // ══════════════════════════════════════════════════════════════
-articles.forEach((a, idx) => {
+ALL_POSTS.forEach(a => {
+  const isNews = a.section === 'insight';
+  const list = isNews ? news : articles;
+  const idx = list.indexOf(a);
   const published = PUBLISHED[a.slug] || TODAY;
   const textLen = a.body.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').length;
   const minutes = Math.max(3, Math.round(textLen / 500));
-  // 다음 글 3편 (순환)
-  const others = [1, 2, 3].map(k => articles[(idx + k) % articles.length]);
+  // 이어서 읽기 3편: 같은 묶음의 다음 글(순환), 모자라면 취업 가이드로 채움
+  const others = [];
+  for (let k = 1; k < list.length && others.length < 3; k++) others.push(list[(idx + k) % list.length]);
+  for (let k = 0; others.length < 3 && k < articles.length; k++) if (!others.includes(articles[k]) && articles[k] !== a) others.push(articles[k]);
+  const href = postHref(a);
   const body = `
   <article>
     <span class="tag">${escHtml(a.tag)}</span>
@@ -164,18 +174,18 @@ ${a.body}
   </div>
   <div class="card" style="margin-top:16px">
     <div class="more-links">
-      <a href="/guide/">가이드 전체 보기</a>
+      ${isNews ? '<a href="/insight/">인사이트 전체 보기</a>' : '<a href="/guide/">가이드 전체 보기</a>'}
       <a href="/orgs/">${S.total}개 기관 목록</a>
       <a href="/salary/">연봉 순위</a>
       <a href="/">지도에서 찾기</a>
     </div>
   </div>`;
-  write(`guide/${a.slug}`, shell({
+  write(href.slice(1, -1), shell({
     title: `${a.title} | 공지도`,
     desc: a.desc,
-    pathname: `/guide/${a.slug}/`,
-    active: 'guide',
-    crumbs: [{ name: '취업 가이드', href: '/guide/' }, { name: a.title }],
+    pathname: href,
+    active: isNews ? null : 'guide',
+    crumbs: [isNews ? { name: '인사이트', href: '/insight/' } : { name: '취업 가이드', href: '/guide/' }, { name: a.title }],
     body,
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Article',
@@ -183,10 +193,12 @@ ${a.body}
       datePublished: published, dateModified: TODAY,
       author: { '@type': 'Organization', name: '공지도', url: BASE_URL + '/about/' },
       publisher: { '@type': 'Organization', name: '공지도', url: BASE_URL },
-      mainEntityOfPage: `${BASE_URL}/guide/${a.slug}/`,
+      mainEntityOfPage: BASE_URL + href,
     },
   }));
 });
+// 섹션을 옮긴 글의 예전 경로가 남아 있으면 지운다 (예: /guide/kofpi-daejeon-relocation/ → /insight/…)
+news.forEach(a => fs.rmSync(path.join(ROOT, 'guide', a.slug), { recursive: true, force: true }));
 
 // ══════════════════════════════════════════════════════════════
 // 2. 가이드 허브
@@ -446,7 +458,9 @@ ${rows.map(r => `<tr>${r.map((c, i) => `<td${i >= numFrom ? ' class="num"' : ''}
 // 다른 생성기·index.html이 가이드 목록을 쓸 수 있도록 메타만 따로 저장
 fs.writeFileSync(path.join(ROOT, 'guide', 'articles.json'),
   JSON.stringify(articles.map(a => ({ slug: a.slug, title: a.title, desc: a.desc, tag: a.tag, published: PUBLISHED[a.slug] || TODAY })), null, 2), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'insight', 'articles.json'),
+  JSON.stringify(news.map(a => ({ slug: a.slug, title: a.title, desc: a.desc, tag: a.tag, published: PUBLISHED[a.slug] || TODAY })), null, 2), 'utf8');
 
 const n = L.writeSitemap();
-console.log(`✅ 가이드 ${articles.length}편 + /guide/ + /orgs/ + /salary/ 생성`);
+console.log(`✅ 가이드 ${articles.length}편 + 인사이트 소식 ${news.length}편 + /guide/ + /orgs/ + /salary/ 생성`);
 console.log(`🗺 sitemap.xml: ${n}개 URL`);

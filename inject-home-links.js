@@ -74,6 +74,16 @@ setBlock('GUIDE-CARDS', guideCards, block => {
   return true;
 });
 
+// ── 2-1. 인사이트 > 기관 소식 탭 (insight/articles.json) ──────
+const news = JSON.parse(fs.readFileSync(path.join(__dirname, 'insight', 'articles.json'), 'utf8'));
+const newsCards = news.map(p => `                            <a class="insight-card" href="/insight/${p.slug}/">
+                                <div class="insight-card-tag">${esc(p.tag)}</div>
+                                <div class="insight-card-title">${esc(p.title)}</div>
+                                <div class="insight-card-desc">${esc(p.desc)}</div>
+                                <div class="insight-card-date" data-published="${p.published}">${dot(p.published)}</div>
+                            </a>`).join('\n');
+setBlock('INSIGHT-CARDS', newsCards, () => false);
+
 // ── 3. 인사이트 > 공시 정보 탭 ───────────────────────────────
 const dataCards = `                            <a class="insight-card insight-card--compact" href="/salary/">
                                 <div class="insight-card-icon">💰</div>
