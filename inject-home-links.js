@@ -65,6 +65,7 @@ const homeLinks = `                <div id="home-links" style="padding:14px 14px
                     <a href="/salary/" style="${chip}">연봉 순위</a>
                     <a href="/eval/" style="${chip}">경영평가 결과</a>
                     <a href="/guide/" style="${chip}">취업 가이드</a>
+                    <a href="/insight/" style="${chip}">지방이전 소식</a>
                   </div>
                   <p style="font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px;">취업 가이드</p>
                   <ul style="list-style:none;margin:0;padding:0;">

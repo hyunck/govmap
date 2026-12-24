@@ -2302,7 +2302,7 @@
                 <span class="icon">🏛️</span>
                 <span class="label">정부기관</span>
             </a>
-            <a class="nav-item" data-nav="insight" href="/insight/">
+            <a class="nav-item" data-nav="insight" href="/?tab=insight">
                 <span class="icon">📊</span>
                 <span class="label">인사이트</span>
             </a>
@@ -2447,6 +2447,7 @@
                     <a href="/salary/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">연봉 순위</a>
                     <a href="/eval/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">경영평가 결과</a>
                     <a href="/guide/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">취업 가이드</a>
+                    <a href="/insight/" style="display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;">지방이전 소식</a>
                   </div>
                   <p style="font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px;">취업 가이드</p>
                   <ul style="list-style:none;margin:0;padding:0;">
@@ -2935,7 +2936,7 @@
                           : location.pathname.startsWith('/insight') ? 'insight' : null;
             window._govmapInitTab = param || pathTab;
             if (param) {
-                const clean = param === 'gov' ? '/gov/' : param === 'insight' ? '/insight/' : '/';
+                const clean = param === 'gov' ? '/gov/' : param === 'insight' ? '/?tab=insight' : '/';
                 history.replaceState({}, '', clean);
             }
         })();
@@ -3776,7 +3777,7 @@
                     }
                 }
                 // 탭 전환 시 브라우저 주소창에 해당 페이지 경로 반영
-                const _tabUrlMap = { company: '/', government: '/gov/', insight: '/insight/' };
+                const _tabUrlMap = { company: '/', government: '/gov/', insight: '/?tab=insight' };   // /insight/는 색인용 글 목록 페이지라 탭 주소로 쓰지 않는다
                 if (_tabUrlMap[navType]) history.replaceState({}, '', _tabUrlMap[navType]);
             });
         });

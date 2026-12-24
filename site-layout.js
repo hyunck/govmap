@@ -151,7 +151,7 @@ const NAV_ITEMS = [
   { key: 'map',     label: '지도',       href: '/', only: 'm' },
   { key: 'company', label: '공기업',     href: '/', only: 'pc' },
   { key: 'gov',     label: '정부기관',   href: '/gov/', only: 'pc' },
-  { key: 'insight', label: '인사이트',   href: '/insight/', only: 'pc', sepAfter: true },
+  { key: 'insight', label: '인사이트',   href: '/?tab=insight', only: 'pc', sepAfter: true },
   { key: 'orgs',   label: '기관 목록',   href: '/orgs/' },
   { key: 'salary', label: '연봉 순위',   href: '/salary/' },
   { key: 'eval',   label: '경영평가',    href: '/eval/' },
@@ -266,7 +266,7 @@ function writeSitemap() {
   const add = (loc, priority, changefreq, thin) => urls.push({ loc, priority, changefreq, thin: !!thin });
   const skip = unverifiedNames();
   add('', '1.0', 'weekly');
-  [['orgs/', '0.9'], ['salary/', '0.9'], ['guide/', '0.9'], ['eval/', '0.9'], ['about/', '0.5'],
+  [['orgs/', '0.9'], ['salary/', '0.9'], ['guide/', '0.9'], ['insight/', '0.9'], ['eval/', '0.9'], ['about/', '0.5'],
    ['contact/', '0.3'], ['privacy/', '0.3'], ['terms/', '0.3']].forEach(([p, pr]) => {
     if (fs.existsSync(path.join(ROOT, p, 'index.html'))) add('/' + p, pr, 'monthly');
   });
@@ -279,7 +279,7 @@ function writeSitemap() {
       .forEach(d => add(`/${dir}/${encodeURIComponent(d.name)}/`, priority, 'monthly', isThin && isThin(d.name)));
   };
   scan('guide', '0.8');
-  scan('insight', '0.8');   // 인사이트 > 기관 소식 글 (/insight/ 자체는 지도 앱 리다이렉트라 제외)
+  scan('insight', '0.8');   // 인사이트 글 (목록 페이지 /insight/는 위에서 추가)
   scan('orgs', '0.7', name => skip.has(name));
   scan('govs', '0.6', () => true);
 

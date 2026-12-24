@@ -302,6 +302,52 @@ write('guide', shell({
   },
 }));
 
+// ── 2-1. 인사이트 글 목록 /insight/ ───────────────────────────
+// 색인되는 실제 페이지. 메뉴의 "인사이트"는 지도 앱의 탭(/?tab=insight)으로 간다.
+{
+  const has = p => fs.existsSync(path.join(ROOT, p));
+  const photo = a => {
+    const base = path.basename(a.image).replace(/\.\w+$/, '');
+    const plain = `/insight/images/thumbs/${base}-400.jpg`, art = `/insight/images/cards/thumbs/${a.slug}-400.jpg`;
+    const img = `<img src="${escHtml(has(plain) ? plain : a.image)}" alt="${escHtml(a.imageAlt || a.title)}" width="711" height="400" loading="lazy">`;
+    return `<picture>${has(art) ? `<source media="(min-width: 641px)" srcset="${art}">` : ''}${img}</picture>`;
+  };
+  const count = news.filter(a => a.slug.startsWith('relocation-2nd-') && a.layout === 'region' && a.slug !== 'relocation-2nd-overview').length;
+  write('insight', shell({
+    title: '공공기관 인사이트 — 2차 지방이전 지역별 정리 | 공지도',
+    desc: `제2차 공공기관 지방이전 계획의 전체 개요와 지역별 이전 기관, 일정, 지원자가 확인할 점을 정리한 글 ${news.length}편을 모았습니다.`,
+    pathname: '/insight/',
+    active: 'insight',
+    crumbs: [{ name: '인사이트' }],
+    image: news[0] && news[0].image,
+    extraCss: `
+    .post img { display: block; width: calc(100% + 40px); max-width: none; height: auto; aspect-ratio: 16/9; object-fit: cover; margin: -20px -20px 16px; border-radius: 13px 13px 0 0; }
+    .post picture { display: contents; }`,
+    body: `
+  <h1>공공기관 인사이트</h1>
+  <p class="lead">어떤 기관이 어디로 옮기는지는 근무지를 고를 때 꼭 확인해야 할 정보입니다. 2026년 12월 23일 발표된 제2차 공공기관 지방이전 계획을 전체 개요와 지역별 글 ${count}편으로 나눠 정리하고 있습니다.</p>
+  <p class="meta">정부 보도자료와 기관 공식 자료를 기준으로 씁니다 · 최근 갱신 ${dot(TODAY)}</p>
+  <div class="post-list">
+    ${news.map(a => postCard(a, 'h2').replace('">', '">' + (a.image ? '\n      ' + photo(a) : ''))).join('\n    ')}
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h2>데이터로 비교하기</h2>
+    <div class="more-links">
+      <a href="/salary/">연봉 순위</a>
+      <a href="/eval/">경영평가 결과</a>
+      <a href="/orgs/">${S.total}개 기관 목록</a>
+      <a href="/guide/">취업 가이드</a>
+      <a href="/about/#photo-credits">사진 출처</a>
+    </div>
+  </div>`,
+    jsonld: {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: '공공기관 인사이트', inLanguage: 'ko',
+      url: BASE_URL + '/insight/',
+      hasPart: news.map(a => ({ '@type': 'Article', headline: a.title, url: `${BASE_URL}/insight/${a.slug}/` })),
+    },
+  }));
+}
+
 // ══════════════════════════════════════════════════════════════
 // 3. 전체 기관 목록 /orgs/
 // ══════════════════════════════════════════════════════════════
