@@ -13862,7 +13862,7 @@ const ORGS = [
     "shortName": "KYWA",
     "type": "기타공공기관",
     "region": "수도권",
-    "address": "서울 서대문구 충정로 53",
+    "address": "서울 서대문구 경기대로 47",
     "startingSalary": 4243,
     "avgSalary": 5584,
     "avgYears": 11.5,
@@ -13883,7 +13883,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본부 (서울)",
-        "address": "서울 서대문구 충정로 53"
+        "address": "서울 서대문구 경기대로 47"
       }
     ],
     "ncs": [
@@ -18521,7 +18521,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 중구 마른내로 140",
+    "address": "서울 중구 남대문로 109 (국제빌딩)",
     "startingSalary": 4478,
     "avgSalary": 9017,
     "avgYears": 11,
@@ -18540,8 +18540,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본부 (서울)",
-        "address": "서울 중구 마른내로 140"
+        "name": "본회 (서울)",
+        "address": "서울 중구 남대문로 109 (국제빌딩)"
       }
     ],
     "ncs": [
@@ -18989,7 +18989,7 @@ const ORGS = [
     "evalYear": 2025,
     "region": "수도권",
     "industry": "환경·농림",
-    "address": "서울 서초구 방배로 87",
+    "address": "서울 은평구 진흥로 215",
     "startingSalary": 4633,
     "avgSalary": 7877,
     "avgYears": 10.3,
@@ -19013,7 +19013,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 서초구 방배로 87"
+        "address": "서울 은평구 진흥로 215"
       }
     ],
     "ncs": [
@@ -20243,7 +20243,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "산업·R&D",
-    "address": "경기 수원시 영통구 광교중앙로 145",
+    "address": "서울 영등포구 양산로 91 (리드원센터)",
     "startingSalary": 3048,
     "avgSalary": 6611,
     "avgYears": 5.2,
@@ -20261,8 +20261,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본사 (수원)",
-        "address": "경기 수원시 영통구 광교중앙로 145"
+        "name": "본사 (서울)",
+        "address": "서울 영등포구 양산로 91 (리드원센터)"
       }
     ],
     "ncs": [
@@ -20408,7 +20408,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "복지·보건",
-    "address": "서울 마포구 독막로 331",
+    "address": "서울 중구 세종대로22길 12 (4~10층)",
     "startingSalary": 3464,
     "avgSalary": 5080,
     "avgYears": 4.3,
@@ -20427,7 +20427,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 마포구 독막로 331"
+        "address": "서울 중구 세종대로22길 12 (4~10층)"
       }
     ],
     "ncs": [
@@ -20449,7 +20449,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "서울 강남구 삼성로 96",
+    "address": "서울 강서구 마곡중앙로 105-7 (K스퀘어 마곡 타워1)",
     "startingSalary": 3947,
     "avgSalary": 7830,
     "avgYears": 12.7,
@@ -20468,7 +20468,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 강남구 삼성로 96"
+        "address": "서울 강서구 마곡중앙로 105-7 (K스퀘어 마곡 타워1)"
       }
     ],
     "ncs": [
@@ -22334,7 +22334,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "서울 강남구 봉은사로 525",
+    "address": "서울 마포구 마포대로 78 (자람빌딩 2·7층)",
     "startingSalary": 3614,
     "avgSalary": 5416,
     "avgYears": 3,
@@ -22353,7 +22353,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 강남구 봉은사로 525"
+        "address": "서울 마포구 마포대로 78 (자람빌딩 2·7층)"
       }
     ],
     "ncs": [
@@ -22418,7 +22418,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "복지·보건",
-    "address": "서울 서초구 방배로 10길 23",
+    "address": "서울 중구 소공로 70 (포스트타워 A동 12·13층)",
     "startingSalary": 3383,
     "avgSalary": 5486,
     "avgYears": 6.3,
@@ -22437,7 +22437,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 서초구 방배로 10길 23"
+        "address": "서울 중구 소공로 70 (포스트타워 A동 12·13층)"
       }
     ],
     "ncs": [
@@ -22565,7 +22565,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "복지·보건",
-    "address": "서울 서초구 효령로 307",
+    "address": "서울 중구 퇴계로 173 (남산스퀘어 24층)",
     "startingSalary": 3975,
     "avgSalary": 5364,
     "avgYears": 7.8,
@@ -22584,7 +22584,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 서초구 효령로 307"
+        "address": "서울 중구 퇴계로 173 (남산스퀘어 24층)"
       }
     ],
     "ncs": [
@@ -24267,7 +24267,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "복지·보건",
-    "address": "서울 중구 청계천로 40",
+    "address": "서울 중구 퇴계로 173 (남산스퀘어 21층)",
     "startingSalary": 3492,
     "avgSalary": 5302,
     "avgYears": 8.1,
@@ -24286,7 +24286,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 중구 청계천로 40"
+        "address": "서울 중구 퇴계로 173 (남산스퀘어 21층)"
       }
     ],
     "ncs": [
@@ -24573,7 +24573,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "산업·R&D",
-    "address": "서울 동대문구 청계천로 557",
+    "address": "서울 동대문구 회기로 37",
     "startingSalary": 4629,
     "avgSalary": 9732,
     "avgYears": 11.7,
@@ -24593,7 +24593,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본원 (서울)",
-        "address": "서울 동대문구 청계천로 557"
+        "address": "서울 동대문구 회기로 37"
       }
     ],
     "ncs": [
@@ -25038,7 +25038,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "서울 마포구 독막로 320",
+    "address": "서울 강남구 영동대로96길 20 (4층)",
     "startingSalary": 3020,
     "avgSalary": 5351,
     "avgYears": 9.1,
@@ -25057,7 +25057,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 마포구 독막로 320"
+        "address": "서울 강남구 영동대로96길 20 (4층)"
       }
     ],
     "ncs": [
@@ -25510,7 +25510,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "경기 용인시 기흥구 중부대로 948",
+    "address": "경기 용인시 기흥구 지삼로 331",
     "startingSalary": 3959,
     "avgSalary": 6704,
     "avgYears": 11.5,
@@ -25529,7 +25529,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본원 (용인)",
-        "address": "경기 용인시 기흥구 중부대로 948"
+        "address": "경기 용인시 기흥구 지삼로 331"
       }
     ],
     "ncs": [
@@ -25687,11 +25687,11 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "경기 용인시 처인구 모현읍 왕산로 55",
+    "address": "서울 중구 세종대로12길 12 (해남2빌딩 4~5층)",
     "startingSalary": 4273,
     "avgSalary": 5938,
     "avgYears": 0.5,
-    "homepage": "http://www.kospole.co.kr",
+    "homepage": "https://www.kospole.co.kr",
     "recruitUrl": "https://job.alio.go.kr/recruit.do?keyword=한국스포츠레저",
     "description": "국민체육진흥공단 자회사로, 경정(보트 경기)장 운영과 스포츠 레저 관련 사업을 담당합니다. 경정 경기 운영, 스포츠 시설 관리, 레저 프로그램 운영을 통해 체육 진흥 재원을 마련하고, 수상 레저 스포츠 저변 확대와 건전한 스포츠 여가 문화 조성에 기여합니다.",
     "mainBusiness": [
@@ -25704,8 +25704,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본사 (용인)",
-        "address": "경기 용인시 처인구 모현읍 왕산로 55"
+        "name": "본사 (서울)",
+        "address": "서울 중구 세종대로12길 12 (해남2빌딩 4~5층)"
       }
     ],
     "ncs": [
@@ -25896,7 +25896,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "복지·보건",
-    "address": "서울 영등포구 의사당대로 22",
+    "address": "서울 중구 서소문로 50 (센트럴플레이스 3층)",
     "startingSalary": 3287,
     "avgSalary": 4474,
     "avgYears": 5,
@@ -25915,7 +25915,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 영등포구 의사당대로 22"
+        "address": "서울 중구 서소문로 50 (센트럴플레이스 3층)"
       }
     ],
     "ncs": [
@@ -26019,11 +26019,11 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "서울 강남구 봉은사로 418",
+    "address": "서울 용산구 청파로 345 (주연빌딩 3~6층)",
     "startingSalary": 3242,
     "avgSalary": 4875,
     "avgYears": 6,
-    "homepage": "http://www.kcpi.or.kr",
+    "homepage": "https://www.kicece.or.kr",
     "recruitUrl": "https://job.alio.go.kr/recruit.do?keyword=한국영유아보육교육진흥원",
     "description": "어린이집·유치원의 보육·교육 품질 향상과 영유아 발달 지원 사업을 담당하는 기관입니다. 보육교사 보수 교육, 어린이집 평가제 운영 지원, 영유아 발달 프로그램 개발·보급을 통해 영유아의 건강한 성장과 보육 서비스의 질적 향상에 기여합니다.",
     "mainBusiness": [
@@ -26038,7 +26038,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 강남구 봉은사로 418"
+        "address": "서울 용산구 청파로 345 (주연빌딩 3~6층)"
       }
     ],
     "ncs": [
@@ -26431,7 +26431,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "복지·보건",
-    "address": "서울 성동구 살곶이길 200",
+    "address": "경기 안양시 동안구 부림로169번길 30 (5층)",
     "startingSalary": 4040,
     "avgSalary": 6024,
     "avgYears": 5.3,
@@ -26449,8 +26449,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본사 (서울)",
-        "address": "서울 성동구 살곶이길 200"
+        "name": "본사 (안양)",
+        "address": "경기 안양시 동안구 부림로169번길 30 (5층)"
       }
     ],
     "ncs": [
@@ -26676,9 +26676,9 @@ const ORGS = [
     "name": "한국제품안전관리원",
     "shortName": "KIPS",
     "type": "기타공공기관",
-    "region": "경기권",
+    "region": "수도권",
     "industry": "산업·R&D",
-    "address": "경기 안산시 상록구 해안로 705",
+    "address": "서울 서초구 매헌로 16 (17층)",
     "startingSalary": 3438,
     "avgSalary": 4990,
     "avgYears": 3.8,
@@ -26696,8 +26696,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본원 (안산)",
-        "address": "경기 안산시 상록구 해안로 705"
+        "name": "본원 (서울)",
+        "address": "서울 서초구 매헌로 16 (17층)"
       }
     ],
     "ncs": [
@@ -27634,11 +27634,11 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "환경·농림",
-    "address": "서울 중구 세종대로 110",
+    "address": "서울 성동구 광나루로 320-2 (YD빌딩 8층)",
     "startingSalary": 3809,
     "avgSalary": 6094,
     "avgYears": 9.2,
-    "homepage": "http://www.keci.or.kr",
+    "homepage": "https://www.keci.or.kr",
     "recruitUrl": "https://job.alio.go.kr/recruit.do?keyword=한국환경보전원",
     "description": "환경 교육과 환경 보전 활동 지원을 담당하는 기관으로, 환경부 산하에서 환경 교육 정책을 총괄합니다. 환경 교육 프로그램 개발·보급, 환경 교육센터 지원, 기업·학교 환경 교육 지원, 탄소 중립 생활 실천 캠페인을 통해 국민의 환경 감수성을 높이고 친환경 생활 문화 확산에 기여합니다.",
     "mainBusiness": [
@@ -27652,8 +27652,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본사 (서울)",
-        "address": "서울 중구 세종대로 110"
+        "name": "본원 (서울)",
+        "address": "서울 성동구 광나루로 320-2 (YD빌딩 8층)"
       }
     ],
     "ncs": [

@@ -575,7 +575,7 @@ ${tbl(['기관', '유형', '초봉', '평균연봉'], daejeon.slice(0, 10).map(o
   // 그림은 국토교통부 보도자료(2026.12.23) PDF에서 그대로 잘라 온 것 (insight/images/relocation-2nd/)
   // ══════════════════════════════════════════════════════════
   const M = require('./relocation-2nd.js')(ORGS);
-  const REGION_POSTS = { 대전: 'relocation-2nd-daejeon', 세종: 'relocation-2nd-sejong' };   // 지역 글을 쓰면 slug 추가
+  const REGION_POSTS = { 대전: 'relocation-2nd-daejeon', 세종: 'relocation-2nd-sejong', 충남: 'relocation-2nd-chungnam', 충북: 'relocation-2nd-chungbuk', 전북: 'relocation-2nd-jeonbuk' };   // 지역 글을 쓰면 slug 추가
   const SRC = '국토교통부 보도자료 「제2차 공공기관 지방이전 계획」(2026.12.23)';
   const fig = (file, w, h, alt, cap) => `<figure class="doc-fig">
   <a href="/insight/images/relocation-2nd/${file}" target="_blank" rel="noopener"><img src="/insight/images/relocation-2nd/${file}" width="${w}" height="${h}" alt="${escHtml(alt)}" loading="lazy"></a>
@@ -606,7 +606,7 @@ ${tbl(['기관', '유형', '초봉', '평균연봉'], daejeon.slice(0, 10).map(o
     imageAlt: '전남 나주 빛가람혁신도시 전경',
     imageCaption: '전남 나주 빛가람혁신도시 전경. 1차 이전으로 조성된 혁신도시로, 2차 이전에서도 전남광주 지역의 배치 거점입니다.',
     body: `
-<p>정부가 2026년 12월 23일 「제2차 공공기관 지방이전 계획」을 발표했습니다. 2005년 1차 계획 이후 20여 년 만의 대규모 이전입니다. 이 글은 전체 그림을 다루고, 지역별 상세 내용은 <a href="/insight/relocation-2nd-daejeon/">대전편</a>, <a href="/insight/relocation-2nd-sejong/">세종편</a>부터 차례로 정리합니다.</p>
+<p>정부가 2026년 12월 23일 「제2차 공공기관 지방이전 계획」을 발표했습니다. 2005년 1차 계획 이후 20여 년 만의 대규모 이전입니다. 이 글은 전체 그림을 다루고, 지역별 상세 내용은 <a href="/insight/relocation-2nd-daejeon/">대전편</a>, <a href="/insight/relocation-2nd-sejong/">세종편</a>, <a href="/insight/relocation-2nd-chungnam/">충남편</a>, <a href="/insight/relocation-2nd-chungbuk/">충북편</a>, <a href="/insight/relocation-2nd-jeonbuk/">전북편</a>부터 차례로 정리합니다.</p>
 
 <dl class="facts">
   <div><dt>이전 기관</dt><dd>174곳</dd><dd class="sub">수도권 340곳 검토</dd></div>
@@ -856,6 +856,271 @@ ${fig('sejong.jpg', 1600, 2263, '세종특별자치시 2차 이전 27개 기관.
 <h2>세종에서 부산으로 가는 기관</h2>
 <p>반대로 세종을 떠나는 곳도 있습니다. ${['한국해양교통안전공단', '한국항로표지기술원'].map(L2).join('과 ')}은 부산으로 옮깁니다. 다른 지역의 배치는 <a href="/insight/relocation-2nd-overview/">계획 개요</a>와 <a href="/insight/relocation-2nd-daejeon/">대전편</a>에서 볼 수 있습니다.</p>
 <p class="note">이전 기관과 분야, 한국은행 관련 내용은 ${SRC}, 이전 인원과 입지·지원 계획은 2026년 12월 23일 세종시장 언론브리핑 보도(데일리한국, 주간한국), 중앙행정기관 일정은 2026년 11월 24일 행정안전부 고시 보도(뉴스S)를 기준으로 했습니다. ${absent.join(', ')}은 공지도에 아직 기관 정보가 없습니다. 연봉은 ALIO 공시 기준입니다.</p>`
+    });
+  }
+  // ── 지역별 글: 충남 ─────────────────────────────────────────
+  {
+    const cn = inRegion('충남');
+    const g = name => cn.items.filter(i => i.group === name);
+    const paid = cn.orgs.filter(o => o.startingSalary > 0).sort((a, b) => b.startingSalary - a.startingSalary);
+    const topAvg = [...cn.orgs].sort((a, b) => (b.avgSalary || 0) - (a.avgSalary || 0))[0];
+    const above = paid.filter(o => o.startingSalary > S.medStart).length;
+    const list = names => orgCards(names.flatMap(g), {
+      '한국환경산업기술원': '환경기술 개발 지원, 환경표지 인증', '한국환경보전원': '환경 교육·홍보, 수변 생태 관리',
+      '국가아동권리보장원': '아동정책 지원, 입양·아동보호', '양육비이행관리원': '양육비 상담·소송·추심 지원, 선지급',
+      '육아정책연구소': '육아·유아교육 정책 연구', '한국건강가정진흥원': '가족센터 지원, 가족 서비스 운영',
+      '한국여성인권진흥원': '여성폭력 피해자 보호·지원', '한국영유아보육·교육진흥원': '어린이집 평가, 보육교사 자격 관리',
+      '한국청소년활동진흥원': '국립청소년수련시설 운영, 청소년 활동 지원',
+      '국방전직교육원': '제대 군인 취업·전직 교육', '한국국방연구원': '국방정책·전력 연구(KIDA)',
+      '직업능력심사평가원': '직업훈련기관·과정 심사와 평가',
+    });
+    const ENV = '환경', FAM = '가족친화', DEF = '국방', HRD = '인력양성';
+    const naepo = g(ENV).length + g(FAM).length;
+    const absent = cn.items.filter(i => !i.org).map(i => escHtml(i.name));
+    const checked = cn.orgs.filter(o => L.isVerified(o));
+    articles.unshift({
+      slug: 'relocation-2nd-chungnam',
+      title: `2차 공공기관 이전 충남편 — 한국환경산업기술원·한국국방연구원 등 ${cn.total}개 기관`,
+      desc: `충남으로 옮기는 ${cn.total}개 기관은 내포신도시, 천안, 계룡으로 나뉩니다. 도시별 기관과 앞으로의 일정, 지원자가 확인할 점을 정리했습니다.`,
+      layout: 'region',
+      tag: '2차 지방이전',
+      section: 'insight',
+      image: '/insight/images/chungnam-office.jpg',
+      imageAlt: '내포신도시에 있는 충청남도청 전경',
+      imageCaption: `내포신도시의 충청남도청. ${cn.total}개 기관 중 ${naepo}곳이 도청이 있는 홍성·예산 내포신도시로 옵니다.`,
+      imageCredit: '사진: <a href="https://commons.wikimedia.org/wiki/File:%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84_%EC%B2%AD%EC%82%AC_3.jpg" target="_blank" rel="noopener">충청남도</a>(2017), 위키미디어 공용, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a> (일부 잘라 냄)',
+      body: `
+<p>2026년 12월 23일 발표된 <a href="/insight/relocation-2nd-overview/">제2차 공공기관 지방이전 계획</a>에서 충남에는 ${cn.total}개 기관이 배치됐습니다. 충남혁신도시(내포신도시)가 2020년 지정된 뒤 처음 받는 이전 기관입니다. 다만 모두 내포로 가는 것은 아니어서 기관별로 도시를 확인해야 합니다.</p>
+
+<dl class="facts">
+  <div><dt>이전 기관</dt><dd>${cn.total}곳</dd><dd class="sub">환경·가족·국방 분야 등</dd></div>
+  <div><dt>본사 근무 인원</dt><dd>2,488명</dd><dd class="sub">충남도 파악, 이전 인원은 미정</dd></div>
+  <div><dt>가는 곳</dt><dd>내포 ${naepo}곳</dd><dd class="sub">천안 2곳, 계룡 1곳</dd></div>
+  <div><dt>이전 시기</dt><dd>미정</dd><dd class="sub">기관별 계획 승인 뒤 확정</dd></div>
+</dl>
+<p class="jump"><a href="#env">내포: 환경 ${g(ENV).length}</a><a href="#fam">내포: 가족친화 ${g(FAM).length}</a><a href="#def">천안·계룡 ${g(DEF).length + g(HRD).length}</a><a href="#when">이전 일정</a><a href="#check">지원자 확인 사항</a></p>
+
+<h2>어떤 기관이 오나</h2>
+<h3 id="env">내포신도시: 환경<small>${g(ENV).length}곳</small></h3>
+<p>충남에는 철강, 석유화학, 화력발전처럼 탄소를 많이 배출하는 산업이 모여 있습니다. 이 산업의 친환경 전환을 도울 기관을 배치했습니다.</p>
+${list([ENV])}
+
+<h3 id="fam">내포신도시: 가족친화<small>${g(FAM).length}곳</small></h3>
+<p>아동, 청소년, 여성, 가족 정책을 돕는 기관을 한곳에 모읍니다. 관계 부처가 있는 세종과 오가기 쉽다는 점을 고려했습니다.</p>
+${list([FAM])}
+<p class="callout"><b>본사 밖에서 일하는 자리도 있습니다</b>한국청소년활동진흥원은 여러 지역에서 국립청소년수련시설을 운영합니다. 본사가 내포로 가도 모든 직원이 내포에서 일하는 것은 아닙니다.</p>
+
+<h3 id="def">천안·계룡: 국방, 인력양성<small>${g(DEF).length + g(HRD).length}곳</small></h3>
+<p>함께 일하는 기관 가까이로 갑니다. ${L2('한국국방연구원')}은 3군본부가 있는 계룡으로, ${L2('국방전직교육원')}과 직업능력심사평가원은 한국기술교육대학교가 있는 천안으로 옮깁니다.</p>
+${list([DEF, HRD])}
+<p class="callout"><b>국방전직교육원은 통폐합 대상입니다</b>보도자료에 한국기술교육대학교로 통폐합될 예정이라고 표시돼 있습니다. 채용 창구나 기관 이름이 바뀔 수 있으니 공고를 낸 곳을 확인하세요.</p>
+
+<h3>공식 자료로 한눈에 보기</h3>
+${fig('chungnam.jpg', 1600, 2263, '충청남도 2차 이전 12개 기관. 환경, 가족친화, 국방 등 세 분야와 1차 개별이전 기관, 지역 발전 기반, 발전상', '충남의 분야별 이전 기관과 지역 발전 기반.')}
+
+<h2 id="when">언제, 어디로 옮기나</h2>
+<p>기관별 입주 시기와 청사 위치는 아직 나오지 않았습니다. 정부와 충남도가 밝힌 준비 일정은 다음과 같습니다.</p>
+<ol class="steps">
+  <li><b>2027년 3월까지</b>충남도가 임시청사, 주거, 교통, 교육 등을 담은 이전 지원계획 마련</li>
+  <li><b>2027년 상반기</b>기관별 이전계획 수립. 승인되면 시기와 규모가 확정됩니다.</li>
+  <li><b>2027년 하반기부터</b>전국의 이전 기관이 순차적으로 이전 착수. 충남도는 이때 충남혁신도시 종합발전계획을 세웁니다.</li>
+</ol>
+<p>충남도는 홍성군, 예산군, 이전 기관과 협의체를 꾸려 청사 용지와 임시청사를 확보하고, 여러 기관이 함께 쓰는 합동임대청사도 추진합니다. 새 청사를 짓기 전에 빌린 건물에서 먼저 일하게 될 수 있습니다.</p>
+
+<h2 id="check">지원자가 확인할 것</h2>
+<ul class="checks">
+  <li><b>근무지: 충남 안에서도 도시가 다릅니다</b>내포신도시는 홍성군과 예산군에 걸쳐 있고 천안, 계룡과는 생활권이 다릅니다. 채용공고의 근무지와 이전 예정 문구를 함께 확인하세요.</li>
+  <li><b>주거: 2027년 3월 지원계획을 확인하세요</b>충남도가 직원과 가족의 정착 지원을 준비하고 있지만 금액과 대상은 아직 나오지 않았습니다. 새로 입사하는 사람도 받을 수 있는지는 확인되지 않습니다.</li>
+  <li><b>지역인재: 적용 시점은 아직 미정입니다</b>이번 이전 기관에 적용할 비율과 시점은 발표되지 않았습니다. 현재 제도는 <a href="/guide/regional-headquarters/">지역인재 채용 정리</a>에서 볼 수 있습니다.</li>
+  <li><b>연봉: 기관별 차이를 확인하세요</b>초봉은 ${paid.slice(0, 3).map(o => `${link(o)}(${man(o.startingSalary)})`).join(', ')} 순으로 높습니다. 평균연봉은 ${link(topAvg)}이 ${man(topAvg.avgSalary)}으로 가장 높습니다. 전체 공공기관의 초봉 중앙값은 ${man(S.medStart)}이고, 이를 넘는 곳은 ${cn.orgs.length}곳 중 ${above}곳입니다.</li>
+  <li><b>시험과목: 최신 공고로 확인하세요</b>공지도가 최근 채용공고와 대조한 곳은 ${checked.map(link).join(', ')}입니다. 나머지 기관의 시험과목은 참고용입니다.</li>
+</ul>
+
+<h2>충남에 추가로 올 수 있는 기관</h2>
+<p>충남도는 50개 기관의 유치를 건의했던 만큼 이번 결과가 기대에 못 미친다고 평가했습니다. 발전공기업 통합본사, 제2중앙경찰학교, 국가정보자원관리원, 국립치의학연구원 유치를 계속 추진하겠다고 했지만 확정된 것은 없습니다.</p>
+<p>가까운 지역의 배치는 <a href="/insight/relocation-2nd-daejeon/">대전편</a>, <a href="/insight/relocation-2nd-sejong/">세종편</a>, <a href="/insight/relocation-2nd-chungbuk/">충북편</a>에서 볼 수 있습니다.</p>
+<p class="note">이전 기관과 분야는 ${SRC}, 근무 인원과 충남도의 계획은 2026년 12월 23일 충남지사 기자회견 보도(충남내포뉴스, 홍성신문)를 기준으로 했습니다. ${absent.join(', ')}은 공지도에 아직 기관 정보가 없습니다. 연봉은 ALIO 공시 기준입니다.</p>`
+    });
+  }
+  // ── 지역별 글: 충북 ─────────────────────────────────────────
+  {
+    const cb = inRegion('충북');
+    const g = name => cb.items.filter(i => i.group === name);
+    const paid = cb.orgs.filter(o => o.startingSalary > 0).sort((a, b) => b.startingSalary - a.startingSalary);
+    const topAvg = [...cb.orgs].sort((a, b) => (b.avgSalary || 0) - (a.avgSalary || 0))[0];
+    const above = paid.filter(o => o.startingSalary > S.medStart).length;
+    const list = items => orgCards(items, {
+      '한국공항공사': '인천공항을 뺀 전국 14개 공항 운영', 'KAC공항서비스': '공항 시설 관리(한국공항공사 자회사)',
+      '한국공항보안': '공항 보안 검색·경비(한국공항공사 자회사)', '한국철도기술연구원': '철도·대중교통 기술 연구',
+      '서울올림픽기념국민체육진흥공단': '체육진흥기금 운용, 경륜·경정 운영', '대한체육회': '국가대표 육성, 종목단체 지원',
+      '스포츠윤리센터': '체육계 인권침해·비리 신고와 조사', '한국스포츠레저': '체육진흥투표권(스포츠토토) 운영',
+      '식품안전정보원': '식품 안전정보 수집·분석', '한국교육시설안전원': '학교 등 교육시설 안전 점검·인증',
+      '한국소방산업기술원': '소방용품 시험·인증, 소방기술 연구', '한국의약품안전관리원': '의약품 부작용 관리, 피해구제',
+      '한국제품안전관리원': '제품 안전 조사, 불법·불량제품 감시', '소프트웨어정책연구소': '소프트웨어·AI 정책 연구',
+      '국가평생교육진흥원': '평생교육 지원, 학점은행제·독학학위제', '학교안전공제중앙회': '학교 안전사고 예방과 보상 지원',
+    });
+    const INF = '인프라', SPO = '체육', SAF = '안전', EDU = '교육·정보통신';
+    const cj = cb.items.filter(i => i.city === '청주').length;
+    const safCj = g(SAF).filter(i => i.city), safIn = g(SAF).filter(i => !i.city);
+    const absent = cb.items.filter(i => !i.org).map(i => escHtml(i.name));
+    const checked = cb.orgs.filter(o => L.isVerified(o));
+    articles.unshift({
+      slug: 'relocation-2nd-chungbuk',
+      title: `2차 공공기관 이전 충북편 — 한국공항공사·국민체육진흥공단·대한체육회 등 ${cb.total}개 기관`,
+      desc: `충북으로 옮기는 ${cb.total}개 기관은 청주와 충북혁신도시로 절반씩 나뉩니다. 도시별 기관과 앞으로의 일정, 지원자가 확인할 점을 정리했습니다.`,
+      layout: 'region',
+      tag: '2차 지방이전',
+      section: 'insight',
+      image: '/insight/images/osong-station.jpg',
+      imageAlt: '청주 오송역 전경',
+      imageCaption: '청주 오송역. 한국철도기술연구원은 오송역, 철도시험선로와 연계하기 위해 청주로 배치됐습니다.',
+      imageCredit: '사진: <a href="https://commons.wikimedia.org/wiki/File:Osong_Station_North.jpg" target="_blank" rel="noopener">Minseong Kim</a>(2015), 위키미디어 공용, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> (일부 잘라 냄)',
+      body: `
+<p>2026년 12월 23일 발표된 <a href="/insight/relocation-2nd-overview/">제2차 공공기관 지방이전 계획</a>에서 충북에는 ${cb.total}개 기관이 배치됐습니다. 공항과 철도 기관은 청주로, 체육과 교육 기관은 진천·음성에 있는 충북혁신도시로 갑니다. 안전 분야는 기관마다 가는 곳이 다릅니다.</p>
+
+<dl class="facts">
+  <div><dt>이전 기관</dt><dd>${cb.total}곳</dd><dd class="sub">인프라·체육·안전·교육 분야</dd></div>
+  <div><dt>임직원 수</dt><dd>9,949명</dd><dd class="sub">자회사 포함, 이전 인원은 미정</dd></div>
+  <div><dt>가는 곳</dt><dd>청주 ${cj}곳</dd><dd class="sub">충북혁신도시 ${cb.total - cj}곳</dd></div>
+  <div><dt>이전 시기</dt><dd>미정</dd><dd class="sub">기관별 계획 승인 뒤 확정</dd></div>
+</dl>
+<p class="jump"><a href="#infra">인프라 ${g(INF).length}</a><a href="#sports">체육 ${g(SPO).length}</a><a href="#safety">안전 ${g(SAF).length}</a><a href="#edu">교육·정보통신 ${g(EDU).length}</a><a href="#when">이전 일정</a><a href="#check">지원자 확인 사항</a></p>
+
+<h2>어떤 기관이 오나</h2>
+<h3 id="infra">인프라: 청주<small>${g(INF).length}곳</small></h3>
+<p>청주국제공항과 오송역, 오송의 철도시험선로 가까이로 갑니다. 충북도는 공기업인 ${L2('한국공항공사')} 유치를 이번 이전의 가장 큰 성과로 꼽았습니다.</p>
+${list(g(INF))}
+<p class="callout"><b>임직원 9,949명이 모두 오는 것은 아닙니다</b>한국공항공사와 자회사 직원은 전국 공항에서 일합니다. 본사가 청주로 가도 김포, 김해, 제주 같은 공항 현장의 일자리는 그 공항에 남습니다.</p>
+
+<h3 id="sports">체육: 충북혁신도시<small>${g(SPO).length}곳</small></h3>
+<p>진천 국가대표선수촌과 연계해 선수 육성, 체육 진흥, 스포츠 윤리를 맡는 기관을 모읍니다.</p>
+${list(g(SPO))}
+
+<h3 id="safety">안전: 청주 ${safCj.length}곳, 충북혁신도시 ${safIn.length}곳<small>${g(SAF).length}곳</small></h3>
+<p>오송에 식품의약품안전처가 있고, 충북혁신도시에는 1차 이전 때 온 국가기술표준원과 한국가스안전공사가 있습니다.</p>
+<p><b>청주로 가는 기관</b></p>
+${list(safCj)}
+<p><b>충북혁신도시로 가는 기관</b></p>
+${list(safIn)}
+<p class="callout"><b>기관 이름이나 채용 창구가 바뀔 수 있습니다</b>${L2('식품안전정보원')}과 한국교육시설안전원은 다른 기관과의 통폐합이 예정돼 있어, 합쳐질 기관이 있는 청주로 배치됐습니다. 지원 전에 공고를 낸 기관을 확인하세요.</p>
+
+<h3 id="edu">교육·정보통신: 충북혁신도시<small>${g(EDU).length}곳</small></h3>
+<p>1차 이전 때 온 한국교육개발원, 정보통신산업진흥원 등과 함께 일할 기관입니다.</p>
+${list(g(EDU))}
+
+<h3>공식 자료로 한눈에 보기</h3>
+${fig('chungbuk.jpg', 1600, 2263, '충청북도 2차 이전 16개 기관. 인프라, 체육, 안전, 교육·정보통신 네 분야와 1차 이전 기관, 지역 발전 기반, 발전상', '충북의 분야별 이전 기관과 1차 이전 기관.')}
+
+<h2 id="when">언제, 어디로 옮기나</h2>
+<p>기관별 이전 시기와 인원, 청사 위치는 아직 나오지 않았습니다. 지금까지 나온 준비 일정은 다음과 같습니다.</p>
+<ol class="steps">
+  <li><b>2027년 1분기</b>정부가 혁신도시 주거·교통·교육 개선방안 발표</li>
+  <li><b>2027년 상반기</b>기관별 이전계획 수립. 승인되면 시기와 규모가 확정됩니다.</li>
+  <li><b>2027년 하반기부터</b>전국의 이전 기관이 순차적으로 이전 착수. 새 청사를 짓기 전에 건물을 빌려 먼저 옮기는 방식을 우선 활용합니다.</li>
+</ol>
+<p>${L2('한국소방산업기술원')}은 2021년부터 오송청사 건립을 추진해 왔습니다. 터는 정해져 있지만 최신 완공 일정은 확인되지 않습니다.</p>
+
+<h2 id="check">지원자가 확인할 것</h2>
+<ul class="checks">
+  <li><b>근무지: 청주와 충북혁신도시는 다른 곳입니다</b>혁신도시는 진천군과 음성군 경계에 있어 청주 시내와 생활권이 다릅니다. 채용공고의 근무지와 이전 예정 문구를 함께 확인하세요.</li>
+  <li><b>현장 근무: 본사가 아닌 곳에 배치될 수 있습니다</b>${L2('한국공항공사')}는 전국 공항에, ${L2('서울올림픽기념국민체육진흥공단')}은 수도권 등의 경륜·경정 시설에 사업장이 있습니다. 어디로 발령받을 수 있는지 공고에서 확인하세요.</li>
+  <li><b>지역인재: 적용 시점은 아직 미정입니다</b>이번 이전 기관에 적용할 비율과 시점은 발표되지 않았습니다. 현재 제도는 <a href="/guide/regional-headquarters/">지역인재 채용 정리</a>에서 볼 수 있습니다.</li>
+  <li><b>연봉: 기관별 차이를 확인하세요</b>초봉은 ${paid.slice(0, 3).map(o => `${link(o)}(${man(o.startingSalary)})`).join(', ')} 순으로 높습니다. 평균연봉은 ${link(topAvg)}이 ${man(topAvg.avgSalary)}으로 가장 높습니다. 전체 공공기관의 초봉 중앙값은 ${man(S.medStart)}이고, 공지도에 정보가 있는 ${cb.orgs.length}곳 중 ${above}곳이 이를 넘습니다.</li>
+  <li><b>시험과목: 최신 공고로 확인하세요</b>공지도가 최근 채용공고와 대조한 곳은 ${checked.map(link).join(', ')}입니다. 나머지 기관의 시험과목은 참고용입니다.</li>
+</ul>
+
+<h2>가까운 지역도 함께 보기</h2>
+<p>충청권의 다른 배치는 <a href="/insight/relocation-2nd-daejeon/">대전편</a>, <a href="/insight/relocation-2nd-sejong/">세종편</a>, <a href="/insight/relocation-2nd-chungnam/">충남편</a>에서 볼 수 있습니다.</p>
+<p class="note">이전 기관과 분야는 ${SRC}, 임직원 수와 충북도의 평가는 2026년 12월 23일 충북도 발표를 다룬 보도(중부뉴스통신, 시사매거진)를 기준으로 했습니다. 충북혁신도시 배치 기관은 음성군 발표도 함께 확인했습니다. ${absent.join(', ')}은 공지도에 아직 기관 정보가 없습니다. 연봉은 ALIO 공시 기준입니다.</p>`
+    });
+  }
+  // ── 지역별 글: 전북 ─────────────────────────────────────────
+  {
+    const jb = inRegion('전북');
+    const g = name => jb.items.filter(i => i.group === name);
+    const paid = jb.orgs.filter(o => o.startingSalary > 0).sort((a, b) => b.startingSalary - a.startingSalary);
+    const topAvg = [...jb.orgs].sort((a, b) => (b.avgSalary || 0) - (a.avgSalary || 0))[0];
+    const above = paid.filter(o => o.startingSalary > S.medStart).length;
+    const list = items => orgCards(items, {
+      '농업협동조합중앙회': '전국 농·축협 지원, 농업인 교육·지원', '농업정책보험금융원': '농업재해보험·농식품 모태펀드 관리',
+      '한국교직원공제회': '교직원 저축·보험과 자산운용', '경찰공제회': '경찰공무원 저축·복지와 자산운용',
+      '대한소방공제회': '소방공무원 저축·복지와 자산운용', '교정공제회': '교정공무원 저축·복지와 자산운용',
+      '건설근로자공제회': '건설 일용근로자 퇴직공제 운영', '군인공제회': '군인·군무원 저축·복지와 자산운용',
+      '한국지방재정공제회': '지자체 재산·배상 공제, 재정 지원', '대한지방행정공제회': '지방공무원 저축·복지와 자산운용',
+      '과학기술인공제회': '과학기술인 퇴직연금·저축과 자산운용', '한국투자공사': '정부·한국은행 외화자산을 굴리는 국부펀드',
+      '공간정보품질관리원': '지도·측량 자료의 품질 검사', '공간정보산업진흥원': '공간정보 기업 지원, 플랫폼 운영',
+      '한국문학번역원': '한국문학 번역·해외 출판 지원',
+    });
+    const AGR = '농생명', FIN = '자산운용', GEO = '공간정보', PUB = '출판';
+    const mutual = g(FIN).filter(i => /공제회$/.test(i.name)).length;
+    const absent = jb.items.filter(i => !i.org).map(i => escHtml(i.name));
+    const checked = jb.orgs.filter(o => L.isVerified(o));
+    articles.unshift({
+      slug: 'relocation-2nd-jeonbuk',
+      title: `2차 공공기관 이전 전북편 — 농협중앙회·한국투자공사·공제회 ${mutual}곳 등 ${jb.total}개 기관`,
+      desc: `전북혁신도시로 옮기는 ${jb.total}개 기관 중 ${g(FIN).length}곳이 자산운용 기관입니다. 분야별 기관과 법 개정 같은 남은 절차, 지원자가 확인할 점을 정리했습니다.`,
+      layout: 'region',
+      tag: '2차 지방이전',
+      section: 'insight',
+      image: '/insight/images/jeonbuk-office.jpg',
+      imageAlt: '전북특별자치도청과 도의회 청사 전경',
+      imageCaption: `전주시에 있는 전북특별자치도청. ${jb.total}개 기관은 전주시와 완주군에 걸친 전북혁신도시로 옮깁니다.`,
+      imageCredit: '사진: <a href="https://commons.wikimedia.org/wiki/File:%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84_%EC%A0%84%EC%A3%BC%EC%8B%9C_%EC%A0%84%EB%B6%81%EB%8F%84%EC%B2%AD_(%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%EC%B2%AD)_12.jpg" target="_blank" rel="noopener">대한민국역사박물관 근현대사아카이브</a>(2019), <a href="https://www.kogl.or.kr/info/licenseType1.do" target="_blank" rel="noopener">공공누리 제1유형</a> (일부 잘라 냄)',
+      body: `
+<p>2026년 12월 23일 발표된 <a href="/insight/relocation-2nd-overview/">제2차 공공기관 지방이전 계획</a>에서 전북에는 ${jb.total}개 기관이 배치됐습니다. 국민연금공단이 있는 전북혁신도시(전주·완주)에 한국투자공사와 공제회 ${mutual}곳을 모으고, 농촌진흥청 곁에는 농협중앙회를 둡니다.</p>
+
+<dl class="facts">
+  <div><dt>이전 기관</dt><dd>${jb.total}곳</dd><dd class="sub">1차 이전 13곳을 더하면 28곳</dd></div>
+  <div><dt>가장 많은 분야</dt><dd>자산운용 ${g(FIN).length}곳</dd><dd class="sub">공제회 ${mutual}곳과 한국투자공사</dd></div>
+  <div><dt>가는 곳</dt><dd>전북혁신도시</dd><dd class="sub">전주시와 완주군에 걸쳐 있음</dd></div>
+  <div><dt>이전 시기</dt><dd>미정</dd><dd class="sub">기관별 계획 승인 뒤 확정</dd></div>
+</dl>
+<p class="jump"><a href="#finance">자산운용 ${g(FIN).length}</a><a href="#agri">농생명 ${g(AGR).length}</a><a href="#geo">공간정보 ${g(GEO).length}</a><a href="#pub">출판 ${g(PUB).length}</a><a href="#when">이전 일정</a><a href="#check">지원자 확인 사항</a></p>
+
+<h2>어떤 기관이 오나</h2>
+<h3 id="finance">자산운용<small>${g(FIN).length}곳</small></h3>
+<p>국민연금공단 기금운용본부는 2026년 9월 말 기준 약 1,663조원을 운용합니다. 전북도는 여기에 한국투자공사와 공제회 ${mutual}곳이 더해지면 운용자산이 약 2,000조원이 될 것으로 전망합니다.</p>
+${list(g(FIN))}
+<p class="callout"><b>공제회는 대부분 공공기관 공시 대상이 아닙니다</b>공제회 ${mutual}곳 중 ALIO에 연봉과 채용 정보를 공시하는 곳은 ${L2('건설근로자공제회')}뿐입니다. 나머지는 각 공제회 홈페이지의 채용공고를 직접 확인해야 합니다.</p>
+
+<h3 id="agri">농생명<small>${g(AGR).length}곳</small></h3>
+<p>농촌진흥청의 연구, 익산 국가식품클러스터의 가공에 농협의 유통과 금융 기능을 더하려는 배치입니다.</p>
+${list(g(AGR))}
+<p class="callout"><b>농협은행은 이전 명단에 없습니다</b>발표된 명단에 있는 곳은 농협중앙회입니다. NH농협은행과 농협경제지주 같은 산하 법인은 들어 있지 않습니다.</p>
+
+<h3 id="geo">공간정보<small>${g(GEO).length}곳</small></h3>
+<p>1차 이전 때 온 한국국토정보공사(LX)와 연계합니다. 두 기관은 하나로 통합해 옮길 예정이라고 보도됐습니다.</p>
+${list(g(GEO))}
+
+<h3 id="pub">출판<small>${g(PUB).length}곳</small></h3>
+<p>한국출판문화산업진흥원과 함께 문학 번역과 해외 진출을 지원합니다.</p>
+${list(g(PUB))}
+
+<h3>공식 자료로 한눈에 보기</h3>
+${fig('jeonbuk.jpg', 1600, 2263, '전북특별자치도 2차 이전 15개 기관. 농생명, 자산운용, 공간정보, 출판 네 분야와 1차 이전 기관, 지역 발전 기반, 발전상', '전북의 분야별 이전 기관과 1차 이전 기관.')}
+
+<h2 id="when">언제, 어떻게 옮기나</h2>
+<p>기관별 이전 시기와 인원, 청사 위치는 아직 나오지 않았습니다. 지금까지 나온 준비 일정은 다음과 같습니다.</p>
+<ol class="steps">
+  <li><b>2026년 12월 15일</b>전북도가 전북혁신도시에 정착지원 현장사무소 개소. 빌려 쓸 수 있는 업무공간 57곳을 파악했습니다.</li>
+  <li><b>2027년 상반기</b>기관별 이전계획 수립. 승인되면 시기와 규모가 확정됩니다.</li>
+  <li><b>2027년 하반기부터</b>전국의 이전 기관이 순차적으로 이전 착수. 새 청사를 짓기 전에 건물을 빌려 먼저 옮기는 방식을 우선 활용합니다.</li>
+</ol>
+<p class="callout"><b>농협중앙회와 한국투자공사는 절차가 더 필요합니다</b>농업협동조합법에 농협중앙회의 주된 사무소가 서울로 정해져 있어 국회에서 법을 고쳐야 합니다. 한국투자공사는 정관을 바꿔야 합니다.</p>
+
+<h2 id="check">지원자가 확인할 것</h2>
+<ul class="checks">
+  <li><b>근무지: 입사 때는 수도권일 수 있습니다</b>이전 전까지는 지금 사무실에서 일합니다. 채용공고에 전북 이전 예정 문구가 있는지 확인하세요.</li>
+  <li><b>다른 근무지: 전북 밖에서 일할 수도 있습니다</b>${L2('한국투자공사')}는 뉴욕, 런던, 싱가포르 등에 해외사무소가 있습니다. ${L2('농업정책보험금융원')}은 이미 익산에 투자지원센터를 두고 있습니다.</li>
+  <li><b>이주 지원: 최대 2,510만원입니다</b>가족과 함께 일찍 옮기는 종사자가 이주수당, 조기 이전수당, 이사비 등을 모두 받을 때의 금액입니다. 이전 뒤에 입사하는 사람도 받는지는 확인되지 않았습니다.</li>
+  <li><b>지역인재: 적용 시점은 아직 미정입니다</b>이번 이전 기관에 적용할 비율과 시점은 발표되지 않았습니다. 현재 제도는 <a href="/guide/regional-headquarters/">지역인재 채용 정리</a>에서 볼 수 있습니다.</li>
+  <li><b>연봉: 기관별 차이를 확인하세요</b>초봉은 ${paid.slice(0, 3).map(o => `${link(o)}(${man(o.startingSalary)})`).join(', ')} 순으로 높습니다. 평균연봉은 ${link(topAvg)}가 ${man(topAvg.avgSalary)}으로 가장 높습니다. 전체 공공기관의 초봉 중앙값은 ${man(S.medStart)}이고, 공지도에 정보가 있는 ${jb.orgs.length}곳 중 ${above}곳이 이를 넘습니다.</li>
+  <li><b>시험과목: 최신 공고로 확인하세요</b>공지도가 최근 채용공고와 대조한 곳은 ${checked.map(link).join(', ')}입니다. 나머지 기관의 시험과목은 참고용입니다.</li>
+</ul>
+
+<h2>다른 지역도 함께 보기</h2>
+<p>가까운 충남의 배치는 <a href="/insight/relocation-2nd-chungnam/">충남편</a>에서, 174개 기관 전체 명단은 <a href="/insight/relocation-2nd-overview/">개요 글</a>에서 볼 수 있습니다.</p>
+<p class="note">이전 기관과 분야는 ${SRC}, 운용자산 전망과 지원 계획, 법 개정 사항은 2026년 12월 23일 보도(경향신문, 서울경제, 농민신문)를 기준으로 했습니다. ${absent.join(', ')}는 공지도에 아직 기관 정보가 없습니다. 연봉은 ALIO 공시 기준입니다.</p>`
     });
   }
   return articles;

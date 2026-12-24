@@ -27,7 +27,7 @@ const PUBLISHED = {
   'major-exam-subjects': '2026-11-15', 'placement-and-rotation': '2026-11-15',
   'regional-headquarters': '2026-11-15', 'hiring-process': '2026-11-15',
   'how-to-choose': '2026-11-15', 'salary-by-industry': '2026-11-15',
-  'kofpi-daejeon-relocation': '2026-12-01', 'relocation-2nd-overview': '2026-12-24', 'relocation-2nd-daejeon': '2026-12-24', 'relocation-2nd-sejong': '2026-12-25',
+  'kofpi-daejeon-relocation': '2026-12-01', 'relocation-2nd-overview': '2026-12-24', 'relocation-2nd-daejeon': '2026-12-24', 'relocation-2nd-sejong': '2026-12-25', 'relocation-2nd-chungnam': '2026-12-25', 'relocation-2nd-chungbuk': '2026-12-25', 'relocation-2nd-jeonbuk': '2026-12-25',
 };
 const dot = d => d.replace(/-/g, '.');
 
@@ -221,7 +221,7 @@ ALL_POSTS.forEach(a => {
     <p class="meta">공지도 운영자 · 게시 <time datetime="${published}">${dot(published)}</time> · 데이터 갱신 <time datetime="${TODAY}">${dot(TODAY)}</time> · 읽는 데 약 ${minutes}분</p>
     ${a.image ? `<figure class="hero">
       <img src="${escHtml(a.image)}" alt="${escHtml(a.imageAlt || a.title)}">
-      ${a.imageCaption ? `<figcaption>${escHtml(a.imageCaption)}${a.imageCredit ? ' ' + a.imageCredit : ''}</figcaption>` : ''}
+      ${a.imageCaption ? `<figcaption>${escHtml(a.imageCaption)}</figcaption>` : ''}
     </figure>` : ''}
     <div class="card prose${a.layout ? ' ' + a.layout : ''}">
 ${a.body}
@@ -236,7 +236,7 @@ ${a.body}
       ${isNews ? '<a href="/insight/">인사이트 전체 보기</a>' : '<a href="/guide/">가이드 전체 보기</a>'}
       <a href="/orgs/">${S.total}개 기관 목록</a>
       <a href="/salary/">연봉 순위</a>
-      <a href="/">지도에서 찾기</a>
+      <a href="/">지도에서 찾기</a>${a.imageCredit ? '\n      <a href="/about/#photo-credits">사진 출처</a>' : ''}
     </div>
   </div>`;
   write(href.slice(1, -1), shell({
@@ -258,6 +258,19 @@ ${a.body}
     },
   }));
 });
+// 사진 출처: 글에는 적지 않고 소개 페이지(/about/#photo-credits)에 모은다. CC BY·공공누리는 출처 표시가 이용 조건이라 지우면 안 된다.
+{
+  const f = path.join(ROOT, 'about', 'index.html');
+  let h = fs.readFileSync(f, 'utf8');
+  const eol = h.includes('\r\n') ? '\r\n' : '\n';
+  const list = ALL_POSTS.filter(a => a.image && a.imageCredit)
+    .map(a => `      <li>${escHtml(a.imageAlt || a.title)} — ${a.imageCredit.replace(/^사진: /, '')}</li>`).join('\n');
+  const block = `<!-- PHOTO-CREDITS:START -->\n    <ul>\n${list}\n    </ul>\n    <!-- PHOTO-CREDITS:END -->`.replace(/\n/g, eol);
+  const re = /<!-- PHOTO-CREDITS:START -->[\s\S]*?<!-- PHOTO-CREDITS:END -->/;
+  if (!re.test(h)) throw new Error('about/index.html에 PHOTO-CREDITS 마커가 없습니다');
+  h = h.replace(re, () => block);
+  fs.writeFileSync(f, h, 'utf8');
+}
 // 섹션을 옮긴 글의 예전 경로가 남아 있으면 지운다 (예: /guide/kofpi-daejeon-relocation/ → /insight/…)
 news.forEach(a => fs.rmSync(path.join(ROOT, 'guide', a.slug), { recursive: true, force: true }));
 

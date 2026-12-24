@@ -44,6 +44,18 @@ function cardImg(src, alt, name) {
   return `<img src="${t(400)}" srcset="${t(200)} 1x, ${t(250)} 1.25x, ${t(300)} 1.5x, ${t(400)} 2x, ${esc(src)} 3x" alt="${esc(alt)}" loading="lazy">`;
 }
 
+// 제목이 들어간 데스크탑 전용 썸네일: insight/images/cards/<slug>.webp (+ cards/thumbs/)가 있으면
+// 넓은 화면(1001px 이상)에서만 쓰고, 그림에 막이 이미 들어 있으므로 검정 막은 끈다. 모바일은 기존 사진+막 그대로.
+// 1001px 미만에서는 카드가 좁아 그림 속 글자가 잘리므로 기존 사진을 쓴다. (index.html의 .has-card-art와 같은 값)
+const CARD_ART_MEDIA = '(min-width: 1001px)';
+function newsImg(p) {
+  const img = cardImg(p.image, p.imageAlt || p.title);
+  const t = h => `/insight/images/cards/thumbs/${p.slug}-${h}.jpg`;
+  if (!fs.existsSync(path.join(__dirname, t(200)))) return { cls: '', img };
+  const set = `${t(200)} 1x, ${t(250)} 1.25x, ${t(300)} 1.5x, ${t(400)} 2x, /insight/images/cards/${p.slug}.webp 3x`;
+  return { cls: ' has-card-art', img: `<picture><source media="${CARD_ART_MEDIA}" srcset="${set}">${img}</picture>` };
+}
+
 // ── 1. 사이드바 "더 알아보기" ────────────────────────────────
 const chip = 'display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;';
 const homeLinks = `                <div id="home-links" style="padding:14px 14px 10px;border-top:1px solid #f3f4f6;">
@@ -87,8 +99,8 @@ setBlock('GUIDE-CARDS', guideCards, block => {
 // 경영평가 카드와 같은 "사진 + 제목" 구조. 사진이 없는 글은 태그 칩으로 대신한다.
 const news = JSON.parse(fs.readFileSync(path.join(__dirname, 'insight', 'articles.json'), 'utf8'));
 const newsCards = news.map(p => `                            <a class="insight-card" href="/insight/${p.slug}/">
-${p.image ? `                                <div class="insight-card-img-wrap">
-                                    ${cardImg(p.image, p.imageAlt || p.title)}
+${p.image ? `                                <div class="insight-card-img-wrap${newsImg(p).cls}">
+                                    ${newsImg(p).img}
                                     <div class="insight-card-img-overlay"></div>
                                 </div>` : `                                <div class="insight-card-tag">${esc(p.tag)}</div>`}
                                 <div class="insight-card-title">${esc(p.title)}</div>

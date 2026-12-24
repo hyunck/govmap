@@ -1561,6 +1561,11 @@
             position: absolute; inset: 0;
             background: rgba(0,0,0,0.38);
         }
+        /* 제목·막이 그림에 들어 있는 데스크탑 전용 썸네일 (inject-home-links.js의 CARD_ART_MEDIA와 같은 값) */
+        .insight-card-img-wrap picture { display: contents; }
+        @media (min-width: 1001px) {
+            .has-card-art .insight-card-img-overlay { display: none; }
+        }
         .insight-empty-state { display: none; text-align: center; color: var(--text-secondary); font-size: 14px; padding: 60px 0; }
         .insight-empty-state.show { display: block; }
         .insight-footer {
@@ -2713,9 +2718,36 @@
                     <div class="insight-panel" id="insightPanelDisclosure">
                         <div class="insight-card-grid">
                             <!-- INSIGHT-CARDS:START -->
+                            <a class="insight-card" href="/insight/relocation-2nd-jeonbuk/">
+                                <div class="insight-card-img-wrap has-card-art">
+                                    <picture><source media="(min-width: 1001px)" srcset="/insight/images/cards/thumbs/relocation-2nd-jeonbuk-200.jpg 1x, /insight/images/cards/thumbs/relocation-2nd-jeonbuk-250.jpg 1.25x, /insight/images/cards/thumbs/relocation-2nd-jeonbuk-300.jpg 1.5x, /insight/images/cards/thumbs/relocation-2nd-jeonbuk-400.jpg 2x, /insight/images/cards/relocation-2nd-jeonbuk.webp 3x"><img src="/insight/images/thumbs/jeonbuk-office-400.jpg" srcset="/insight/images/thumbs/jeonbuk-office-200.jpg 1x, /insight/images/thumbs/jeonbuk-office-250.jpg 1.25x, /insight/images/thumbs/jeonbuk-office-300.jpg 1.5x, /insight/images/thumbs/jeonbuk-office-400.jpg 2x, /insight/images/jeonbuk-office.jpg 3x" alt="전북특별자치도청과 도의회 청사 전경" loading="lazy"></picture>
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
+                                <div class="insight-card-title">2차 공공기관 이전 전북편 — 농협중앙회·한국투자공사·공제회 9곳 등 15개 기관</div>
+                                <div class="insight-card-desc">전북혁신도시로 옮기는 15개 기관 중 10곳이 자산운용 기관입니다. 분야별 기관과 법 개정 같은 남은 절차, 지원자가 확인할 점을 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-12-25">2026.12.25</div>
+                            </a>
+                            <a class="insight-card" href="/insight/relocation-2nd-chungbuk/">
+                                <div class="insight-card-img-wrap has-card-art">
+                                    <picture><source media="(min-width: 1001px)" srcset="/insight/images/cards/thumbs/relocation-2nd-chungbuk-200.jpg 1x, /insight/images/cards/thumbs/relocation-2nd-chungbuk-250.jpg 1.25x, /insight/images/cards/thumbs/relocation-2nd-chungbuk-300.jpg 1.5x, /insight/images/cards/thumbs/relocation-2nd-chungbuk-400.jpg 2x, /insight/images/cards/relocation-2nd-chungbuk.webp 3x"><img src="/insight/images/thumbs/osong-station-400.jpg" srcset="/insight/images/thumbs/osong-station-200.jpg 1x, /insight/images/thumbs/osong-station-250.jpg 1.25x, /insight/images/thumbs/osong-station-300.jpg 1.5x, /insight/images/thumbs/osong-station-400.jpg 2x, /insight/images/osong-station.jpg 3x" alt="청주 오송역 전경" loading="lazy"></picture>
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
+                                <div class="insight-card-title">2차 공공기관 이전 충북편 — 한국공항공사·국민체육진흥공단·대한체육회 등 16개 기관</div>
+                                <div class="insight-card-desc">충북으로 옮기는 16개 기관은 청주와 충북혁신도시로 절반씩 나뉩니다. 도시별 기관과 앞으로의 일정, 지원자가 확인할 점을 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-12-25">2026.12.25</div>
+                            </a>
+                            <a class="insight-card" href="/insight/relocation-2nd-chungnam/">
+                                <div class="insight-card-img-wrap has-card-art">
+                                    <picture><source media="(min-width: 1001px)" srcset="/insight/images/cards/thumbs/relocation-2nd-chungnam-200.jpg 1x, /insight/images/cards/thumbs/relocation-2nd-chungnam-250.jpg 1.25x, /insight/images/cards/thumbs/relocation-2nd-chungnam-300.jpg 1.5x, /insight/images/cards/thumbs/relocation-2nd-chungnam-400.jpg 2x, /insight/images/cards/relocation-2nd-chungnam.webp 3x"><img src="/insight/images/thumbs/chungnam-office-400.jpg" srcset="/insight/images/thumbs/chungnam-office-200.jpg 1x, /insight/images/thumbs/chungnam-office-250.jpg 1.25x, /insight/images/thumbs/chungnam-office-300.jpg 1.5x, /insight/images/thumbs/chungnam-office-400.jpg 2x, /insight/images/chungnam-office.jpg 3x" alt="내포신도시에 있는 충청남도청 전경" loading="lazy"></picture>
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
+                                <div class="insight-card-title">2차 공공기관 이전 충남편 — 한국환경산업기술원·한국국방연구원 등 12개 기관</div>
+                                <div class="insight-card-desc">충남으로 옮기는 12개 기관은 내포신도시, 천안, 계룡으로 나뉩니다. 도시별 기관과 앞으로의 일정, 지원자가 확인할 점을 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-12-25">2026.12.25</div>
+                            </a>
                             <a class="insight-card" href="/insight/relocation-2nd-sejong/">
-                                <div class="insight-card-img-wrap">
-                                    <img src="/insight/images/thumbs/sejong-complex-center-400.jpg" srcset="/insight/images/thumbs/sejong-complex-center-200.jpg 1x, /insight/images/thumbs/sejong-complex-center-250.jpg 1.25x, /insight/images/thumbs/sejong-complex-center-300.jpg 1.5x, /insight/images/thumbs/sejong-complex-center-400.jpg 2x, /insight/images/sejong-complex-center.jpg 3x" alt="정부세종청사 중앙동 전경" loading="lazy">
+                                <div class="insight-card-img-wrap has-card-art">
+                                    <picture><source media="(min-width: 1001px)" srcset="/insight/images/cards/thumbs/relocation-2nd-sejong-200.jpg 1x, /insight/images/cards/thumbs/relocation-2nd-sejong-250.jpg 1.25x, /insight/images/cards/thumbs/relocation-2nd-sejong-300.jpg 1.5x, /insight/images/cards/thumbs/relocation-2nd-sejong-400.jpg 2x, /insight/images/cards/relocation-2nd-sejong.webp 3x"><img src="/insight/images/thumbs/sejong-complex-center-400.jpg" srcset="/insight/images/thumbs/sejong-complex-center-200.jpg 1x, /insight/images/thumbs/sejong-complex-center-250.jpg 1.25x, /insight/images/thumbs/sejong-complex-center-300.jpg 1.5x, /insight/images/thumbs/sejong-complex-center-400.jpg 2x, /insight/images/sejong-complex-center.jpg 3x" alt="정부세종청사 중앙동 전경" loading="lazy"></picture>
                                     <div class="insight-card-img-overlay"></div>
                                 </div>
                                 <div class="insight-card-title">2차 공공기관 이전 세종편 — 한국은행·예금보험공사·한국언론진흥재단 등 27개 기관</div>
@@ -2723,8 +2755,8 @@
                                 <div class="insight-card-date" data-published="2026-12-25">2026.12.25</div>
                             </a>
                             <a class="insight-card" href="/insight/relocation-2nd-daejeon/">
-                                <div class="insight-card-img-wrap">
-                                    <img src="/insight/images/thumbs/daejeon-complex-400.jpg" srcset="/insight/images/thumbs/daejeon-complex-200.jpg 1x, /insight/images/thumbs/daejeon-complex-250.jpg 1.25x, /insight/images/thumbs/daejeon-complex-300.jpg 1.5x, /insight/images/thumbs/daejeon-complex-400.jpg 2x, /insight/images/daejeon-complex.jpg 3x" alt="정부대전청사 전경" loading="lazy">
+                                <div class="insight-card-img-wrap has-card-art">
+                                    <picture><source media="(min-width: 1001px)" srcset="/insight/images/cards/thumbs/relocation-2nd-daejeon-200.jpg 1x, /insight/images/cards/thumbs/relocation-2nd-daejeon-250.jpg 1.25x, /insight/images/cards/thumbs/relocation-2nd-daejeon-300.jpg 1.5x, /insight/images/cards/thumbs/relocation-2nd-daejeon-400.jpg 2x, /insight/images/cards/relocation-2nd-daejeon.webp 3x"><img src="/insight/images/thumbs/daejeon-complex-400.jpg" srcset="/insight/images/thumbs/daejeon-complex-200.jpg 1x, /insight/images/thumbs/daejeon-complex-250.jpg 1.25x, /insight/images/thumbs/daejeon-complex-300.jpg 1.5x, /insight/images/thumbs/daejeon-complex-400.jpg 2x, /insight/images/daejeon-complex.jpg 3x" alt="정부대전청사 전경" loading="lazy"></picture>
                                     <div class="insight-card-img-overlay"></div>
                                 </div>
                                 <div class="insight-card-title">2차 공공기관 이전 대전편 — KIST·한국벤처투자·코레일유통 등 19개 기관</div>
@@ -2732,8 +2764,8 @@
                                 <div class="insight-card-date" data-published="2026-12-24">2026.12.24</div>
                             </a>
                             <a class="insight-card" href="/insight/relocation-2nd-overview/">
-                                <div class="insight-card-img-wrap">
-                                    <img src="/insight/images/thumbs/naju-bitgaram-400.jpg" srcset="/insight/images/thumbs/naju-bitgaram-200.jpg 1x, /insight/images/thumbs/naju-bitgaram-250.jpg 1.25x, /insight/images/thumbs/naju-bitgaram-300.jpg 1.5x, /insight/images/thumbs/naju-bitgaram-400.jpg 2x, /insight/images/naju-bitgaram.jpg 3x" alt="전남 나주 빛가람혁신도시 전경" loading="lazy">
+                                <div class="insight-card-img-wrap has-card-art">
+                                    <picture><source media="(min-width: 1001px)" srcset="/insight/images/cards/thumbs/relocation-2nd-overview-200.jpg 1x, /insight/images/cards/thumbs/relocation-2nd-overview-250.jpg 1.25x, /insight/images/cards/thumbs/relocation-2nd-overview-300.jpg 1.5x, /insight/images/cards/thumbs/relocation-2nd-overview-400.jpg 2x, /insight/images/cards/relocation-2nd-overview.webp 3x"><img src="/insight/images/thumbs/naju-bitgaram-400.jpg" srcset="/insight/images/thumbs/naju-bitgaram-200.jpg 1x, /insight/images/thumbs/naju-bitgaram-250.jpg 1.25x, /insight/images/thumbs/naju-bitgaram-300.jpg 1.5x, /insight/images/thumbs/naju-bitgaram-400.jpg 2x, /insight/images/naju-bitgaram.jpg 3x" alt="전남 나주 빛가람혁신도시 전경" loading="lazy"></picture>
                                     <div class="insight-card-img-overlay"></div>
                                 </div>
                                 <div class="insight-card-title">제2차 공공기관 지방이전 계획 발표 — 174개 기관, 어디로 언제 옮기나</div>
@@ -2778,7 +2810,7 @@
                             </a>
 <!-- DATA-CARDS:END -->
                         </div>
-                        <p class="insight-photo-credit">사진 출처: 한국수력원자력 본사 — Roadgo, 정부세종청사 — *Youngjin (위키미디어 공용, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 3.0</a>), 정부세종청사 중앙동 — Seojoohyun (위키미디어 공용, CC0), 정부대전청사 — NZ 토끼들 (위키미디어 공용, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>
+                        <p class="insight-photo-credit">사진 출처: 한국수력원자력 본사 — Roadgo, 정부세종청사 — *Youngjin (위키미디어 공용, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 3.0</a>), 충청남도청 — 충청남도 (위키미디어 공용, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>), 전북특별자치도청 — 대한민국역사박물관 (<a href="https://www.kogl.or.kr/info/licenseType1.do" target="_blank" rel="noopener">공공누리 제1유형</a>), 정부세종청사 중앙동 — Seojoohyun (위키미디어 공용, CC0), 오송역 — Minseong Kim, 정부대전청사 — NZ 토끼들 (위키미디어 공용, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>
                     </div>
                     <div class="insight-panel" id="insightPanelBlog">
                         <div class="insight-card-grid" id="insightBlogGrid">
