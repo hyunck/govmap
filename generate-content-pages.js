@@ -27,7 +27,7 @@ const PUBLISHED = {
   'major-exam-subjects': '2026-11-15', 'placement-and-rotation': '2026-11-15',
   'regional-headquarters': '2026-11-15', 'hiring-process': '2026-11-15',
   'how-to-choose': '2026-11-15', 'salary-by-industry': '2026-11-15',
-  'kofpi-daejeon-relocation': '2026-12-01',
+  'kofpi-daejeon-relocation': '2026-12-01', 'relocation-2nd-overview': '2026-12-24',
 };
 const dot = d => d.replace(/-/g, '.');
 
@@ -90,6 +90,9 @@ const PAGE_CSS = `
     .hero img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: #e5e7eb; }
     .hero figcaption { font-size: 13px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
     @media (max-width: 640px) { .hero img { border-radius: 12px; } }
+    .doc-fig { margin: 18px 0 22px; }
+    .doc-fig img { display: block; width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
+    .doc-fig figcaption { font-size: 13px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
 `;
 
 function shell({ title, desc, pathname, active, crumbs, body, jsonld, extraCss, wide, footerNote, script, image }) {

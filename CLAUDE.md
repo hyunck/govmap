@@ -929,5 +929,6 @@ Search Console에서 색인 1개 / 미색인 358개(크롤링됨-색인 안 됨 
 - 공시 정보 탭의 연봉 순위·기관 목록 카드도 사진 카드(`inject-home-links.js` DATA-CARDS): `salary-khnp.jpg`(한수원 경주 본사, Roadgo), `orgs-sejong.jpg`(정부세종청사, *Youngjin) — 둘 다 위키미디어 공용 CC BY-SA 3.0이라 index.html 공시 정보 그리드 아래 `.insight-photo-credit` 줄에 출처 표기 필수. 사진을 바꾸거나 추가하면 이 줄도 고칠 것
 - **카드 썸네일**: 브라우저의 즉석 축소로 사진이 뭉개지지 않게 `insight/images/thumbs/<이름>-{200,250,300,400}.jpg`(카드 높이×화면 배율)를 srcset으로 줌. **`insight/images/`에 사진을 추가·교체하면** `powershell -File make-thumbs.ps1 -Dir <insight\images 절대경로>` 실행 후 `inject-home-links.js`. 검은 막(`.insight-card-img-overlay` 38%)은 의도한 디자인이므로 유지
 - 1호: `kofpi-daejeon-relocation` 한국임업진흥원(2021 중기부 세종 이전 대체 기관, 2023.6 1차 63명 유성구 계산동, 2026.4 이사회 → 잔여 137명 2026년 말 이전). 이때 공식 홈페이지 확인 결과 서울 본원 주소가 여의대방로 67이 아니라 **강서구 공항대로 475(신흥빌딩)**여서 정정, `coords-cache.js`의 `60_hq_` 캐시 삭제
+- 2호: `relocation-2nd-overview` 제2차 공공기관 지방이전 계획 개요(2026.12.23 국토부 보도자료). 174곳 명단은 `relocation-2nd.js`에 지역·기능군별로 있음(합계 176 = 174 + 세종→부산 2곳). **지역별 글 13편은 여기에 이어서 작성 예정**: 글을 추가하면 `guide-articles.js`의 `REGION_POSTS`에 slug를 적으면 개요 글에서 링크됨. 표·다이어그램은 직접 만들지 말고 **보도자료 PDF의 공식 그림을 잘라 `insight/images/relocation-2nd/`에 넣고 출처 표기**(`fig()` 사용, 지역별 인포그래픽은 PDF 15~27쪽, 상세 설명은 44~56쪽)
 - 다음 후보: 한국기상산업기술원·한국특허전략개발원(같은 2021 결정, 2027 대전역 복합환승센터 완전 이전 예정, 사이트엔 아직 서울 주소)
 - 공식 홈페이지가 JS 렌더링이면 WebFetch는 본문을 못 읽음 → Claude Browser로 footer·'오시는 길'을 직접 확인

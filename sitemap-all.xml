@@ -121,6 +121,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://govmap.kr/insight/relocation-2nd-overview/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://govmap.kr/orgs/(%EC%82%AC)%EB%82%A8%EB%B6%81%EA%B5%90%EB%A5%98%ED%98%91%EB%A0%A5%EC%A7%80%EC%9B%90%ED%98%91%ED%9A%8C/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
