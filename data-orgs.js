@@ -16040,7 +16040,7 @@ const ORGS = [
     "shortName": "KVIC",
     "type": "기타공공기관",
     "region": "수도권",
-    "address": "서울 강남구 테헤란로 124",
+    "address": "서울 서초구 서초대로45길 16 (한국벤처투자빌딩)",
     "startingSalary": 4224,
     "avgSalary": 9749,
     "avgYears": 7.1,
@@ -16061,7 +16061,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 강남구 테헤란로 124"
+        "address": "서울 서초구 서초대로45길 16 (한국벤처투자빌딩)"
       }
     ],
     "ncs": [
@@ -16148,11 +16148,11 @@ const ORGS = [
     "shortName": "KOFAC",
     "type": "기타공공기관",
     "region": "수도권",
-    "address": "서울 강남구 선릉로 602",
+    "address": "서울 강남구 테헤란로7길 22 (한국과학기술회관 2관 4~5층)",
     "startingSalary": 4583,
     "avgSalary": 7582,
     "avgYears": 11,
-    "homepage": "https://www.kofac.re.kr",
+    "homepage": "https://www.kosac.re.kr",
     "recruitUrl": "https://job.alio.go.kr/recruit.do?keyword=한국과학창의재단",
     "description": "과학 문화 확산과 수학·과학 교육 혁신을 지원하는 기관으로, 교육부·과기부 산하에서 STEAM 교육과 과학 체험 사업을 담당합니다. 과학관 콘텐츠 개발, 과학 영재교육 지원, 메이커 운동·소프트웨어 교육 확산을 통해 미래 과학 인재 양성에 기여합니다.",
     "mainBusiness": [
@@ -16169,7 +16169,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본부 (서울)",
-        "address": "서울 강남구 선릉로 602"
+        "address": "서울 강남구 테헤란로7길 22 (한국과학기술회관 2관 4~5층)"
       }
     ],
     "ncs": [
@@ -19650,7 +19650,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 종로구 사직로8길 60",
+    "address": "서울 강남구 선릉로 612 (한일빌딩 6층)",
     "startingSalary": 3939,
     "avgSalary": 6001,
     "avgYears": 7.6,
@@ -19669,7 +19669,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 종로구 사직로8길 60"
+        "address": "서울 강남구 선릉로 612 (한일빌딩 6층)"
       }
     ],
     "ncs": [
@@ -20282,9 +20282,9 @@ const ORGS = [
     "name": "과학기술사업화진흥원",
     "shortName": "COMPA",
     "type": "기타공공기관",
-    "region": "충청권",
+    "region": "수도권",
     "industry": "산업·R&D",
-    "address": "충북 청주시 흥덕구 오송읍 오송생명로 173",
+    "address": "서울 강서구 양천로 570 (NH서울타워 17·20층)",
     "startingSalary": 3745,
     "avgSalary": 6380,
     "avgYears": 7.5,
@@ -20302,8 +20302,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본사 (청주)",
-        "address": "충북 청주시 흥덕구 오송읍 오송생명로 173"
+        "name": "본사 (서울)",
+        "address": "서울 강서구 양천로 570 (NH서울타워 17·20층)"
       }
     ],
     "ncs": [
@@ -21294,9 +21294,9 @@ const ORGS = [
     "name": "국토교통과학기술진흥원",
     "shortName": "KAIA",
     "type": "기타공공기관",
-    "region": "충청권",
+    "region": "수도권",
     "industry": "SOC·건설",
-    "address": "충북 진천군 덕산읍 두타산로 266",
+    "address": "경기 안양시 동안구 시민대로 286 (송백빌딩)",
     "startingSalary": 3603,
     "avgSalary": 9103,
     "avgYears": 18.6,
@@ -21314,8 +21314,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본원 (진천)",
-        "address": "충북 진천군 덕산읍 두타산로 266"
+        "name": "본원 (안양)",
+        "address": "경기 안양시 동안구 시민대로 286 (송백빌딩)"
       }
     ],
     "ncs": [
@@ -21907,7 +21907,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "산업·R&D",
-    "address": "서울 강남구 영동대로 517",
+    "address": "서울 강남구 영동대로 511 (트레이드타워 16층)",
     "startingSalary": 3769,
     "avgSalary": 5447,
     "avgYears": 7.8,
@@ -21926,7 +21926,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 강남구 영동대로 517"
+        "address": "서울 강남구 영동대로 511 (트레이드타워 16층)"
       }
     ],
     "ncs": [
@@ -22077,7 +22077,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 양천구 목동동로 375",
+    "address": "서울 마포구 새창로 7 (SNU장학빌딩 4~5층)",
     "startingSalary": 4205,
     "avgSalary": 6395,
     "avgYears": 12.2,
@@ -22096,7 +22096,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 양천구 목동동로 375"
+        "address": "서울 마포구 새창로 7 (SNU장학빌딩 4~5층)"
       }
     ],
     "ncs": [
@@ -22293,7 +22293,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "서울 종로구 필운대로 5",
+    "address": "서울 서초구 남부순환로 2351 (아리랑타워 11·13층)",
     "startingSalary": 3986,
     "avgSalary": 6223,
     "avgYears": 6.5,
@@ -22312,7 +22312,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 종로구 필운대로 5"
+        "address": "서울 서초구 남부순환로 2351 (아리랑타워 11·13층)"
       }
     ],
     "ncs": [
@@ -22377,7 +22377,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "서울 마포구 매봉산로 31",
+    "address": "서울 영등포구 국회대로74길 4 (KC타워 3~5층)",
     "startingSalary": 3360,
     "avgSalary": 5683,
     "avgYears": 6.9,
@@ -22396,7 +22396,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 마포구 매봉산로 31"
+        "address": "서울 영등포구 국회대로74길 4 (KC타워 3~5층)"
       }
     ],
     "ncs": [
@@ -23362,7 +23362,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 서초구 법원로 15",
+    "address": "서울 강남구 테헤란로108길 12 (하나빌딩)",
     "startingSalary": 3169,
     "avgSalary": 9801,
     "avgYears": 9.7,
@@ -23381,7 +23381,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 서초구 법원로 15"
+        "address": "서울 강남구 테헤란로108길 12 (하나빌딩)"
       }
     ],
     "ncs": [
@@ -23713,7 +23713,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "산업·R&D",
-    "address": "서울 동작구 보라매로5길 15",
+    "address": "서울 동작구 신대방1가길 77",
     "startingSalary": 3944,
     "avgSalary": 7569,
     "avgYears": 9.3,
@@ -23732,7 +23732,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본원 (서울)",
-        "address": "서울 동작구 보라매로5길 15"
+        "address": "서울 동작구 신대방1가길 77"
       }
     ],
     "ncs": [
@@ -23796,7 +23796,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "환경·농림",
-    "address": "서울 동작구 여의대방로16길 61",
+    "address": "서울 동작구 보라매로5길 35 (파크스퀘어 4층)",
     "startingSalary": 3908,
     "avgSalary": 7988,
     "avgYears": 3.9,
@@ -23815,7 +23815,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 동작구 여의대방로16길 61"
+        "address": "서울 동작구 보라매로5길 35 (파크스퀘어 4층)"
       }
     ],
     "ncs": [
@@ -24021,7 +24021,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "SOC·건설",
-    "address": "서울 중구 통일로 87",
+    "address": "서울 용산구 한강대로 69 (용산푸르지오써밋 업무동 13·14층)",
     "startingSalary": 3247,
     "avgSalary": 5556,
     "avgYears": 12.5,
@@ -24040,7 +24040,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본사 (서울)",
-        "address": "서울 중구 통일로 87"
+        "address": "서울 용산구 한강대로 69 (용산푸르지오써밋 업무동 13·14층)"
       }
     ],
     "ncs": [
@@ -24227,7 +24227,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 은평구 진흥로 217",
+    "address": "서울 서초구 반포대로 217",
     "startingSalary": 3624,
     "avgSalary": 6735,
     "avgYears": 12.2,
@@ -24246,7 +24246,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본원 (서울)",
-        "address": "서울 은평구 진흥로 217"
+        "address": "서울 서초구 반포대로 217"
       }
     ],
     "ncs": [
@@ -25728,7 +25728,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "교육·문화",
-    "address": "서울 중구 을지로 12",
+    "address": "서울 은평구 진흥로 225",
     "startingSalary": 3502,
     "avgSalary": 5736,
     "avgYears": 8.5,
@@ -25746,8 +25746,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본사 (서울)",
-        "address": "서울 중구 을지로 12"
+        "name": "본원 (서울)",
+        "address": "서울 은평구 진흥로 225"
       }
     ],
     "ncs": [
@@ -25937,7 +25937,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 은평구 진흥로 235",
+    "address": "서울 은평구 진흥로 225",
     "startingSalary": 4554,
     "avgSalary": 7735,
     "avgYears": 14.1,
@@ -25956,7 +25956,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본원 (서울)",
-        "address": "서울 은평구 진흥로 235"
+        "address": "서울 은평구 진흥로 225"
       }
     ],
     "ncs": [
@@ -26100,7 +26100,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 강남구 테헤란로 316",
+    "address": "경기 성남시 분당구 야탑로205번길 8 (성남세관빌딩 5층)",
     "startingSalary": 3743,
     "avgSalary": 5481,
     "avgYears": 8.5,
@@ -26118,8 +26118,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본사 (서울)",
-        "address": "서울 강남구 테헤란로 316"
+        "name": "본원 (성남)",
+        "address": "경기 성남시 분당구 야탑로205번길 8 (성남세관빌딩 5층)"
       }
     ],
     "ncs": [
@@ -27550,9 +27550,9 @@ const ORGS = [
     "name": "한국행정연구원",
     "shortName": "KIPA",
     "type": "기타공공기관",
-    "region": "충청권",
+    "region": "수도권",
     "industry": "행정·고용",
-    "address": "세종 국책연구원로 5",
+    "address": "서울 은평구 진흥로 235",
     "startingSalary": 3471,
     "avgSalary": 6672,
     "avgYears": 10,
@@ -27570,8 +27570,8 @@ const ORGS = [
     ],
     "branches": [
       {
-        "name": "본원 (세종)",
-        "address": "세종 국책연구원로 5"
+        "name": "본원 (서울)",
+        "address": "서울 은평구 진흥로 235"
       }
     ],
     "ncs": [
@@ -27593,7 +27593,7 @@ const ORGS = [
     "type": "기타공공기관",
     "region": "수도권",
     "industry": "행정·고용",
-    "address": "서울 노원구 동일로 174길 27",
+    "address": "서울 서초구 태봉로 114",
     "startingSalary": 3816,
     "avgSalary": 7328,
     "avgYears": 11.8,
@@ -27612,7 +27612,7 @@ const ORGS = [
     "branches": [
       {
         "name": "본원 (서울)",
-        "address": "서울 노원구 동일로 174길 27"
+        "address": "서울 서초구 태봉로 114"
       }
     ],
     "ncs": [

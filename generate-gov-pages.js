@@ -75,7 +75,7 @@ function countAllItems(gov) {
 function getRelatedGovs(gov) {
   return GOVS
     .filter(g => g.id !== gov.id && (g.category === gov.category || g.rank === gov.rank))
-    .sort(() => Math.random() - 0.5)
+    .sort((a, b) => (b.category === gov.category) - (a.category === gov.category) || a.id - b.id)   // 재생성해도 순서 고정
     .slice(0, 6);
 }
 
@@ -256,7 +256,7 @@ function buildPage(gov) {
 </head>
 <body>
 
-${L.siteHeader('map')}
+${L.siteHeader('gov')}
 
 <div class="container">
 

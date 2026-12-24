@@ -121,7 +121,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://govmap.kr/insight/relocation-2nd-daejeon/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://govmap.kr/insight/relocation-2nd-overview/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://govmap.kr/insight/relocation-2nd-sejong/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

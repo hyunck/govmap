@@ -23,7 +23,7 @@
     function gaEv(n){ gtag('event', n, { org_name: GA_ORG }); }
   </script>
   <title>국토교통과학기술진흥원 초봉 3,603·연봉 9,103만원 | 발령지·근무지 지도 - 공지도</title>
-  <meta name="description" content="국토교통과학기술진흥원 초봉 3,603만원 · 평균연봉 9,103만원 · 근속 18.6년. 충청권 소재 기타공공기관. 발령지·시험과목·NCS·채용 정보 한눈에.">
+  <meta name="description" content="국토교통과학기술진흥원 초봉 3,603만원 · 평균연봉 9,103만원 · 근속 18.6년. 수도권 소재 기타공공기관. 발령지·시험과목·NCS·채용 정보 한눈에.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="noindex, follow">
   <link rel="canonical" href="https://govmap.kr/orgs/%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/">
@@ -31,7 +31,7 @@
   <meta property="og:site_name" content="공지도">
   <meta property="og:url" content="https://govmap.kr/orgs/%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/">
   <meta property="og:title" content="국토교통과학기술진흥원 초봉 3,603·연봉 9,103만원 | 발령지·근무지 지도 - 공지도">
-  <meta property="og:description" content="국토교통과학기술진흥원 초봉 3,603만원 · 평균연봉 9,103만원 · 근속 18.6년. 충청권 소재 기타공공기관. 발령지·시험과목·NCS·채용 정보 한눈에.">
+  <meta property="og:description" content="국토교통과학기술진흥원 초봉 3,603만원 · 평균연봉 9,103만원 · 근속 18.6년. 수도권 소재 기타공공기관. 발령지·시험과목·NCS·채용 정보 한눈에.">
   <meta property="og:locale" content="ko_KR">
   <script type="application/ld+json">
   {
@@ -41,7 +41,7 @@
     "url": "http://www.kaia.re.kr",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "충북 진천군 덕산읍 두타산로 266",
+      "addressLocality": "경기 안양시 동안구 시민대로 286 (송백빌딩)",
       "addressCountry": "KR"
     },
     "description": "국토·교통 분야 R&amp;D 기획·평가·관리를 담당하는 기관입니다. 도로·철도·항공·수자원 등 SOC 기술 개발 사업 관리, 스마트시티·자율주행 기술 연구 지원, 국토 R&amp;D 성과 확산을 통해 안전하고 편리한 국토 교통 환경 구현을 지원합니다.",
@@ -93,6 +93,24 @@
                   white-space: nowrap; text-decoration: none; }
     .site-nav a:hover { background: #f3f4f6; color: #111827; }
     .site-nav a.on { color: #047857; background: #ecfdf5; }
+    .site-nav .pc, .site-nav .sep { display: none; }
+    @media (min-width: 769px) {
+      /* 메인 화면 메뉴바와 같은 폭·간격. 100vw = 스크롤바가 있어도 메뉴 위치가 밀리지 않게 */
+      .site-header { overflow: hidden; }
+      .site-header-inner { width: 100vw; max-width: none; height: 60px; padding: 0 24px; gap: 4px; }
+      .site-header .logo { font-size: 17px; font-weight: 800; line-height: normal; }
+      .site-nav { align-items: center; overflow: visible; }
+      .site-nav a { color: #6b7280; line-height: normal; }
+      .site-nav a.pc { display: block; padding: 8px 14px; }
+      .site-nav a.m { display: none; }
+      .site-nav .sep { display: block; width: 1px; height: 18px; background: #e5e7eb; margin: 0 8px; flex-shrink: 0; }
+      .site-nav a:hover { color: #1f2937; }
+      .site-nav a.on { color: #03c75a; background: #f0fdf4; }
+    }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .site-nav a:not(.pc) { padding: 8px; font-size: 13px; }
+      .site-nav .sep { margin: 0 4px; }
+    }
     @media (max-width: 640px) {
       .site-header { position: static; }
       .site-header-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
@@ -265,7 +283,11 @@
   <div class="site-header-inner">
     <a class="logo" href="/">공<span>지도</span></a>
     <nav class="site-nav" aria-label="사이트 메뉴">
-      <a href="/">지도</a>
+      <a href="/" class="m">지도</a>
+      <a href="/" class="pc">공기업</a>
+      <a href="/gov/" class="pc">정부기관</a>
+      <a href="/insight/" class="pc">인사이트</a>
+      <span class="sep" aria-hidden="true"></span>
       <a href="/orgs/" class="on" aria-current="page">기관 목록</a>
       <a href="/salary/">연봉 순위</a>
       <a href="/eval/">경영평가</a>
@@ -296,15 +318,15 @@
   <!-- 기본 정보 -->
   <div class="card">
     <div class="card-title">기관 기본 정보</div>
-    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:16px;">국토교통과학기술진흥원 평균연봉은 <strong>9,103만원</strong>이며, 초봉 <strong>3,603만원</strong>, 평균 근속연수 <strong>18.6년</strong>입니다 (ALIO 공시 기준). 충청권 소재 기타공공기관입니다.</p>
+    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:16px;">국토교통과학기술진흥원 평균연봉은 <strong>9,103만원</strong>이며, 초봉 <strong>3,603만원</strong>, 평균 근속연수 <strong>18.6년</strong>입니다 (ALIO 공시 기준). 수도권 소재 기타공공기관입니다.</p>
     <div class="info-grid">
       <div class="info-item">
         <label>본사 주소</label>
-        <span>충북 진천군 덕산읍 두타산로 266</span>
+        <span>경기 안양시 동안구 시민대로 286 (송백빌딩)</span>
       </div>
       <div class="info-item">
         <label>지역</label>
-        <span>충청권</span>
+        <span>수도권</span>
       </div>
       <div class="info-item">
         <label>초임 연봉</label>
@@ -438,10 +460,10 @@
   <!-- 전국 사업장·지점 -->
   <div class="card">
     <div class="card-title">전국 본사·지점·사업소</div>
-    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:12px;">국토교통과학기술진흥원 본사는 <strong>충북 진천군 덕산읍 두타산로 266</strong>에 위치합니다.</p>
+    <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:12px;">국토교통과학기술진흥원 본사는 <strong>경기 안양시 동안구 시민대로 286 (송백빌딩)</strong>에 위치합니다.</p>
     <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:12px;">현재 공지도에 등록된 사업장은 본사 한 곳입니다. 분원·지역사무소 유무는 아직 전수 확인 전이므로, 근무 예정지는 채용공고에서 확인하시기 바랍니다.</p>
     
-    <div class="branch-intro">⚠️ 국가중요시설 및 기관 사정으로 지도에 표시되지 않거나 불명확하게 표시되는 사업장·지사가 있을 수 있어요.</div><ul class="branch-list"><li><strong>본원 (진천)</strong> — 충북 진천군 덕산읍 두타산로 266</li></ul>
+    <div class="branch-intro">⚠️ 국가중요시설 및 기관 사정으로 지도에 표시되지 않거나 불명확하게 표시되는 사업장·지사가 있을 수 있어요.</div><ul class="branch-list"><li><strong>본원 (안양)</strong> — 경기 안양시 동안구 시민대로 286 (송백빌딩)</li></ul>
   </div>
 
   <!-- 광고 슬롯 ② 전국 지사·지점 카드 직후 (디스플레이) -->
@@ -544,24 +566,20 @@
 
   <!-- 관련 기관 -->
   <div class="card">
-    <div class="card-title">진천에 본사를 둔 다른 공공기관</div>
-    <p style="font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:12px;">진천에는 국토교통과학기술진흥원 외에 4개 공공기관의 본사가 있습니다. 초봉이 비슷한 순으로 표시했습니다.</p>
-    <div class="related-grid"><a href="/orgs/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" class="rel-card">
+    <div class="card-title">안양에 본사를 둔 다른 공공기관</div>
+    <p style="font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:12px;">안양에는 국토교통과학기술진흥원 외에 3개 공공기관의 본사가 있습니다. 초봉이 비슷한 순으로 표시했습니다.</p>
+    <div class="related-grid"><a href="/orgs/%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">정보통신산업진흥원</span>
-       <span class="rel-region">초봉 3,956만원</span>
-     </a><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9C%A1%EA%B0%9C%EB%B0%9C%EC%9B%90/" class="rel-card">
+       <span class="rel-name">공간정보산업진흥원</span>
+       <span class="rel-region">초봉 3,721만원</span>
+     </a><a href="/orgs/%EA%B0%80%EC%B6%95%EC%9C%84%EC%83%9D%EB%B0%A9%EC%97%AD%EC%A7%80%EC%9B%90%EB%B3%B8%EB%B6%80/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">한국교육개발원</span>
-       <span class="rel-region">초봉 4,605만원</span>
-     </a><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95%ED%8F%89%EA%B0%80%EC%9B%90/" class="rel-card">
+       <span class="rel-name">가축위생방역지원본부</span>
+       <span class="rel-region">초봉 3,406만원</span>
+     </a><a href="/orgs/%EA%B1%B4%EC%B6%95%EA%B3%B5%EA%B0%84%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">한국교육과정평가원</span>
-       <span class="rel-region">초봉 4,841만원</span>
-     </a><a href="/orgs/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/" class="rel-card">
-       <span class="rel-badge" style="background:#059669">기타공공기관</span>
-       <span class="rel-name">정보통신정책연구원</span>
-       <span class="rel-region">초봉 4,963만원</span>
+       <span class="rel-name">건축공간연구원</span>
+       <span class="rel-region">초봉 4,009만원</span>
      </a><a href="/orgs/%EC%BD%94%EB%A0%88%EC%9D%BC%EB%A1%9C%EC%A7%80%EC%8A%A4(%EC%A3%BC)/" class="rel-card">
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
        <span class="rel-name">코레일로지스(주)</span>
@@ -570,6 +588,10 @@
        <span class="rel-badge" style="background:#059669">기타공공기관</span>
        <span class="rel-name">부산항만공사</span>
        <span class="rel-region">초봉 3,681만원</span>
+     </a><a href="/orgs/%EC%9D%B8%EC%B2%9C%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC/" class="rel-card">
+       <span class="rel-badge" style="background:#059669">기타공공기관</span>
+       <span class="rel-name">인천항만공사</span>
+       <span class="rel-region">초봉 3,686만원</span>
      </a></div>
   </div>
 

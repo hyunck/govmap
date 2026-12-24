@@ -46,6 +46,24 @@
                   white-space: nowrap; text-decoration: none; }
     .site-nav a:hover { background: #f3f4f6; color: #111827; }
     .site-nav a.on { color: #047857; background: #ecfdf5; }
+    .site-nav .pc, .site-nav .sep { display: none; }
+    @media (min-width: 769px) {
+      /* 메인 화면 메뉴바와 같은 폭·간격. 100vw = 스크롤바가 있어도 메뉴 위치가 밀리지 않게 */
+      .site-header { overflow: hidden; }
+      .site-header-inner { width: 100vw; max-width: none; height: 60px; padding: 0 24px; gap: 4px; }
+      .site-header .logo { font-size: 17px; font-weight: 800; line-height: normal; }
+      .site-nav { align-items: center; overflow: visible; }
+      .site-nav a { color: #6b7280; line-height: normal; }
+      .site-nav a.pc { display: block; padding: 8px 14px; }
+      .site-nav a.m { display: none; }
+      .site-nav .sep { display: block; width: 1px; height: 18px; background: #e5e7eb; margin: 0 8px; flex-shrink: 0; }
+      .site-nav a:hover { color: #1f2937; }
+      .site-nav a.on { color: #03c75a; background: #f0fdf4; }
+    }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .site-nav a:not(.pc) { padding: 8px; font-size: 13px; }
+      .site-nav .sep { margin: 0 4px; }
+    }
     @media (max-width: 640px) {
       .site-header { position: static; }
       .site-header-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
@@ -114,6 +132,53 @@
     .doc-fig { margin: 18px 0 22px; }
     .doc-fig img { display: block; width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
     .doc-fig figcaption { font-size: 13px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
+    /* 지역별 이전 글 구성 요소: 핵심 수치 / 바로가기 / 기관 카드 / 강조 / 일정 / 확인 사항 */
+    .prose h2[id], .prose h3[id] { scroll-margin-top: 80px; }
+    .prose.region { word-break: keep-all; overflow-wrap: break-word; }
+    .orgs .pay .at { display: block; }
+    .prose.region h2 { font-size: 22px; margin: 48px 0 14px; padding-top: 32px; border-top: 1px solid #e5e7eb; }
+    .prose.region h3 { font-size: 18px; margin: 32px 0 6px; }
+    .prose.region h3 small { font-size: 14px; font-weight: 700; color: #047857; margin-left: 4px; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 18px; }
+    .facts div { background: #f0fdf4; border-radius: 12px; padding: 16px 14px; }
+    .facts dt { font-size: 13px; color: #4b5563; }
+    .facts dd { font-size: 20px; font-weight: 800; color: #065f46; line-height: 1.35; letter-spacing: -0.4px; margin: 2px 0; }
+    .facts .sub { font-size: 13px; font-weight: 400; color: #4b5563; letter-spacing: 0; }
+    .prose .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+    .prose .jump a { font-size: 14px; font-weight: 600; color: #374151; background: #f3f4f6; border-radius: 8px; padding: 7px 12px; text-decoration: none; }
+    .prose .jump a:hover { background: #e5e7eb; }
+    .prose .orgs { list-style: none; margin: 14px 0 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .prose .orgs li { margin: 0; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; line-height: 1.55; }
+    .orgs .nm { display: block; font-size: 16px; font-weight: 700; color: #111827; }
+    .prose .orgs a.nm { color: #047857; }
+    .orgs .role { display: block; font-size: 14px; color: #4b5563; }
+    .orgs .pay { display: block; font-size: 14px; color: #4b5563; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .orgs .pay b { color: #111827; }
+    .orgs .pay span { white-space: nowrap; margin-right: 10px; }
+    .prose .regions { align-items: start; }
+    .regions .nm em { font-style: normal; font-size: 14px; color: #047857; margin-left: 2px; }
+    .regions summary { font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; padding: 8px 0 2px; }
+    .prose .regions details p { font-size: 14px; line-height: 1.75; margin: 8px 0 0; }
+    .regions details b { display: block; color: #111827; }
+    .regions .more { display: inline-block; font-size: 14px; font-weight: 700; margin-top: 8px; }
+    .prose .callout { background: #fffbeb; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.75; }
+    .callout b { display: block; color: #92400e; }
+    .prose .steps { list-style: none; margin: 16px 0 20px; }
+    .prose .steps li { position: relative; margin: 0; padding: 0 0 20px 26px; line-height: 1.65; }
+    .steps li::before { content: ''; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: #047857; }
+    .steps li::after { content: ''; position: absolute; left: 5px; top: 23px; bottom: -3px; width: 2px; background: #d1fae5; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:last-child::after { display: none; }
+    .steps b { display: block; color: #111827; }
+    .prose .checks { list-style: none; margin: 14px 0 18px; }
+    .prose .checks li { margin: 0; padding: 16px 0; border-top: 1px solid #f3f4f6; line-height: 1.75; }
+    .prose .checks li:first-child { border-top: 0; padding-top: 0; }
+    .checks b { display: block; font-size: 17px; color: #111827; margin-bottom: 2px; }
+    @media (max-width: 640px) {
+      .facts { grid-template-columns: repeat(2, 1fr); } .facts dd { font-size: 18px; }
+      .prose .orgs { grid-template-columns: 1fr; }
+      .prose.region h2 { font-size: 20px; margin-top: 36px; padding-top: 28px; }
+    }
 
     .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 16px; position: sticky; top: 60px; z-index: 5; }
     @media (max-width: 640px) { .filters { position: static; } }
@@ -137,7 +202,11 @@
   <div class="site-header-inner">
     <a class="logo" href="/">공<span>지도</span></a>
     <nav class="site-nav" aria-label="사이트 메뉴">
-      <a href="/">지도</a>
+      <a href="/" class="m">지도</a>
+      <a href="/" class="pc">공기업</a>
+      <a href="/gov/" class="pc">정부기관</a>
+      <a href="/insight/" class="pc">인사이트</a>
+      <span class="sep" aria-hidden="true"></span>
       <a href="/orgs/" class="on" aria-current="page">기관 목록</a>
       <a href="/salary/">연봉 순위</a>
       <a href="/eval/">경영평가</a>
@@ -201,7 +270,7 @@
 <tr data-t="기타공공기관" data-i="산업·R&amp;D" data-r="수도권" data-s="3721" data-a="5104" data-y="7.1"><td><a href="/orgs/%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">공간정보산업진흥원</a></td><td>기타공공기관</td><td>산업·R&amp;D</td><td>안양</td><td class="num">3,721</td><td class="num">5,104</td><td class="num">7.1년</td></tr>
 <tr data-t="기타공공기관" data-i="산업·R&amp;D" data-r="수도권" data-s="3048" data-a="6611" data-y="5.2"><td><a href="/orgs/%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%ED%92%88%EC%A7%88%EA%B4%80%EB%A6%AC%EC%9B%90/">공간정보품질관리원</a></td><td>기타공공기관</td><td>산업·R&amp;D</td><td>수원</td><td class="num">3,048</td><td class="num">6,611</td><td class="num">5.2년</td></tr>
 <tr data-t="준정부" data-i="복지·보건" data-r="제주권" data-s="4112" data-a="7490" data-y="13.8"><td><a href="/orgs/%EA%B3%B5%EB%AC%B4%EC%9B%90%EC%97%B0%EA%B8%88%EA%B3%B5%EB%8B%A8/">공무원연금공단</a></td><td>준정부기관</td><td>복지·보건</td><td>서귀포</td><td class="num">4,112</td><td class="num">7,490</td><td class="num">13.8년</td></tr>
-<tr data-t="기타공공기관" data-i="산업·R&amp;D" data-r="충청권" data-s="3745" data-a="6380" data-y="7.5"><td><a href="/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%82%AC%EC%97%85%ED%99%94%EC%A7%84%ED%9D%A5%EC%9B%90/">과학기술사업화진흥원</a></td><td>기타공공기관</td><td>산업·R&amp;D</td><td>청주</td><td class="num">3,745</td><td class="num">6,380</td><td class="num">7.5년</td></tr>
+<tr data-t="기타공공기관" data-i="산업·R&amp;D" data-r="수도권" data-s="3745" data-a="6380" data-y="7.5"><td><a href="/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%82%AC%EC%97%85%ED%99%94%EC%A7%84%ED%9D%A5%EC%9B%90/">과학기술사업화진흥원</a></td><td>기타공공기관</td><td>산업·R&amp;D</td><td>서울</td><td class="num">3,745</td><td class="num">6,380</td><td class="num">7.5년</td></tr>
 <tr data-t="기타공공기관" data-i="산업·R&amp;D" data-r="충청권" data-s="4697" data-a="7441" data-y="10.6"><td><a href="/orgs/%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/">과학기술정책연구원</a></td><td>기타공공기관</td><td>산업·R&amp;D</td><td>세종</td><td class="num">4,697</td><td class="num">7,441</td><td class="num">10.6년</td></tr>
 <tr data-t="기타공공기관" data-i="복지·보건" data-r="수도권" data-s="3630" data-a="5426" data-y="5.6"><td><a href="/orgs/%EA%B5%AD%EA%B0%80%EC%83%9D%EB%AA%85%EC%9C%A4%EB%A6%AC%EC%A0%95%EC%B1%85%EC%9B%90/">국가생명윤리정책원</a></td><td>기타공공기관</td><td>복지·보건</td><td>서울</td><td class="num">3,630</td><td class="num">5,426</td><td class="num">5.6년</td></tr>
 <tr data-t="기타공공기관" data-i="복지·보건" data-r="수도권" data-s="3464" data-a="5080" data-y="4.3"><td><a href="/orgs/%EA%B5%AD%EA%B0%80%EC%95%84%EB%8F%99%EA%B6%8C%EB%A6%AC%EB%B3%B4%EC%9E%A5%EC%9B%90/">국가아동권리보장원</a></td><td>기타공공기관</td><td>복지·보건</td><td>서울</td><td class="num">3,464</td><td class="num">5,080</td><td class="num">4.3년</td></tr>
@@ -233,7 +302,7 @@
 <tr data-t="기타공공기관" data-i="교육·문화" data-r="수도권" data-s="3689" data-a="6014" data-y="9.5"><td><a href="/orgs/%EA%B5%AD%EC%95%85%EB%B0%A9%EC%86%A1/">국악방송</a></td><td>기타공공기관</td><td>교육·문화</td><td>서울</td><td class="num">3,689</td><td class="num">6,014</td><td class="num">9.5년</td></tr>
 <tr data-t="기타공공기관" data-i="교육·문화" data-r="수도권" data-s="3199" data-a="6366" data-y="17"><td><a href="/orgs/%EA%B5%AD%EC%A0%9C%EB%B0%A9%EC%86%A1%EA%B5%90%EB%A5%98%EC%9E%AC%EB%8B%A8/">국제방송교류재단</a></td><td>기타공공기관</td><td>교육·문화</td><td>서울</td><td class="num">3,199</td><td class="num">6,366</td><td class="num">17년</td></tr>
 <tr data-t="기타공공기관" data-i="환경·농림" data-r="수도권" data-s="3564" data-a="5428" data-y="7"><td><a href="/orgs/%EA%B5%AD%EC%A0%9C%EC%8B%9D%EB%AC%BC%EA%B2%80%EC%97%AD%EC%9D%B8%EC%A6%9D%EC%9B%90/">국제식물검역인증원</a></td><td>기타공공기관</td><td>환경·농림</td><td>성남</td><td class="num">3,564</td><td class="num">5,428</td><td class="num">7년</td></tr>
-<tr data-t="기타공공기관" data-i="SOC·건설" data-r="충청권" data-s="3603" data-a="9103" data-y="18.6"><td><a href="/orgs/%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/">국토교통과학기술진흥원</a></td><td>기타공공기관</td><td>SOC·건설</td><td>진천</td><td class="num">3,603</td><td class="num">9,103</td><td class="num">18.6년</td></tr>
+<tr data-t="기타공공기관" data-i="SOC·건설" data-r="수도권" data-s="3603" data-a="9103" data-y="18.6"><td><a href="/orgs/%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/">국토교통과학기술진흥원</a></td><td>기타공공기관</td><td>SOC·건설</td><td>안양</td><td class="num">3,603</td><td class="num">9,103</td><td class="num">18.6년</td></tr>
 <tr data-t="준정부" data-i="SOC·건설" data-r="경상권" data-s="4203" data-a="7120" data-y="12.8"><td><a href="/orgs/%EA%B5%AD%ED%86%A0%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9B%90/">국토안전관리원</a></td><td>준정부기관</td><td>SOC·건설</td><td>진주</td><td class="num">4,203</td><td class="num">7,120</td><td class="num">12.8년</td></tr>
 <tr data-t="기타공공기관" data-i="SOC·건설" data-r="충청권" data-s="4776" data-a="9049" data-y="12.7"><td><a href="/orgs/%EA%B5%AD%ED%86%A0%EC%97%B0%EA%B5%AC%EC%9B%90/">국토연구원</a></td><td>기타공공기관</td><td>SOC·건설</td><td>세종</td><td class="num">4,776</td><td class="num">9,049</td><td class="num">12.7년</td></tr>
 <tr data-t="공기업" data-i="교육·문화" data-r="수도권" data-s="4278" data-a="7238" data-y="15.8"><td><a href="/orgs/%EA%B7%B8%EB%9E%9C%EB%93%9C%EC%BD%94%EB%A6%AC%EC%95%84%EB%A0%88%EC%A0%80/">그랜드코리아레저</a></td><td>공기업</td><td>교육·문화</td><td>서울</td><td class="num">4,278</td><td class="num">7,238</td><td class="num">15.8년</td></tr>
@@ -446,7 +515,7 @@
 <tr data-t="기타공공기관" data-i="교육·문화" data-r="수도권" data-s="2825" data-a="5650" data-y="13.6"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%98%81%EC%83%81%EC%9E%90%EB%A3%8C%EC%9B%90/">한국영상자료원</a></td><td>기타공공기관</td><td>교육·문화</td><td>서울</td><td class="num">2,825</td><td class="num">5,650</td><td class="num">13.6년</td></tr>
 <tr data-t="기타공공기관" data-i="교육·문화" data-r="수도권" data-s="3242" data-a="4875" data-y="6"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%98%81%EC%9C%A0%EC%95%84%EB%B3%B4%EC%9C%A1%C2%B7%EA%B5%90%EC%9C%A1%EC%A7%84%ED%9D%A5%EC%9B%90/">한국영유아보육·교육진흥원</a></td><td>기타공공기관</td><td>교육·문화</td><td>서울</td><td class="num">3,242</td><td class="num">4,875</td><td class="num">6년</td></tr>
 <tr data-t="기타공공기관" data-i="교육·문화" data-r="수도권" data-s="3399" data-a="5310" data-y="6.2"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%98%88%EC%88%A0%EC%9D%B8%EB%B3%B5%EC%A7%80%EC%9E%AC%EB%8B%A8/">한국예술인복지재단</a></td><td>기타공공기관</td><td>교육·문화</td><td>서울</td><td class="num">3,399</td><td class="num">5,310</td><td class="num">6.2년</td></tr>
-<tr data-t="기타공공기관" data-i="행정·고용" data-r="수도권" data-s="3743" data-a="5481" data-y="8.5"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%82%B0%EC%A7%80%EC%A0%95%EB%B3%B4%EC%9B%90/">한국원산지정보원</a></td><td>기타공공기관</td><td>행정·고용</td><td>서울</td><td class="num">3,743</td><td class="num">5,481</td><td class="num">8.5년</td></tr>
+<tr data-t="기타공공기관" data-i="행정·고용" data-r="수도권" data-s="3743" data-a="5481" data-y="8.5"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%82%B0%EC%A7%80%EC%A0%95%EB%B3%B4%EC%9B%90/">한국원산지정보원</a></td><td>기타공공기관</td><td>행정·고용</td><td>성남</td><td class="num">3,743</td><td class="num">5,481</td><td class="num">8.5년</td></tr>
 <tr data-t="기타공공기관" data-i="에너지" data-r="충청권" data-s="5192" data-a="11496" data-y="14"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%95%88%EC%A0%84%EA%B8%B0%EC%88%A0%EC%9B%90/">한국원자력안전기술원</a></td><td>기타공공기관</td><td>에너지</td><td>대전</td><td class="num">5,192</td><td class="num">11,496</td><td class="num">14년</td></tr>
 <tr data-t="기타공공기관" data-i="에너지" data-r="수도권" data-s="4210" data-a="7720" data-y="7.9"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%95%88%EC%A0%84%EC%9E%AC%EB%8B%A8/">한국원자력안전재단</a></td><td>기타공공기관</td><td>에너지</td><td>서울</td><td class="num">4,210</td><td class="num">7,720</td><td class="num">7.9년</td></tr>
 <tr data-t="기타공공기관" data-i="복지·보건" data-r="수도권" data-s="4723" data-a="9173" data-y="15.2"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%9D%98%ED%95%99%EC%9B%90/">한국원자력의학원</a></td><td>기타공공기관</td><td>복지·보건</td><td>서울</td><td class="num">4,723</td><td class="num">9,173</td><td class="num">15.2년</td></tr>
@@ -506,7 +575,7 @@
 <tr data-t="기타공공기관" data-i="환경·농림" data-r="경상권" data-s="3141" data-a="6813" data-y="9.5"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EC%A1%B0%EC%82%AC%ED%98%91%ED%9A%8C/">한국해양조사협회</a></td><td>기타공공기관</td><td>환경·농림</td><td>부산</td><td class="num">3,141</td><td class="num">6,813</td><td class="num">9.5년</td></tr>
 <tr data-t="기타공공기관" data-i="금융" data-r="경상권" data-s="4911" data-a="8738" data-y="5.3"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%96%91%EC%A7%84%ED%9D%A5%EA%B3%B5%EC%82%AC/">한국해양진흥공사</a></td><td>기타공공기관</td><td>금융</td><td>부산</td><td class="num">4,911</td><td class="num">8,738</td><td class="num">5.3년</td></tr>
 <tr data-t="기타공공기관" data-i="SOC·건설" data-r="수도권" data-s="4320" data-a="8684" data-y="4.6"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%B4%EC%99%B8%EC%9D%B8%ED%94%84%EB%9D%BC%EB%8F%84%EC%8B%9C%EA%B0%9C%EB%B0%9C%EC%A7%80%EC%9B%90%EA%B3%B5%EC%82%AC/">한국해외인프라도시개발지원공사</a></td><td>기타공공기관</td><td>SOC·건설</td><td>서울</td><td class="num">4,320</td><td class="num">8,684</td><td class="num">4.6년</td></tr>
-<tr data-t="기타공공기관" data-i="행정·고용" data-r="충청권" data-s="3471" data-a="6672" data-y="10"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%96%89%EC%A0%95%EC%97%B0%EA%B5%AC%EC%9B%90/">한국행정연구원</a></td><td>기타공공기관</td><td>행정·고용</td><td>세종</td><td class="num">3,471</td><td class="num">6,672</td><td class="num">10년</td></tr>
+<tr data-t="기타공공기관" data-i="행정·고용" data-r="수도권" data-s="3471" data-a="6672" data-y="10"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%96%89%EC%A0%95%EC%97%B0%EA%B5%AC%EC%9B%90/">한국행정연구원</a></td><td>기타공공기관</td><td>행정·고용</td><td>서울</td><td class="num">3,471</td><td class="num">6,672</td><td class="num">10년</td></tr>
 <tr data-t="기타공공기관" data-i="행정·고용" data-r="수도권" data-s="3816" data-a="7328" data-y="11.8"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%98%95%EC%82%AC%C2%B7%EB%B2%95%EB%AC%B4%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/">한국형사·법무정책연구원</a></td><td>기타공공기관</td><td>행정·고용</td><td>서울</td><td class="num">3,816</td><td class="num">7,328</td><td class="num">11.8년</td></tr>
 <tr data-t="준정부" data-i="환경·농림" data-r="수도권" data-s="3688" data-a="6572" data-y="12.6"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EA%B3%B5%EB%8B%A8/">한국환경공단</a></td><td>준정부기관</td><td>환경·농림</td><td>인천</td><td class="num">3,688</td><td class="num">6,572</td><td class="num">12.6년</td></tr>
 <tr data-t="기타공공기관" data-i="환경·농림" data-r="수도권" data-s="3809" data-a="6094" data-y="9.2"><td><a href="/orgs/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EB%B3%B4%EC%A0%84%EC%9B%90/">한국환경보전원</a></td><td>기타공공기관</td><td>환경·농림</td><td>서울</td><td class="num">3,809</td><td class="num">6,094</td><td class="num">9.2년</td></tr>

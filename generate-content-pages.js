@@ -27,7 +27,7 @@ const PUBLISHED = {
   'major-exam-subjects': '2026-11-15', 'placement-and-rotation': '2026-11-15',
   'regional-headquarters': '2026-11-15', 'hiring-process': '2026-11-15',
   'how-to-choose': '2026-11-15', 'salary-by-industry': '2026-11-15',
-  'kofpi-daejeon-relocation': '2026-12-01', 'relocation-2nd-overview': '2026-12-24',
+  'kofpi-daejeon-relocation': '2026-12-01', 'relocation-2nd-overview': '2026-12-24', 'relocation-2nd-daejeon': '2026-12-24', 'relocation-2nd-sejong': '2026-12-25',
 };
 const dot = d => d.replace(/-/g, '.');
 
@@ -93,6 +93,53 @@ const PAGE_CSS = `
     .doc-fig { margin: 18px 0 22px; }
     .doc-fig img { display: block; width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
     .doc-fig figcaption { font-size: 13px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
+    /* 지역별 이전 글 구성 요소: 핵심 수치 / 바로가기 / 기관 카드 / 강조 / 일정 / 확인 사항 */
+    .prose h2[id], .prose h3[id] { scroll-margin-top: 80px; }
+    .prose.region { word-break: keep-all; overflow-wrap: break-word; }
+    .orgs .pay .at { display: block; }
+    .prose.region h2 { font-size: 22px; margin: 48px 0 14px; padding-top: 32px; border-top: 1px solid #e5e7eb; }
+    .prose.region h3 { font-size: 18px; margin: 32px 0 6px; }
+    .prose.region h3 small { font-size: 14px; font-weight: 700; color: #047857; margin-left: 4px; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 18px; }
+    .facts div { background: #f0fdf4; border-radius: 12px; padding: 16px 14px; }
+    .facts dt { font-size: 13px; color: #4b5563; }
+    .facts dd { font-size: 20px; font-weight: 800; color: #065f46; line-height: 1.35; letter-spacing: -0.4px; margin: 2px 0; }
+    .facts .sub { font-size: 13px; font-weight: 400; color: #4b5563; letter-spacing: 0; }
+    .prose .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+    .prose .jump a { font-size: 14px; font-weight: 600; color: #374151; background: #f3f4f6; border-radius: 8px; padding: 7px 12px; text-decoration: none; }
+    .prose .jump a:hover { background: #e5e7eb; }
+    .prose .orgs { list-style: none; margin: 14px 0 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .prose .orgs li { margin: 0; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; line-height: 1.55; }
+    .orgs .nm { display: block; font-size: 16px; font-weight: 700; color: #111827; }
+    .prose .orgs a.nm { color: #047857; }
+    .orgs .role { display: block; font-size: 14px; color: #4b5563; }
+    .orgs .pay { display: block; font-size: 14px; color: #4b5563; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .orgs .pay b { color: #111827; }
+    .orgs .pay span { white-space: nowrap; margin-right: 10px; }
+    .prose .regions { align-items: start; }
+    .regions .nm em { font-style: normal; font-size: 14px; color: #047857; margin-left: 2px; }
+    .regions summary { font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; padding: 8px 0 2px; }
+    .prose .regions details p { font-size: 14px; line-height: 1.75; margin: 8px 0 0; }
+    .regions details b { display: block; color: #111827; }
+    .regions .more { display: inline-block; font-size: 14px; font-weight: 700; margin-top: 8px; }
+    .prose .callout { background: #fffbeb; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.75; }
+    .callout b { display: block; color: #92400e; }
+    .prose .steps { list-style: none; margin: 16px 0 20px; }
+    .prose .steps li { position: relative; margin: 0; padding: 0 0 20px 26px; line-height: 1.65; }
+    .steps li::before { content: ''; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: #047857; }
+    .steps li::after { content: ''; position: absolute; left: 5px; top: 23px; bottom: -3px; width: 2px; background: #d1fae5; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:last-child::after { display: none; }
+    .steps b { display: block; color: #111827; }
+    .prose .checks { list-style: none; margin: 14px 0 18px; }
+    .prose .checks li { margin: 0; padding: 16px 0; border-top: 1px solid #f3f4f6; line-height: 1.75; }
+    .prose .checks li:first-child { border-top: 0; padding-top: 0; }
+    .checks b { display: block; font-size: 17px; color: #111827; margin-bottom: 2px; }
+    @media (max-width: 640px) {
+      .facts { grid-template-columns: repeat(2, 1fr); } .facts dd { font-size: 18px; }
+      .prose .orgs { grid-template-columns: 1fr; }
+      .prose.region h2 { font-size: 20px; margin-top: 36px; padding-top: 28px; }
+    }
 `;
 
 function shell({ title, desc, pathname, active, crumbs, body, jsonld, extraCss, wide, footerNote, script, image }) {
@@ -174,9 +221,9 @@ ALL_POSTS.forEach(a => {
     <p class="meta">공지도 운영자 · 게시 <time datetime="${published}">${dot(published)}</time> · 데이터 갱신 <time datetime="${TODAY}">${dot(TODAY)}</time> · 읽는 데 약 ${minutes}분</p>
     ${a.image ? `<figure class="hero">
       <img src="${escHtml(a.image)}" alt="${escHtml(a.imageAlt || a.title)}">
-      ${a.imageCaption ? `<figcaption>${escHtml(a.imageCaption)}</figcaption>` : ''}
+      ${a.imageCaption ? `<figcaption>${escHtml(a.imageCaption)}${a.imageCredit ? ' ' + a.imageCredit : ''}</figcaption>` : ''}
     </figure>` : ''}
-    <div class="card prose">
+    <div class="card prose${a.layout ? ' ' + a.layout : ''}">
 ${a.body}
     </div>
   </article>
@@ -196,7 +243,7 @@ ${a.body}
     title: `${a.title} | 공지도`,
     desc: a.desc,
     pathname: href,
-    active: isNews ? null : 'guide',
+    active: isNews ? 'insight' : 'guide',
     crumbs: [isNews ? { name: '인사이트', href: '/insight/' } : { name: '취업 가이드', href: '/guide/' }, { name: a.title }],
     body,
     image: a.image,

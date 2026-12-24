@@ -46,6 +46,24 @@
                   white-space: nowrap; text-decoration: none; }
     .site-nav a:hover { background: #f3f4f6; color: #111827; }
     .site-nav a.on { color: #047857; background: #ecfdf5; }
+    .site-nav .pc, .site-nav .sep { display: none; }
+    @media (min-width: 769px) {
+      /* 메인 화면 메뉴바와 같은 폭·간격. 100vw = 스크롤바가 있어도 메뉴 위치가 밀리지 않게 */
+      .site-header { overflow: hidden; }
+      .site-header-inner { width: 100vw; max-width: none; height: 60px; padding: 0 24px; gap: 4px; }
+      .site-header .logo { font-size: 17px; font-weight: 800; line-height: normal; }
+      .site-nav { align-items: center; overflow: visible; }
+      .site-nav a { color: #6b7280; line-height: normal; }
+      .site-nav a.pc { display: block; padding: 8px 14px; }
+      .site-nav a.m { display: none; }
+      .site-nav .sep { display: block; width: 1px; height: 18px; background: #e5e7eb; margin: 0 8px; flex-shrink: 0; }
+      .site-nav a:hover { color: #1f2937; }
+      .site-nav a.on { color: #03c75a; background: #f0fdf4; }
+    }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .site-nav a:not(.pc) { padding: 8px; font-size: 13px; }
+      .site-nav .sep { margin: 0 4px; }
+    }
     @media (max-width: 640px) {
       .site-header { position: static; }
       .site-header-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
@@ -114,6 +132,53 @@
     .doc-fig { margin: 18px 0 22px; }
     .doc-fig img { display: block; width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
     .doc-fig figcaption { font-size: 13px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
+    /* 지역별 이전 글 구성 요소: 핵심 수치 / 바로가기 / 기관 카드 / 강조 / 일정 / 확인 사항 */
+    .prose h2[id], .prose h3[id] { scroll-margin-top: 80px; }
+    .prose.region { word-break: keep-all; overflow-wrap: break-word; }
+    .orgs .pay .at { display: block; }
+    .prose.region h2 { font-size: 22px; margin: 48px 0 14px; padding-top: 32px; border-top: 1px solid #e5e7eb; }
+    .prose.region h3 { font-size: 18px; margin: 32px 0 6px; }
+    .prose.region h3 small { font-size: 14px; font-weight: 700; color: #047857; margin-left: 4px; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 18px; }
+    .facts div { background: #f0fdf4; border-radius: 12px; padding: 16px 14px; }
+    .facts dt { font-size: 13px; color: #4b5563; }
+    .facts dd { font-size: 20px; font-weight: 800; color: #065f46; line-height: 1.35; letter-spacing: -0.4px; margin: 2px 0; }
+    .facts .sub { font-size: 13px; font-weight: 400; color: #4b5563; letter-spacing: 0; }
+    .prose .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+    .prose .jump a { font-size: 14px; font-weight: 600; color: #374151; background: #f3f4f6; border-radius: 8px; padding: 7px 12px; text-decoration: none; }
+    .prose .jump a:hover { background: #e5e7eb; }
+    .prose .orgs { list-style: none; margin: 14px 0 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .prose .orgs li { margin: 0; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; line-height: 1.55; }
+    .orgs .nm { display: block; font-size: 16px; font-weight: 700; color: #111827; }
+    .prose .orgs a.nm { color: #047857; }
+    .orgs .role { display: block; font-size: 14px; color: #4b5563; }
+    .orgs .pay { display: block; font-size: 14px; color: #4b5563; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .orgs .pay b { color: #111827; }
+    .orgs .pay span { white-space: nowrap; margin-right: 10px; }
+    .prose .regions { align-items: start; }
+    .regions .nm em { font-style: normal; font-size: 14px; color: #047857; margin-left: 2px; }
+    .regions summary { font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; padding: 8px 0 2px; }
+    .prose .regions details p { font-size: 14px; line-height: 1.75; margin: 8px 0 0; }
+    .regions details b { display: block; color: #111827; }
+    .regions .more { display: inline-block; font-size: 14px; font-weight: 700; margin-top: 8px; }
+    .prose .callout { background: #fffbeb; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.75; }
+    .callout b { display: block; color: #92400e; }
+    .prose .steps { list-style: none; margin: 16px 0 20px; }
+    .prose .steps li { position: relative; margin: 0; padding: 0 0 20px 26px; line-height: 1.65; }
+    .steps li::before { content: ''; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: #047857; }
+    .steps li::after { content: ''; position: absolute; left: 5px; top: 23px; bottom: -3px; width: 2px; background: #d1fae5; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:last-child::after { display: none; }
+    .steps b { display: block; color: #111827; }
+    .prose .checks { list-style: none; margin: 14px 0 18px; }
+    .prose .checks li { margin: 0; padding: 16px 0; border-top: 1px solid #f3f4f6; line-height: 1.75; }
+    .prose .checks li:first-child { border-top: 0; padding-top: 0; }
+    .checks b { display: block; font-size: 17px; color: #111827; margin-bottom: 2px; }
+    @media (max-width: 640px) {
+      .facts { grid-template-columns: repeat(2, 1fr); } .facts dd { font-size: 18px; }
+      .prose .orgs { grid-template-columns: 1fr; }
+      .prose.region h2 { font-size: 20px; margin-top: 36px; padding-top: 28px; }
+    }
 </style>
 </head>
 <body>
@@ -121,7 +186,11 @@
   <div class="site-header-inner">
     <a class="logo" href="/">공<span>지도</span></a>
     <nav class="site-nav" aria-label="사이트 메뉴">
-      <a href="/">지도</a>
+      <a href="/" class="m">지도</a>
+      <a href="/" class="pc">공기업</a>
+      <a href="/gov/" class="pc">정부기관</a>
+      <a href="/insight/" class="pc">인사이트</a>
+      <span class="sep" aria-hidden="true"></span>
       <a href="/orgs/">기관 목록</a>
       <a href="/salary/">연봉 순위</a>
       <a href="/eval/">경영평가</a>
@@ -150,12 +219,12 @@
 <div class="tbl-wrap"><table>
 <thead><tr><th>시·도</th><th>본사 수</th><th>비율</th><th>초봉 중앙값</th></tr></thead>
 <tbody>
-<tr><td>서울</td><td>138개</td><td>40%</td><td>3,778만원</td></tr>
-<tr><td>경기</td><td>25개</td><td>7%</td><td>3,788만원</td></tr>
-<tr><td>세종</td><td>24개</td><td>7%</td><td>4,064만원</td></tr>
+<tr><td>서울</td><td>139개</td><td>40%</td><td>3,776만원</td></tr>
+<tr><td>경기</td><td>27개</td><td>8%</td><td>3,743만원</td></tr>
+<tr><td>세종</td><td>23개</td><td>7%</td><td>4,082만원</td></tr>
 <tr><td>부산</td><td>20개</td><td>6%</td><td>4,215만원</td></tr>
-<tr><td>충북</td><td>20개</td><td>6%</td><td>4,049만원</td></tr>
 <tr><td>대전</td><td>18개</td><td>5%</td><td>4,201만원</td></tr>
+<tr><td>충북</td><td>18개</td><td>5%</td><td>4,160만원</td></tr>
 <tr><td>전남</td><td>17개</td><td>5%</td><td>3,965만원</td></tr>
 <tr><td>대구</td><td>14개</td><td>4%</td><td>4,530만원</td></tr>
 <tr><td>전북</td><td>11개</td><td>3%</td><td>3,727만원</td></tr>
@@ -168,26 +237,26 @@
 <tr><td>제주</td><td>3개</td><td>1%</td><td>3,720만원</td></tr>
 <tr><td>광주</td><td>3개</td><td>1%</td><td>4,288만원</td></tr>
 </tbody></table></div>
-<p>서울에 본사를 둔 기관은 138개로 전체의 40%이고, 경기·인천을 합한 수도권은 169개(49%)입니다. 다만 서울에 남아 있는 기관은 재단·협회·연구기관 등 규모가 작은 기타공공기관의 비중이 높습니다. 서울 소재 기관의 초봉 중앙값이 3,778만원으로 전체 중앙값(3,971만원)보다 낮게 나오는 것도 이 때문입니다. 본사 위치와 처우는 별개의 문제라는 점을 보여 줍니다.</p>
+<p>서울에 본사를 둔 기관은 139개로 전체의 40%이고, 경기·인천을 합한 수도권은 172개(50%)입니다. 다만 서울에 남아 있는 기관은 재단·협회·연구기관 등 규모가 작은 기타공공기관의 비중이 높습니다. 서울 소재 기관의 초봉 중앙값이 3,776만원으로 전체 중앙값(3,971만원)보다 낮게 나오는 것도 이 때문입니다. 본사 위치와 처우는 별개의 문제라는 점을 보여 줍니다.</p>
 
 <h2>서울 밖에서 본사가 많은 도시</h2>
 <div class="tbl-wrap"><table class="tbl-wide">
 <thead><tr><th>도시</th><th>본사 수</th><th>대표 기관</th></tr></thead>
 <tbody>
-<tr><td>세종</td><td>24개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EC%97%B0%EA%B5%AC%EC%9B%90/">한국교통연구원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%81%EC%97%85%EB%8A%A5%EB%A0%A5%EC%97%B0%EA%B5%AC%EC%9B%90/">한국직업능력연구원</a>, <a href="/orgs/%EA%B5%AD%ED%86%A0%EC%97%B0%EA%B5%AC%EC%9B%90/">국토연구원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%9C%EB%B0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/">한국개발연구원</a></td></tr>
+<tr><td>세종</td><td>23개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EC%97%B0%EA%B5%AC%EC%9B%90/">한국교통연구원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%81%EC%97%85%EB%8A%A5%EB%A0%A5%EC%97%B0%EA%B5%AC%EC%9B%90/">한국직업능력연구원</a>, <a href="/orgs/%EA%B5%AD%ED%86%A0%EC%97%B0%EA%B5%AC%EC%9B%90/">국토연구원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%9C%EB%B0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/">한국개발연구원</a></td></tr>
 <tr><td>부산</td><td>20개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EB%82%A8%EB%B6%80%EB%B0%9C%EC%A0%84/">한국남부발전</a>, <a href="/orgs/%EA%B0%80%EB%8D%95%EB%8F%84%EC%8B%A0%EA%B3%B5%ED%95%AD%EA%B1%B4%EC%84%A4%EA%B3%B5%EB%8B%A8/">가덕도신공항건설공단</a>, <a href="/orgs/%EA%B8%B0%EC%88%A0%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/">기술보증기금</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A3%BC%ED%83%9D%EA%B8%88%EC%9C%B5%EA%B3%B5%EC%82%AC/">한국주택금융공사</a></td></tr>
 <tr><td>대전</td><td>18개</td><td><a href="/orgs/%EA%B5%AD%EB%B0%A9%EA%B3%BC%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C/">국방과학연구소</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%95%88%EC%A0%84%EA%B8%B0%EC%88%A0%EC%9B%90/">한국원자력안전기술원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%97%B0%EA%B5%AC%EC%9E%AC%EB%8B%A8/">한국연구재단</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A1%B0%ED%8F%90%EA%B3%B5%EC%82%AC/">한국조폐공사</a></td></tr>
 <tr><td>대구</td><td>14개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%80%EC%8A%A4%EA%B3%B5%EC%82%AC/">한국가스공사</a>, <a href="/orgs/%EC%8B%A0%EC%9A%A9%EB%B3%B4%EC%A6%9D%EA%B8%B0%EA%B8%88/">신용보증기금</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EA%B8%B0%ED%9A%8D%ED%8F%89%EA%B0%80%EC%9B%90/">한국산업기술기획평가원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B6%80%EB%8F%99%EC%82%B0%EC%9B%90/">한국부동산원</a></td></tr>
 <tr><td>나주</td><td>13개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%EA%B1%B0%EB%9E%98%EC%86%8C/">한국전력거래소</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%EA%B3%B5%EC%82%AC/">한국전력공사</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%86%8D%EC%B4%8C%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/">한국농촌경제연구원</a>, <a href="/orgs/%ED%95%9C%EC%A0%84KPS/">한전KPS</a></td></tr>
-<tr><td>청주</td><td>11개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EA%B5%90%EC%9C%A1%EC%9B%90/">한국고용노동교육원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%BC%EA%B8%B0%EC%88%A0%EC%9D%B8%EC%A6%9D%EC%9B%90/">한국물기술인증원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">한국보건산업진흥원</a>, <a href="/orgs/%EC%B6%A9%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/">충북대학교병원</a></td></tr>
-<tr><td>성남</td><td>9개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EC%97%AD%EB%82%9C%EB%B0%A9%EA%B3%B5%EC%82%AC/">한국지역난방공사</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%99%EC%A4%91%EC%95%99%EC%97%B0%EA%B5%AC%EC%9B%90/">한국학중앙연구원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%EC%A0%9C%ED%98%91%EB%A0%A5%EB%8B%A8/">한국국제협력단</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%94%94%EC%9E%90%EC%9D%B8%EC%A7%84%ED%9D%A5%EC%9B%90/">한국디자인진흥원</a></td></tr>
+<tr><td>성남</td><td>10개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A7%80%EC%97%AD%EB%82%9C%EB%B0%A9%EA%B3%B5%EC%82%AC/">한국지역난방공사</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%95%99%EC%A4%91%EC%95%99%EC%97%B0%EA%B5%AC%EC%9B%90/">한국학중앙연구원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%EC%A0%9C%ED%98%91%EB%A0%A5%EB%8B%A8/">한국국제협력단</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%94%94%EC%9E%90%EC%9D%B8%EC%A7%84%ED%9D%A5%EC%9B%90/">한국디자인진흥원</a></td></tr>
+<tr><td>청주</td><td>10개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EA%B5%90%EC%9C%A1%EC%9B%90/">한국고용노동교육원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%AC%BC%EA%B8%B0%EC%88%A0%EC%9D%B8%EC%A6%9D%EC%9B%90/">한국물기술인증원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">한국보건산업진흥원</a>, <a href="/orgs/%EC%B6%A9%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/">충북대학교병원</a></td></tr>
 <tr><td>울산</td><td>8개</td><td><a href="/orgs/%EC%97%90%EB%84%88%EC%A7%80%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90/">에너지경제연구원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%99%EC%84%9C%EB%B0%9C%EC%A0%84/">한국동서발전</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%84%9D%EC%9C%A0%EA%B3%B5%EC%82%AC/">한국석유공사</a>, <a href="/orgs/%EC%9A%B8%EC%82%B0%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC/">울산항만공사</a></td></tr>
 <tr><td>진주</td><td>8개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%8B%9C%ED%97%98%EC%9B%90/">한국산업기술시험원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%82%A8%EB%8F%99%EB%B0%9C%EC%A0%84/">한국남동발전</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%84%B8%EB%9D%BC%EB%AF%B9%EA%B8%B0%EC%88%A0%EC%9B%90/">한국세라믹기술원</a>, <a href="/orgs/%EA%B5%AD%EB%B0%A9%EA%B8%B0%EC%88%A0%ED%92%88%EC%A7%88%EC%9B%90/">국방기술품질원</a></td></tr>
 <tr><td>전주</td><td>8개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%AD%ED%86%A0%EC%A0%95%EB%B3%B4%EA%B3%B5%EC%82%AC/">한국국토정보공사</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%ED%83%84%EC%86%8C%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90/">한국탄소산업진흥원</a>, <a href="/orgs/%EC%A0%84%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90/">전북대학교병원</a>, <a href="/orgs/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EA%B3%B5%EB%8B%A8/">국민연금공단</a></td></tr>
 <tr><td>원주</td><td>7개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B4%91%ED%95%B4%EA%B4%91%EC%97%85%EA%B3%B5%EB%8B%A8/">한국광해광업공단</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B4%80%EA%B4%91%EA%B3%B5%EC%82%AC/">한국관광공사</a>, <a href="/orgs/%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EC%8B%AC%EC%82%AC%ED%8F%89%EA%B0%80%EC%9B%90/">건강보험심사평가원</a>, <a href="/orgs/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8/">국민건강보험공단</a></td></tr>
 <tr><td>인천</td><td>6개</td><td><a href="/orgs/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%EA%B3%B5%EC%82%AC/">인천국제공항공사</a>, <a href="/orgs/%EC%9D%B8%EC%B2%9C%ED%95%AD%EB%A7%8C%EA%B3%B5%EC%82%AC/">인천항만공사</a>, <a href="/orgs/%EC%88%98%EB%8F%84%EA%B6%8C%EB%A7%A4%EB%A6%BD%EC%A7%80%EA%B4%80%EB%A6%AC%EA%B3%B5%EC%82%AC/">수도권매립지관리공사</a>, <a href="/orgs/%ED%95%99%EA%B5%90%EB%B2%95%EC%9D%B8%ED%95%9C%EA%B5%AD%ED%8F%B4%EB%A6%AC%ED%85%8D/">학교법인한국폴리텍</a></td></tr>
-<tr><td>진천</td><td>5개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95%ED%8F%89%EA%B0%80%EC%9B%90/">한국교육과정평가원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%EC%9C%A1%EA%B0%9C%EB%B0%9C%EC%9B%90/">한국교육개발원</a>, <a href="/orgs/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC%EC%9B%90/">정보통신정책연구원</a>, <a href="/orgs/%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EC%9B%90/">국토교통과학기술진흥원</a></td></tr>
 <tr><td>김천</td><td>4개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EC%A0%84%EB%A0%A5%EA%B8%B0%EC%88%A0/">한국전력기술</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B3%B5%EC%82%AC/">한국도로공사</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EC%95%88%EC%A0%84%EA%B3%B5%EB%8B%A8/">한국교통안전공단</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B3%B5%EC%82%AC%EC%84%9C%EB%B9%84%EC%8A%A4(%EC%A3%BC)/">한국도로공사서비스(주)</a></td></tr>
+<tr><td>음성</td><td>4개</td><td><a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EA%B8%B0%ED%9A%8D%ED%8F%89%EA%B0%80%EC%9B%90/">한국과학기술기획평가원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B0%80%EC%8A%A4%EC%95%88%EC%A0%84%EA%B3%B5%EC%82%AC/">한국가스안전공사</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%9A%A9%EC%A0%95%EB%B3%B4%EC%9B%90/">한국고용정보원</a>, <a href="/orgs/%ED%95%9C%EA%B5%AD%EC%86%8C%EB%B9%84%EC%9E%90%EC%9B%90/">한국소비자원</a></td></tr>
 </tbody></table></div>
 <p>표에 나오는 도시 대부분은 정부세종청사가 있는 세종, 대덕연구단지가 있는 대전, 그리고 혁신도시가 조성된 곳입니다. 같은 도시에 여러 기관이 모여 있으면, 한 지역에 정착한 채로 이직이나 배우자의 취업을 고려하기에 유리합니다.</p>
 

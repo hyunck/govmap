@@ -1,5 +1,23 @@
 [
   {
+    "slug": "relocation-2nd-sejong",
+    "title": "2차 공공기관 이전 세종편 — 한국은행·예금보험공사·한국언론진흥재단 등 27개 기관",
+    "desc": "가장 많은 27개 기관이 세종으로 옮깁니다. 분야별 기관과 이전 인원, 아직 정해지지 않은 한국은행 이전 시기, 지원자가 확인할 점을 정리했습니다.",
+    "tag": "2차 지방이전",
+    "image": "/insight/images/sejong-complex-center.jpg",
+    "imageAlt": "정부세종청사 중앙동 전경",
+    "published": "2026-12-25"
+  },
+  {
+    "slug": "relocation-2nd-daejeon",
+    "title": "2차 공공기관 이전 대전편 — KIST·한국벤처투자·코레일유통 등 19개 기관",
+    "desc": "대전으로 옮기는 19개 기관을 분야별로 정리하고, 임시청사와 최종 입지 계획, 지원자가 확인할 점을 살펴봅니다.",
+    "tag": "2차 지방이전",
+    "image": "/insight/images/daejeon-complex.jpg",
+    "imageAlt": "정부대전청사 전경",
+    "published": "2026-12-24"
+  },
+  {
     "slug": "relocation-2nd-overview",
     "title": "제2차 공공기관 지방이전 계획 발표 — 174개 기관, 어디로 언제 옮기나",
     "desc": "한국은행·한국공항공사·한국마사회 등 174개 기관이 13개 시·도로 옮깁니다. 지역별 배치와 잔류 기관, 일정, 지원자가 확인할 점을 정리했습니다.",

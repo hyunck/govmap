@@ -145,8 +145,13 @@ function buildStats(ORGS) {
 }
 
 // ── 공통 CSS ─────────────────────────────────────────────────
+// 데스크탑은 메인 화면(index.html .nav-bar)과 같은 메뉴를 같은 위치에 보여 준다. 한쪽을 바꾸면 다른 쪽도 바꿀 것.
+// only: 'pc'는 데스크탑 전용, 'm'은 모바일 전용
 const NAV_ITEMS = [
-  { key: 'map',    label: '지도',        href: '/' },
+  { key: 'map',     label: '지도',       href: '/', only: 'm' },
+  { key: 'company', label: '공기업',     href: '/', only: 'pc' },
+  { key: 'gov',     label: '정부기관',   href: '/gov/', only: 'pc' },
+  { key: 'insight', label: '인사이트',   href: '/insight/', only: 'pc', sepAfter: true },
   { key: 'orgs',   label: '기관 목록',   href: '/orgs/' },
   { key: 'salary', label: '연봉 순위',   href: '/salary/' },
   { key: 'eval',   label: '경영평가',    href: '/eval/' },
@@ -169,6 +174,24 @@ const LAYOUT_CSS = `
                   white-space: nowrap; text-decoration: none; }
     .site-nav a:hover { background: #f3f4f6; color: #111827; }
     .site-nav a.on { color: #047857; background: #ecfdf5; }
+    .site-nav .pc, .site-nav .sep { display: none; }
+    @media (min-width: 769px) {
+      /* 메인 화면 메뉴바와 같은 폭·간격. 100vw = 스크롤바가 있어도 메뉴 위치가 밀리지 않게 */
+      .site-header { overflow: hidden; }
+      .site-header-inner { width: 100vw; max-width: none; height: 60px; padding: 0 24px; gap: 4px; }
+      .site-header .logo { font-size: 17px; font-weight: 800; line-height: normal; }
+      .site-nav { align-items: center; overflow: visible; }
+      .site-nav a { color: #6b7280; line-height: normal; }
+      .site-nav a.pc { display: block; padding: 8px 14px; }
+      .site-nav a.m { display: none; }
+      .site-nav .sep { display: block; width: 1px; height: 18px; background: #e5e7eb; margin: 0 8px; flex-shrink: 0; }
+      .site-nav a:hover { color: #1f2937; }
+      .site-nav a.on { color: #03c75a; background: #f0fdf4; }
+    }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .site-nav a:not(.pc) { padding: 8px; font-size: 13px; }
+      .site-nav .sep { margin: 0 4px; }
+    }
     @media (max-width: 640px) {
       .site-header { position: static; }
       .site-header-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
@@ -188,7 +211,11 @@ function siteHeader(active) {
   <div class="site-header-inner">
     <a class="logo" href="/">공<span>지도</span></a>
     <nav class="site-nav" aria-label="사이트 메뉴">
-      ${NAV_ITEMS.map(n => `<a href="${n.href}"${n.key === active ? ' class="on" aria-current="page"' : ''}>${n.label}</a>`).join('\n      ')}
+      ${NAV_ITEMS.map(n => {
+        const on = n.key === active || (n.key === 'map' && active === 'gov');
+        const cls = [n.only, on && 'on'].filter(Boolean).join(' ');
+        return `<a href="${n.href}"${cls ? ` class="${cls}"` : ''}${on ? ' aria-current="page"' : ''}>${n.label}</a>${n.sepAfter ? '\n      <span class="sep" aria-hidden="true"></span>' : ''}`;
+      }).join('\n      ')}
     </nav>
   </div>
 </header>`;

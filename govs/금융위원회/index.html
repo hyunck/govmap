@@ -140,6 +140,24 @@
                   white-space: nowrap; text-decoration: none; }
     .site-nav a:hover { background: #f3f4f6; color: #111827; }
     .site-nav a.on { color: #047857; background: #ecfdf5; }
+    .site-nav .pc, .site-nav .sep { display: none; }
+    @media (min-width: 769px) {
+      /* 메인 화면 메뉴바와 같은 폭·간격. 100vw = 스크롤바가 있어도 메뉴 위치가 밀리지 않게 */
+      .site-header { overflow: hidden; }
+      .site-header-inner { width: 100vw; max-width: none; height: 60px; padding: 0 24px; gap: 4px; }
+      .site-header .logo { font-size: 17px; font-weight: 800; line-height: normal; }
+      .site-nav { align-items: center; overflow: visible; }
+      .site-nav a { color: #6b7280; line-height: normal; }
+      .site-nav a.pc { display: block; padding: 8px 14px; }
+      .site-nav a.m { display: none; }
+      .site-nav .sep { display: block; width: 1px; height: 18px; background: #e5e7eb; margin: 0 8px; flex-shrink: 0; }
+      .site-nav a:hover { color: #1f2937; }
+      .site-nav a.on { color: #03c75a; background: #f0fdf4; }
+    }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .site-nav a:not(.pc) { padding: 8px; font-size: 13px; }
+      .site-nav .sep { margin: 0 4px; }
+    }
     @media (max-width: 640px) {
       .site-header { position: static; }
       .site-header-inner { flex-wrap: wrap; gap: 0; padding: 0 12px; }
@@ -161,7 +179,11 @@
   <div class="site-header-inner">
     <a class="logo" href="/">공<span>지도</span></a>
     <nav class="site-nav" aria-label="사이트 메뉴">
-      <a href="/" class="on" aria-current="page">지도</a>
+      <a href="/" class="m on" aria-current="page">지도</a>
+      <a href="/" class="pc">공기업</a>
+      <a href="/gov/" class="pc on" aria-current="page">정부기관</a>
+      <a href="/insight/" class="pc">인사이트</a>
+      <span class="sep" aria-hidden="true"></span>
       <a href="/orgs/">기관 목록</a>
       <a href="/salary/">연봉 순위</a>
       <a href="/eval/">경영평가</a>
@@ -298,25 +320,25 @@
   <!-- 관련 정부기관 -->
   <div class="card">
     <div class="card-title">관련 정부기관</div>
-    <div class="related-grid"><a href="https://govmap.kr/govs/%EC%9B%90%EC%9E%90%EB%A0%A5%EC%95%88%EC%A0%84%EC%9C%84%EC%9B%90%ED%9A%8C/" class="rel-card">
-       <span class="rel-badge">위원회</span>
-       <span class="rel-name">원자력안전위원회</span>
-       <span class="rel-cat">환경</span>
-     </a><a href="https://govmap.kr/govs/%EC%9E%AC%EC%A0%95%EA%B2%BD%EC%A0%9C%EB%B6%80/" class="rel-card">
+    <div class="related-grid"><a href="https://govmap.kr/govs/%EC%9E%AC%EC%A0%95%EA%B2%BD%EC%A0%9C%EB%B6%80/" class="rel-card">
        <span class="rel-badge">부</span>
        <span class="rel-name">재정경제부</span>
        <span class="rel-cat">경제·재정</span>
-     </a><a href="https://govmap.kr/govs/%EA%B5%AD%EB%AF%BC%EA%B6%8C%EC%9D%B5%EC%9C%84%EC%9B%90%ED%9A%8C/" class="rel-card">
-       <span class="rel-badge">위원회</span>
-       <span class="rel-name">국민권익위원회</span>
-       <span class="rel-cat">행정·자치</span>
-     </a><a href="https://govmap.kr/govs/%EB%B0%A9%EC%86%A1%EB%AF%B8%EB%94%94%EC%96%B4%ED%86%B5%EC%8B%A0%EC%9C%84%EC%9B%90%ED%9A%8C/" class="rel-card">
-       <span class="rel-badge">위원회</span>
-       <span class="rel-name">방송미디어통신위원회</span>
-       <span class="rel-cat">교육·문화</span>
+     </a><a href="https://govmap.kr/govs/%EA%B5%AD%EC%84%B8%EC%B2%AD/" class="rel-card">
+       <span class="rel-badge">청</span>
+       <span class="rel-name">국세청</span>
+       <span class="rel-cat">경제·재정</span>
      </a><a href="https://govmap.kr/govs/%EA%B4%80%EC%84%B8%EC%B2%AD/" class="rel-card">
        <span class="rel-badge">청</span>
        <span class="rel-name">관세청</span>
+       <span class="rel-cat">경제·재정</span>
+     </a><a href="https://govmap.kr/govs/%EC%A1%B0%EB%8B%AC%EC%B2%AD/" class="rel-card">
+       <span class="rel-badge">청</span>
+       <span class="rel-name">조달청</span>
+       <span class="rel-cat">경제·재정</span>
+     </a><a href="https://govmap.kr/govs/%EA%B8%B0%ED%9A%8D%EC%98%88%EC%82%B0%EC%B2%98/" class="rel-card">
+       <span class="rel-badge">처</span>
+       <span class="rel-name">기획예산처</span>
        <span class="rel-cat">경제·재정</span>
      </a><a href="https://govmap.kr/govs/%EA%B3%B5%EC%A0%95%EA%B1%B0%EB%9E%98%EC%9C%84%EC%9B%90%ED%9A%8C/" class="rel-card">
        <span class="rel-badge">위원회</span>
