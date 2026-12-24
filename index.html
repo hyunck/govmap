@@ -1537,6 +1537,8 @@
         }
         .insight-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
         .insight-card-icon { font-size: 28px; margin-bottom: 10px; }
+        .insight-photo-credit { font-size: 11px; color: #9ca3af; margin-top: 14px; line-height: 1.6; }
+        .insight-photo-credit a { color: inherit; }
         .insight-card-tag { align-self: flex-start; font-size: 11px; font-weight: 700; color: #047857; background: #ecfdf5; padding: 3px 9px; border-radius: 20px; margin-bottom: 10px; }
         .insight-card-title { font-size: 15px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
         .insight-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
@@ -2696,7 +2698,6 @@
                 <div class="insight-topbar-inner">
                     <button class="insight-tab active" data-insight-tab="orgs">기관 상세 정보</button>
                     <button class="insight-tab" data-insight-tab="disclosure">공시 정보</button>
-                    <button class="insight-tab" data-insight-tab="news">기관 소식</button>
                     <button class="insight-tab" data-insight-tab="blog">취업 가이드</button>
                     <input type="text" class="insight-search" id="insightOrgSearch" placeholder="기관명을 검색해보세요">
                 </div>
@@ -2711,9 +2712,20 @@
                     </div>
                     <div class="insight-panel" id="insightPanelDisclosure">
                         <div class="insight-card-grid">
+                            <!-- INSIGHT-CARDS:START -->
+                            <a class="insight-card" href="/insight/kofpi-daejeon-relocation/">
+                                <div class="insight-card-img-wrap">
+                                    <img src="/insight/images/thumbs/kofpi-daejeon-400.jpg" srcset="/insight/images/thumbs/kofpi-daejeon-200.jpg 1x, /insight/images/thumbs/kofpi-daejeon-250.jpg 1.25x, /insight/images/thumbs/kofpi-daejeon-300.jpg 1.5x, /insight/images/thumbs/kofpi-daejeon-400.jpg 2x, /insight/images/kofpi-daejeon.webp 3x" alt="대전 유성구 계산동 임업기술실용화센터 전경" loading="lazy">
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
+                                <div class="insight-card-title">한국임업진흥원, 본사 대전 완전 이전 — 2028년에서 2026년 말로 앞당겨</div>
+                                <div class="insight-card-desc">서울 본사 잔여 인력 137명이 2026년 말까지 대전 유성구로 옮깁니다. 이전 경과와 일정, 지원자가 확인해야 할 근무지·채용 변화를 정리했습니다.</div>
+                                <div class="insight-card-date" data-published="2026-12-01">2026.12.01</div>
+                            </a>
+<!-- INSIGHT-CARDS:END -->
                             <a class="insight-card" href="/eval/">
                                 <div class="insight-card-img-wrap">
-                                    <img src="/insight/images/재정경제부.jpg" alt="2025년도 경영평가 결과">
+                                    <img src="/insight/images/thumbs/eval-mofe-400.jpg" srcset="/insight/images/thumbs/eval-mofe-200.jpg 1x, /insight/images/thumbs/eval-mofe-250.jpg 1.25x, /insight/images/thumbs/eval-mofe-300.jpg 1.5x, /insight/images/thumbs/eval-mofe-400.jpg 2x, /insight/images/재정경제부.jpg 3x" alt="2025년도 경영평가 결과">
                                     <div class="insight-card-img-overlay"></div>
                                 </div>
                                 <div class="insight-card-title">2025년도 경영평가 결과 발표</div>
@@ -2721,30 +2733,25 @@
                                 <div class="insight-card-date" data-published="2026-06-19">2026.06.19</div>
                             </a>
                             <!-- DATA-CARDS:START -->
-                            <a class="insight-card insight-card--compact" href="/salary/">
-                                <div class="insight-card-icon">💰</div>
+                            <a class="insight-card" href="/salary/">
+                                <div class="insight-card-img-wrap">
+                                    <img src="/insight/images/thumbs/salary-khnp-400.jpg" srcset="/insight/images/thumbs/salary-khnp-200.jpg 1x, /insight/images/thumbs/salary-khnp-250.jpg 1.25x, /insight/images/thumbs/salary-khnp-300.jpg 1.5x, /insight/images/thumbs/salary-khnp-400.jpg 2x, /insight/images/salary-khnp.jpg 3x" alt="경주 한국수력원자력 본사 전경" loading="lazy">
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
                                 <div class="insight-card-title">공공기관 연봉 순위·분석</div>
                                 <div class="insight-card-desc">344개 기관 초봉·평균연봉 순위와 유형·산업군·지역별 중앙값 비교</div>
                             </a>
-                            <a class="insight-card insight-card--compact" href="/orgs/">
-                                <div class="insight-card-icon">📋</div>
+                            <a class="insight-card" href="/orgs/">
+                                <div class="insight-card-img-wrap">
+                                    <img src="/insight/images/thumbs/orgs-sejong-400.jpg" srcset="/insight/images/thumbs/orgs-sejong-200.jpg 1x, /insight/images/thumbs/orgs-sejong-250.jpg 1.25x, /insight/images/thumbs/orgs-sejong-300.jpg 1.5x, /insight/images/thumbs/orgs-sejong-400.jpg 2x, /insight/images/orgs-sejong.jpg 3x" alt="정부세종청사 정문" loading="lazy">
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
                                 <div class="insight-card-title">전국 공공기관 목록</div>
                                 <div class="insight-card-desc">344개 기관을 한 표에서 검색·필터·정렬. 기관별 상세페이지로 이동</div>
                             </a>
 <!-- DATA-CARDS:END -->
                         </div>
-                    </div>
-                    <div class="insight-panel" id="insightPanelNews">
-                        <div class="insight-card-grid" id="insightNewsGrid">
-                            <!-- INSIGHT-CARDS:START -->
-                            <a class="insight-card" href="/insight/kofpi-daejeon-relocation/">
-                                <div class="insight-card-tag">기관 이전</div>
-                                <div class="insight-card-title">한국임업진흥원, 본사 대전 완전 이전 — 2028년에서 2026년 말로 앞당겨</div>
-                                <div class="insight-card-desc">서울 본사 잔여 인력 137명이 2026년 말까지 대전 유성구로 옮깁니다. 이전 경과와 일정, 지원자가 확인해야 할 근무지·채용 변화를 정리했습니다.</div>
-                                <div class="insight-card-date" data-published="2026-12-01">2026.12.01</div>
-                            </a>
-<!-- INSIGHT-CARDS:END -->
-                        </div>
+                        <p class="insight-photo-credit">사진 출처: 한국수력원자력 본사 — Roadgo, 정부세종청사 — *Youngjin (위키미디어 공용, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 3.0</a>)</p>
                     </div>
                     <div class="insight-panel" id="insightPanelBlog">
                         <div class="insight-card-grid" id="insightBlogGrid">
@@ -2829,6 +2836,30 @@
     </div>
 
     <!-- ⭐ 카카오 SDK + services 라이브러리 (Geocoder 사용) -->
+    <script>
+        // 인사이트 서브탭 유지: 새로고침해도 보던 탭(기관 상세 정보/공시 정보/취업 가이드)이 그대로 보이게 한다.
+        // 지도 스크립트와 무관하게 동작하도록 별도 블록. 새 창·새 방문은 기본 탭으로 시작(sessionStorage).
+        (function () {
+            const KEY = 'insightSubTab';
+            const tabs = document.querySelectorAll('.insight-tab');
+            function show(tab) {
+                const name = tab.dataset.insightTab;
+                tabs.forEach(t => t.classList.toggle('active', t === tab));
+                const panelId = 'insightPanel' + name.charAt(0).toUpperCase() + name.slice(1);
+                document.querySelectorAll('.insight-panel').forEach(p => p.classList.toggle('active', p.id === panelId));
+                const search = document.getElementById('insightOrgSearch');
+                if (search) search.style.display = name === 'orgs' ? '' : 'none';
+            }
+            tabs.forEach(tab => tab.addEventListener('click', () => {
+                try { sessionStorage.setItem(KEY, tab.dataset.insightTab); } catch (e) {}
+            }));
+            let saved = null;
+            try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+            const target = [...tabs].find(t => t.dataset.insightTab === saved);
+            if (target) show(target);
+        })();
+    </script>
+
     <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=249a95c861f3b32c4cfec56a85bf244f&libraries=clusterer,services&autoload=false"></script>
     <!-- ⭐ 데이터 파일 분리 (공기업 + 정부기관) -->
     <script src="data-orgs.js"></script>

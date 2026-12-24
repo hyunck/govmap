@@ -35,6 +35,15 @@ function setBlock(name, html, firstTime) {
   if (!ok) throw new Error(`${name}: 삽입 위치를 찾지 못했습니다`);
 }
 
+// 카드 사진: 브라우저가 큰 원본을 즉석에서 줄이면 뭉개지므로, 카드 높이(200px)×화면 배율에 맞춘
+// 썸네일(insight/images/thumbs/, make-thumbs.ps1로 생성)을 srcset으로 준다. 썸네일이 없으면 원본 그대로.
+function cardImg(src, alt, name) {
+  const base = name || path.basename(src).replace(/\.\w+$/, '');
+  const t = h => `/insight/images/thumbs/${base}-${h}.jpg`;
+  if (!fs.existsSync(path.join(__dirname, t(200)))) return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+  return `<img src="${t(400)}" srcset="${t(200)} 1x, ${t(250)} 1.25x, ${t(300)} 1.5x, ${t(400)} 2x, ${esc(src)} 3x" alt="${esc(alt)}" loading="lazy">`;
+}
+
 // ── 1. 사이드바 "더 알아보기" ────────────────────────────────
 const chip = 'display:inline-block;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:6px 11px;border-radius:16px;text-decoration:none;';
 const homeLinks = `                <div id="home-links" style="padding:14px 14px 10px;border-top:1px solid #f3f4f6;">
@@ -74,10 +83,14 @@ setBlock('GUIDE-CARDS', guideCards, block => {
   return true;
 });
 
-// ── 2-1. 인사이트 > 기관 소식 탭 (insight/articles.json) ──────
+// ── 2-1. 인사이트 > 공시 정보 탭 맨 앞: 기관 소식 글 (insight/articles.json) ──
+// 경영평가 카드와 같은 "사진 + 제목" 구조. 사진이 없는 글은 태그 칩으로 대신한다.
 const news = JSON.parse(fs.readFileSync(path.join(__dirname, 'insight', 'articles.json'), 'utf8'));
 const newsCards = news.map(p => `                            <a class="insight-card" href="/insight/${p.slug}/">
-                                <div class="insight-card-tag">${esc(p.tag)}</div>
+${p.image ? `                                <div class="insight-card-img-wrap">
+                                    ${cardImg(p.image, p.imageAlt || p.title)}
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>` : `                                <div class="insight-card-tag">${esc(p.tag)}</div>`}
                                 <div class="insight-card-title">${esc(p.title)}</div>
                                 <div class="insight-card-desc">${esc(p.desc)}</div>
                                 <div class="insight-card-date" data-published="${p.published}">${dot(p.published)}</div>
@@ -85,13 +98,20 @@ const newsCards = news.map(p => `                            <a class="insight-c
 setBlock('INSIGHT-CARDS', newsCards, () => false);
 
 // ── 3. 인사이트 > 공시 정보 탭 ───────────────────────────────
-const dataCards = `                            <a class="insight-card insight-card--compact" href="/salary/">
-                                <div class="insight-card-icon">💰</div>
+// 사진: 위키미디어 공용 CC BY-SA 3.0 — 출처는 아래 사진 출처 줄과 각 페이지 대표 사진 캡션에 표기
+const dataCards = `                            <a class="insight-card" href="/salary/">
+                                <div class="insight-card-img-wrap">
+                                    ${cardImg('/insight/images/salary-khnp.jpg', '경주 한국수력원자력 본사 전경')}
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
                                 <div class="insight-card-title">공공기관 연봉 순위·분석</div>
                                 <div class="insight-card-desc">${total}개 기관 초봉·평균연봉 순위와 유형·산업군·지역별 중앙값 비교</div>
                             </a>
-                            <a class="insight-card insight-card--compact" href="/orgs/">
-                                <div class="insight-card-icon">📋</div>
+                            <a class="insight-card" href="/orgs/">
+                                <div class="insight-card-img-wrap">
+                                    ${cardImg('/insight/images/orgs-sejong.jpg', '정부세종청사 정문')}
+                                    <div class="insight-card-img-overlay"></div>
+                                </div>
                                 <div class="insight-card-title">전국 공공기관 목록</div>
                                 <div class="insight-card-desc">${total}개 기관을 한 표에서 검색·필터·정렬. 기관별 상세페이지로 이동</div>
                             </a>`;

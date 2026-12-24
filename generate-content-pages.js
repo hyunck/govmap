@@ -86,9 +86,13 @@ const PAGE_CSS = `
                     border-radius: 8px; text-decoration: none; }
     .more-links a:hover { background: #e5e7eb; }
     .section-title { font-size: 18px; font-weight: 800; margin: 32px 0 12px; }
+    .hero { margin: 0 0 16px; }
+    .hero img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: #e5e7eb; }
+    .hero figcaption { font-size: 13px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
+    @media (max-width: 640px) { .hero img { border-radius: 12px; } }
 `;
 
-function shell({ title, desc, pathname, active, crumbs, body, jsonld, extraCss, wide, footerNote, script }) {
+function shell({ title, desc, pathname, active, crumbs, body, jsonld, extraCss, wide, footerNote, script, image }) {
   const url = BASE_URL + pathname;
   const crumbLd = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -110,6 +114,7 @@ function shell({ title, desc, pathname, active, crumbs, body, jsonld, extraCss, 
   <meta property="og:title" content="${escHtml(title)}">
   <meta property="og:description" content="${escHtml(desc)}">
   <meta property="og:locale" content="ko_KR">
+  ${image ? `<meta property="og:image" content="${BASE_URL}${encodeURI(image)}">` : ''}
   <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
   ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
   <style>${PAGE_CSS}${extraCss || ''}</style>
@@ -164,6 +169,10 @@ ALL_POSTS.forEach(a => {
     <h1 style="margin-top:10px">${escHtml(a.title)}</h1>
     <p class="lead">${escHtml(a.desc)}</p>
     <p class="meta">공지도 운영자 · 게시 <time datetime="${published}">${dot(published)}</time> · 데이터 갱신 <time datetime="${TODAY}">${dot(TODAY)}</time> · 읽는 데 약 ${minutes}분</p>
+    ${a.image ? `<figure class="hero">
+      <img src="${escHtml(a.image)}" alt="${escHtml(a.imageAlt || a.title)}">
+      ${a.imageCaption ? `<figcaption>${escHtml(a.imageCaption)}</figcaption>` : ''}
+    </figure>` : ''}
     <div class="card prose">
 ${a.body}
     </div>
@@ -187,9 +196,11 @@ ${a.body}
     active: isNews ? null : 'guide',
     crumbs: [isNews ? { name: '인사이트', href: '/insight/' } : { name: '취업 가이드', href: '/guide/' }, { name: a.title }],
     body,
+    image: a.image,
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Article',
       headline: a.title, description: a.desc, inLanguage: 'ko',
+      ...(a.image ? { image: BASE_URL + encodeURI(a.image) } : {}),
       datePublished: published, dateModified: TODAY,
       author: { '@type': 'Organization', name: '공지도', url: BASE_URL + '/about/' },
       publisher: { '@type': 'Organization', name: '공지도', url: BASE_URL },
@@ -459,7 +470,7 @@ ${rows.map(r => `<tr>${r.map((c, i) => `<td${i >= numFrom ? ' class="num"' : ''}
 fs.writeFileSync(path.join(ROOT, 'guide', 'articles.json'),
   JSON.stringify(articles.map(a => ({ slug: a.slug, title: a.title, desc: a.desc, tag: a.tag, published: PUBLISHED[a.slug] || TODAY })), null, 2), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'insight', 'articles.json'),
-  JSON.stringify(news.map(a => ({ slug: a.slug, title: a.title, desc: a.desc, tag: a.tag, published: PUBLISHED[a.slug] || TODAY })), null, 2), 'utf8');
+  JSON.stringify(news.map(a => ({ slug: a.slug, title: a.title, desc: a.desc, tag: a.tag, image: a.image || null, imageAlt: a.imageAlt || null, published: PUBLISHED[a.slug] || TODAY })), null, 2), 'utf8');
 
 const n = L.writeSitemap();
 console.log(`✅ 가이드 ${articles.length}편 + 인사이트 소식 ${news.length}편 + /guide/ + /orgs/ + /salary/ 생성`);
